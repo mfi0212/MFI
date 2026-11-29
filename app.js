@@ -1,66 +1,59 @@
 
 const APP_LINKS = {
-  MFI: "https://mfi0212.github.io/mfi.f/main",
-  VSL: "https://mfi0212.github.io/MFI/service.solutions/VSL/mainpage"
+  MFI: "https://mfi0212.github.io/MFI/",
+  VSL: "https://mfi0212.github.io/service.solutions/VSL/"
 };
 
 function openService(service) {
-  const url = APP_LINKS[service];
-
-  if (!url) {
-    alert("Service link is not available.");
-    return;
+  if (APP_LINKS[service]) {
+    window.location.href = APP_LINKS[service];
   }
-
-  window.location.href = url;
 }
 
-// PWA installation
-let installPrompt = null;
+let deferredPrompt;
 
 const installBtn = document.getElementById("installBtn");
 
 window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
-  installPrompt = event;
-
-  if (installBtn) {
-    installBtn.style.display = "block";
-  }
+  deferredPrompt = event;
+  installBtn.textContent = "Install App";
+  installBtn.style.display = "block";
 });
 
-if (installBtn) {
-  installBtn.addEventListener("click", async () => {
-    if (!installPrompt) return;
+installBtn.addEventListener("click", async () => {
+  if (!deferredPrompt) {
+    alert(
+      "Open Chrome menu (⋮) and select Install app or Create shortcut. On iPhone, use Share → Add to Home Screen."
+    );
+    return;
+  }
 
-    installPrompt.prompt();
+  deferredPrompt.prompt();
 
-    await installPrompt.userChoice;
+  const choice = await deferredPrompt.userChoice;
 
-    installPrompt = null;
-    installBtn.style.display = "none";
-  });
-}
+  if (choice.outcome === "accepted") {
+    installBtn.textContent = "Installing...";
+  }
 
-// Hide install button when already installed
+  deferredPrompt = null;
+});
+
 window.addEventListener("appinstalled", () => {
-  if (installBtn) {
-    installBtn.style.display = "none";
-  }
+  installBtn.textContent = "Installed";
+  installBtn.disabled = true;
 });
 
-// Register service worker
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
-      const registration = await navigator.serviceWorker.register(
-        "sw.js",
-        { scope: "/MFI/" }
-      );
+      const registration =
+        await navigator.serviceWorker.register("./sw.js");
 
-      console.log("BS&MFI app ready:", registration.scope);
+      console.log("PWA registered:", registration.scope);
     } catch (error) {
-      console.error("Service worker registration failed:", error);
+      console.error("PWA error:", error);
     }
   });
 }
