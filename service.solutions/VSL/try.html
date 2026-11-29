@@ -15,7 +15,7 @@
       --bg:#ffffffb3;
       --text:#222;
       --muted:#777;
-      --border:#ddd;
+      --border:#7e7e7e59;
       --bot:#ebebeb;
       --user:#222;
       --user-text:#fff;
@@ -252,7 +252,7 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     z-index: 40;
     background: var(--bot);
     border-top: 1px solid var(--border);
-    transform: translateY(100%);
+    transform: translateY(98%);
     transition: transform .2s ease;
     padding-bottom: env(safe-area-inset-bottom);
     border-radius: 35px;
@@ -295,12 +295,33 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     /* Simple modal */
     .modal-bg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .15s}
     .modal-bg.open{opacity:1;pointer-events:auto}
-    .modal{background:var(--bot);border:1px solid var(--border);border-radius:12px;padding:18px;width:100%;max-width:320px;max-height:80vh;overflow-y:auto}
-    .modal h3{font-size:1rem;margin-bottom:10px}
+    .modal{background: var(--bot);
+    border: 1px solid var(--border);
+    border-radius: 35px;
+    padding: 20px;
+    width: 100%;
+    max-width: 320px;
+    max-height: 80vh;
+    overflow-y: auto;}
+    .modal h3{margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;}
     .modal p,.modal li{font-size:.88rem;color:var(--muted);line-height:1.5}
     .modal ul{padding-left:18px;margin:8px 0}
-    .modal .close{float:right;font-size:1.1rem;color:var(--muted);padding:2px 6px}
-    .modal .btn{display:block;width:100%;margin-top:12px;padding:10px;background:var(--primary);color:var(--primary-text);border-radius:8px;text-align:center;font-weight:500}
+    .modal .close{float: right;
+    font-size: 1.1rem;
+    color: var(--muted);
+    padding: 0px 6px;}
+    .modal .btn{display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    background: var(--primary);
+    color: var(--primary-text);
+    border-radius: 9999px;
+    text-align: center;
+    font-weight: 500;}
     .modal .font-row{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px 0}
     .modal .font-row button{width:36px;height:36px;border:1px solid var(--border);border-radius:8px;font-size:1.1rem}
     .modal input[type=file]{width:100%;margin:10px 0;font-size:.85rem}
@@ -437,7 +458,7 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     <h3>Background image</h3>
     <p>Choose an image from your device. Stored only on this browser.</p>
     <input type="file" id="bgFile" accept="image/*" onchange="uploadBg(this)">
-    <button class="btn" style="background:var(--muted);margin-top:8px" onclick="resetBg()">Remove</button>
+    <button class="btn" style="background:red;margin-top:8px" onclick="resetBg()">Remove</button>
   </div>
 </div>
 
@@ -447,7 +468,7 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     <h3>Main color</h3>
     <p>Choose the accent color for buttons and your messages.</p>
     <div class="color-grid" id="colorGrid"></div>
-    <button class="btn" style="background:var(--muted);margin-top:4px" onclick="resetColor()">Reset to default</button>
+    <button class="btn" style="background:red;margin-top:4px" onclick="resetColor()">Reset to default</button>
   </div>
 </div>
 
