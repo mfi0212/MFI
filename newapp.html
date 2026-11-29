@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>BS&MFI</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080808;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  height: 65px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #222;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+
+.brand span {
+  color: #888;
+}
+
+.install {
+  background: white;
+  color: black;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 65px 22px 30px;
+}
+
+.heading {
+  margin-bottom: 35px;
+}
+
+.heading h1 {
+  font-size: 35px;
+  margin: 0 0 10px;
+  letter-spacing: -1.5px;
+}
+
+.heading p {
+  color: #888;
+  font-size: 14px;
+  margin: 0;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.app-card {
+  min-height: 185px;
+  border: 1px solid #292929;
+  background: #141414;
+  border-radius: 25px;
+  padding: 22px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.app-card:active {
+  transform: scale(.96);
+}
+
+.app-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.mfi-icon {
+  background: #fff;
+  color: #080808;
+}
+
+.vsl-icon {
+  background: #5145e5;
+  color: white;
+}
+
+.app-card h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.app-card p {
+  margin: 0;
+  font-size: 12px;
+  color: #888;
+}
+
+footer {
+  text-align: center;
+  color: #555;
+  font-size: 12px;
+  padding: 45px 15px 25px;
+}
+
+/* Website view */
+
+#webView {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #080808;
+  z-index: 10;
+  flex-direction: column;
+}
+
+.web-header {
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  gap: 15px;
+  background: #111;
+  border-bottom: 1px solid #292929;
+}
+
+.back {
+  border: none;
+  color: white;
+  background: #252525;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.web-title {
+  font-weight: 600;
+  font-size: 14px;
+  flex: 1;
+}
+
+.open-external {
+  background: #252525;
+  color: white;
+  border: none;
+  padding: 9px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: white;
+}
+
+@media(max-width: 400px) {
+  main {
+    padding-top: 45px;
+  }
+  .app-card {
+    min-height: 165px;
+    padding: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">BS<span>&</span>MFI</div>
+  <button class="install" id="installBtn" hidden>Install App</button>
+</header>
+
+<main id="home">
+  <div class="heading">
+    <h1>Welcome.</h1>
+    <p>Select a service to continue.</p>
+  </div>
+
+  <div class="apps">
+
+    <button class="app-card" onclick="openApp('MFI')">
+      <div class="app-icon mfi-icon">M</div>
+      <h2>MFI</h2>
+      <p>BS&MFI Services</p>
+    </button>
+
+    <button class="app-card" onclick="openApp('VSL')">
+      <div class="app-icon vsl-icon">V</div>
+      <h2>VSL</h2>
+      <p>Virtual Smart Lender</p>
+    </button>
+
+  </div>
+</main>
+
+<footer>
+  Powered by Black Swan
+</footer>
+
+<!-- Embedded website screen -->
+<div id="webView">
+  <div class="web-header">
+    <button class="back" onclick="goHome()">‹</button>
+    <div class="web-title" id="webTitle">MFI</div>
+    <button class="open-external" onclick="openExternal()">Open ↗</button>
+  </div>
+  <iframe id="siteFrame" allow="fullscreen"></iframe>
+</div>
+
+<script>
+/* CHANGE YOUR WEBSITE LINKS HERE */
+
+const APP_LINKS = {
+  MFI: "https://mfi0212.github.io/MFI/",
+  VSL: "https://mfi0212.github.io/service.solutions/VSL/"
+};
+
+let currentURL = "";
+
+function openApp(name) {
+  currentURL = APP_LINKS[name];
+
+  document.getElementById("home").style.display = "none";
+  document.querySelector("footer").style.display = "none";
+
+  document.getElementById("webTitle").textContent = name;
+  document.getElementById("webView").style.display = "flex";
+  document.getElementById("siteFrame").src = currentURL;
+
+  history.pushState({ page: name }, "");
+}
+
+function goHome() {
+  document.getElementById("siteFrame").src = "about:blank";
+  document.getElementById("webView").style.display = "none";
+  document.getElementById("home").style.display = "block";
+  document.querySelector("footer").style.display = "block";
+  currentURL = "";
+}
+
+function openExternal() {
+  if (currentURL) window.open(currentURL, "_blank");
+}
+
+window.addEventListener("popstate", () => {
+  if (document.getElementById("webView").style.display === "flex") {
+    goHome();
+  }
+});
+
+/* PWA INSTALL */
+
+let deferredPrompt;
+const installBtn = document.getElementById("installBtn");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredPrompt = event;
+  installBtn.hidden = false;
+});
+
+installBtn.addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.hidden = true;
+});
+
+/* SERVICE WORKER */
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Service worker:", error));
+  });
+}
+</script>
+
+</body>
+</html>
