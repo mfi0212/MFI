@@ -1,4 +1,3 @@
-
 const APP_LINKS = {
   MFI: "https://mfi0212.github.io/MFI/",
   VSL: "https://mfi0212.github.io/service.solutions/VSL/"
@@ -10,31 +9,30 @@ function openService(service) {
   }
 }
 
-let deferredPrompt;
-
+let deferredPrompt = null;
 const installBtn = document.getElementById("installBtn");
 
-window.addEventListener("beforeinstallprompt", event => {
+window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredPrompt = event;
-  installBtn.textContent = "Install App";
   installBtn.style.display = "block";
+  installBtn.textContent = "Install App";
+  console.log("Install prompt is ready");
 });
 
 installBtn.addEventListener("click", async () => {
   if (!deferredPrompt) {
-    alert(
-      "Open Chrome menu (⋮) and select Install app or Create shortcut. On iPhone, use Share → Add to Home Screen."
-    );
+    alert("Install is not available right now.\n\n• Use Chrome\n• Make sure you are on HTTPS\n• Try refreshing the page");
     return;
   }
 
   deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
 
-  const choice = await deferredPrompt.userChoice;
-
-  if (choice.outcome === "accepted") {
+  if (outcome === "accepted") {
     installBtn.textContent = "Installing...";
+  } else {
+    installBtn.textContent = "Install App";
   }
 
   deferredPrompt = null;
@@ -43,17 +41,17 @@ installBtn.addEventListener("click", async () => {
 window.addEventListener("appinstalled", () => {
   installBtn.textContent = "Installed";
   installBtn.disabled = true;
+  deferredPrompt = null;
 });
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-    try {
-      const registration =
-        await navigator.serviceWorker.register("./sw.js");
-
-      console.log("PWA registered:", registration.scope);
-    } catch (error) {
-      console.error("PWA error:", error);
-    }
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then((reg) => {
+        console.log("Service Worker registered:", reg.scope);
+      })
+      .catch((err) => {
+        console.error("Service Worker failed:", err);
+      });
   });
 }

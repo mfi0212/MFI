@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Download the App</title>
-  
-  <!-- Manifest -->
+<link rel="icon" href="mfi.logo.png">
+<link rel="apple-touch-icon" href="mfi.logo.png">
   <link rel="manifest" href="manifest.json">
+  <img src="mfi.logo.png" alt="Logo">
   <meta name="theme-color" content="#2563eb">
 
   <style>
@@ -78,14 +79,8 @@
       min-height: 28px;
     }
 
-    .success {
-      color: #4ade80 !important;
-      font-weight: 500;
-    }
-
-    .error {
-      color: #f87171 !important;
-    }
+    .success { color: #4ade80 !important; font-weight: 500; }
+    .error { color: #f87171 !important; }
   </style>
 </head>
 <body>
@@ -93,39 +88,35 @@
   <h1>My Awesome App</h1>
   <p>Click the button below to download and install this app on your device.</p>
 
-  <!-- BUTTON -->
   <button id="installBtn">Download the App</button>
-
-  <div id="status">Ready to install</div>
+  <div id="status">Checking if install is available...</div>
 
   <script>
     let deferredPrompt = null;
     const installBtn = document.getElementById('installBtn');
     const status = document.getElementById('status');
 
-    // Capture install prompt
+    // Capture the install prompt
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      status.textContent = "App is ready — click the button to install";
+      status.textContent = "Ready! Click the button to install";
       status.className = "success";
     });
 
-    // When user clicks the button
+    // Button click → show Chrome install popup
     installBtn.addEventListener('click', async () => {
       if (!deferredPrompt) {
-        status.textContent = "Install not available. Please use Chrome and make sure you are on HTTPS.";
+        status.textContent = "Install not available yet. Try refreshing or use Chrome.";
         status.className = "error";
         return;
       }
 
-      // Show Chrome's native install popup
       deferredPrompt.prompt();
-
       const { outcome } = await deferredPrompt.userChoice;
 
       if (outcome === 'accepted') {
-        status.textContent = "Installing the app...";
+        status.textContent = "Installing...";
         status.className = "success";
       } else {
         status.textContent = "Installation cancelled";
@@ -134,23 +125,30 @@
 
       deferredPrompt = null;
       installBtn.disabled = true;
-      installBtn.textContent = "Installed / Not Available";
+      installBtn.textContent = "App Installed / Not Available";
     });
 
-    // When app is successfully installed
+    // When successfully installed
     window.addEventListener('appinstalled', () => {
       status.textContent = "App installed successfully!";
       status.className = "success";
       installBtn.disabled = true;
       installBtn.textContent = "App Installed";
-      deferredPrompt = null;
     });
 
     // Register Service Worker
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js')
-        .then(() => console.log('Service Worker registered'))
-        .catch(err => console.error('SW registration failed:', err));
+      // Important: path must match your GitHub structure
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => {
+          console.log('Service Worker registered', reg);
+          status.textContent = "Service Worker ready. Waiting for install prompt...";
+        })
+        .catch(err => {
+          console.error('SW failed:', err);
+          status.textContent = "Service Worker failed to register";
+          status.className = "error";
+        });
     }
   </script>
 </body>
