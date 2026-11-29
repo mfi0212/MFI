@@ -262,6 +262,9 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     overflow-y: auto;
     height: 350px;
     scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
     .sheet.open{transform:translateY(0)}
     .sheet-title{text-align: center;
@@ -276,7 +279,16 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     border-bottom: 1px solid var(--border);
     width: 100%;
     background: linear-gradient(180deg, #1e1e1e 50%, transparent);}
-    .sheet-item{width:100%;text-align:left;padding:12px 18px;font-size:.9rem;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+    .sheet-item{
+      width: 100%;
+    text-align: left;
+    padding: 12px 20px;
+    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 99px;
+    }
     .sheet-item:active{background:var(--bg)}
     .sheet-item .badge{margin-left:auto;font-size:.7rem;color:var(--muted)}
 
