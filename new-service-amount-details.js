@@ -15,7 +15,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
           url: "https://mfi0212.github.io/MFI/servoces.special.offer/LimitedExclusive"
         },
         showSpecialNotice: "yes",
-        specialNoticeText: "Mr. Deepak Tallapudi, you've received a special offer 🎊🎀, Click the banner below to open and view your offer",
+        specialNoticeText: "Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
         loans: [
           { amount: 6000, interest: 2000, borrowed: "22-11-2026", return: "22-12-2026", overdueFee: 50 },
           { amount: 2000, interest: 600, borrowed: "25-11-2026", return: "25-12-2026", overdueFee: 50 },
