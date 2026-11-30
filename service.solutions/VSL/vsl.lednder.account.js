@@ -23,7 +23,7 @@ const USERS = [
         amount: 100000,
         interest: 2.2,
         takenDate: "2026-10-23",
-        interestPaid: 2245
+        interestPaid: 2000
       },
     ]
   },
