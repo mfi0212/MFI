@@ -221,16 +221,16 @@ button.back {
     .msg .qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;display: none;}
     .msg .qs button{padding:5px 10px;border:1px solid var(--border);border-radius:6px;font-size:.8rem;background:var(--bg)}
     .msg .site-link{
-      display: block;
+     display: block;
     padding: 8px 10px;
-    margin-top: 6px;
+    margin-top: 5px;
     border: none;
-        border-radius: 30px;
     background: var(--bg);
     font-size: .88rem;
     text-decoration: none;
     text-align: center;
-        corner-shape: squircle;
+    border-radius: 30px;
+    corner-shape: squircle;
     }
     .msg .site-link:active{opacity:.7}
 .lin-bg-adder {
@@ -877,7 +877,7 @@ function showSites(){
     reply("No allocated sites for this account.");
     return;
   }
-  let h = "<b>Allocated sites</b> (" + sites.length + ")";
+  let h = "<b>Allocated sites for you</b> (" + sites.length + ")";
   sites.forEach(s => {
     const text = esc(s.text || "Link");
     const href = esc(s.href || "#");
