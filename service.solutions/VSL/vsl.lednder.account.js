@@ -49,9 +49,9 @@ const USERS = [
     entries: [
       {
         borrowedBy: "Kiran Tummala",
-        amount: 0,
-        interest: 0,
-        takenDate: "",
+        amount: 20000,
+        interest: 1,
+        takenDate: "2026-12-01",
         interestPaid: 0
       },
     ]
