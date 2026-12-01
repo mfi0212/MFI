@@ -20,10 +20,10 @@ const USERS = [
     entries: [
       {
         borrowedBy: "China Yerra",
-        amount: 100000,
+        amount: 55850,
         interest: 2.2,
-        takenDate: "2026-10-23",
-        interestPaid: 2000
+        takenDate: "2026-12-01",
+        interestPaid: 0
       },
     ]
   },
