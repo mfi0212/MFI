@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#111">
-  <title>VSL</title>
+  <title>VSL | Version S</title>
   <link rel="icon" href="https://mfi0212.github.io/MFI/mfi.aura.logo.png">
   <script src="vsl.lednder.account.js"></script>
   <style>
@@ -70,16 +70,10 @@
     .lock-input{flex: 1;
     padding: 10px 12px;
     border: 1px solid var(--border);
+    border-radius: 999px;
     background: var(--bg);
-    border-radius: 60px;
-    corner-shape: squircle;}
-    .lock-btn{padding: 10px 20px;
-    background: var(--primary);
-    color: var(--primary-text);
-    border-radius: 8px;
-    font-weight: 500;
-    border-radius: 60px;
-    corner-shape: squircle;}
+    text-align: center;}
+    .lock-btn{padding:10px 20px;background:var(--primary);color:var(--primary-text);border-radius: 999px;font-weight:500}
     .lock-error{color:#c00;text-align:center;margin-top:8px;font-size:.85rem}
     .lock-hint{text-align:center;font-size:.8rem;color:var(--muted);    margin-top: 15px;line-height:1.4}
     .faq-q{width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-size:.9rem}
@@ -193,18 +187,17 @@ button.back {
     background-position: center;
     background-repeat: no-repeat;
     }
-    .msg{max-width: 95%;
-    padding: 8px 8px 5px 8px;
-    border-radius: 25px;
+    .msg{    max-width: 95%;
+    padding: 13px 10px 10px 13px;
+    border-radius: 20px;
     transition: all 0.2s ease-in-out;
-    word-break: break-word;
-    corner-shape: squircle;}
+    word-break: break-word;}
     .msg:active{
         transform: scale(0.95);
     }
     .msg.bot{align-self: flex-start;
-    background: var(--bot);}
-    .msg.user{align-self:flex-end;background:var(--primary);color:var(--primary-text)}
+    background: var(--bot);    border-bottom-left-radius: 5px;}
+    .msg.user{align-self:flex-end;background:var(--primary);color:var(--primary-text);    border-bottom-right-radius: 5px;}
     .msg .meta{    font-size: .65rem;
     opacity: .5;
     margin-top: 5px;
@@ -221,16 +214,15 @@ button.back {
     .msg .qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;display: none;}
     .msg .qs button{padding:5px 10px;border:1px solid var(--border);border-radius:6px;font-size:.8rem;background:var(--bg)}
     .msg .site-link{
-     display: block;
+      display: block;
     padding: 8px 10px;
-    margin-top: 5px;
+    margin-top: 6px;
     border: none;
+    border-radius: 8px;
     background: var(--bg);
     font-size: .88rem;
     text-decoration: none;
     text-align: center;
-    border-radius: 30px;
-    corner-shape: squircle;
     }
     .msg .site-link:active{opacity:.7}
 .lin-bg-adder {
@@ -290,8 +282,7 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     transform: translateY(120%);
     transition: transform .2s ease;
     padding-bottom: env(safe-area-inset-bottom);
-    border-radius: 60px;
-    corner-shape: squircle;
+    border-radius: 35px;
     }
     .menu-bar-in-option {
    padding: 16px;
@@ -332,13 +323,12 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     .modal-bg.open{opacity:1;pointer-events:auto}
     .modal{background: var(--bot);
     border: 1px solid var(--border);
+    border-radius: 35px;
     padding: 20px;
     width: 100%;
     max-width: 320px;
     max-height: 80vh;
-    overflow-y: auto;
-    border-radius: 60px;
-    corner-shape: squircle;}
+    overflow-y: auto;}
     .modal h3{margin-bottom: 15px;
     display: flex;
     justify-content: center;
@@ -359,15 +349,7 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     text-align: center;
     font-weight: 500;}
     .modal .font-row{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px 0}
-    .modal .font-row button{border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: 300;
-    font-size: 21px;
-    background: var(--bg);
-    width: 40px;
-    height: 40px;}
+    .modal .font-row button{width:36px;height:36px;border:1px solid var(--border);border-radius:8px;font-size:1.1rem}
     .modal input[type=file]{width:100%;margin:10px 0;font-size:.85rem}
 
     /* Color picker */
@@ -491,9 +473,9 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     <button class="close" onclick="closeModal('fontModal')">✕</button>
     <h3>Font size</h3>
     <div class="font-row">
-      <button onclick="changeFont(-1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6.25,12.75q-0.32,0-0.53-0.22T5.5,12t0.22-0.53t0.53-0.22h11.5q0.32,0 0.53,0.22T18.5,12t-0.22,0.53t-0.53,0.22H6.25Z"/></svg></button>
+      <button onclick="changeFont(-1)">−</button>
       <span id="fontLabel">15</span>
-      <button onclick="changeFont(1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M11.25,12.75h-5q-0.32,0-0.53-0.22T5.5,12t0.22-0.53t0.53-0.22h5v-5q0-0.32 0.22-0.53T12,5.5t0.53,0.22t0.22,0.53v5h5q0.32,0 0.53,0.22T18.5,12t-0.22,0.53t-0.53,0.22h-5v5q0,0.32-0.22,0.53T12,18.5t-0.53-0.22t-0.22-0.53v-5Z"/></svg></button>
+      <button onclick="changeFont(1)">+</button>
     </div>
   </div>
 </div>
@@ -877,7 +859,7 @@ function showSites(){
     reply("No allocated sites for this account.");
     return;
   }
-  let h = "<b>Allocated sites for you</b> (" + sites.length + ")";
+  let h = "<b>Allocated sites</b> (" + sites.length + ")";
   sites.forEach(s => {
     const text = esc(s.text || "Link");
     const href = esc(s.href || "#");
