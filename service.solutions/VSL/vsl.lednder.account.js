@@ -20,10 +20,10 @@ const USERS = [
     entries: [
       {
         borrowedBy: "China Yerra",
-        amount: 55850,
+        amount: 100000,
         interest: 2.2,
-        takenDate: "2026-12-01",
-        interestPaid: 0
+        takenDate: "2026-10-23",
+        interestPaid: 2000
       },
     ]
   },
@@ -53,6 +53,29 @@ const USERS = [
         interest: 1,
         takenDate: "2026-12-01",
         interestPaid: 600
+      },
+    ]
+  },
+
+    {
+    id: "P.Chandrahass",
+    name: "P.Chandrahass",
+    password: "Bhu@124",
+    premium: false,
+
+    sites: [
+       {
+        text: "calculator",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/interest.checker"
+      },
+    ],
+    entries: [
+      {
+        borrowedBy: "P.Chandrahass",
+        amount: 40000,
+        interest: 2.25,
+        takenDate: "2026-12-01",
+        interestPaid: 0
       },
     ]
   },
