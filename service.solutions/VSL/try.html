@@ -211,48 +211,21 @@ button.back {
     background: var(--bot);
     width: 95%;
     max-width: 400px;
-    border-radius: 0px 15px 15px 15px;
+    border-radius: 15px 15px 15px 10px;
     }
-    .msg.bot:before {
-content: "";
-    position: relative;
-    top: -14.5px;
-    right: 0;
-    left: -16px;
-    width: 4px;
-    height: 4px;
-    border: 5px solid var(--bot);
-    border-left-color: transparent;
-    border-bottom-color: transparent;
-    display: inline-block;
-}
-
+    
     .msg.user{
           align-self: flex-end;
     background: var(--primary);
     color: var(--primary-text);width: 25%;
     max-width: 100px;
-    border-radius: 15px 15px 0px 15px;
+    border-radius: 15px 15px 10px 15px;
     }
-   .msg.user:after {
-        content: "";
-    position: relative;
-    display: inline-block;
-    float: right;
-    bottom: -8px;
-    right: -15px;
-    width: 0px;
-    height: 0px;
-    border: 5px solid var(--primary);
-    border-right-color: transparent;
-    border-top-color: transparent;
-}
-
     .msg .meta{    font-size: .65rem;
     opacity: .5;
     margin-top: 5px;
     text-align: end;}
-    .msg.user .meta{text-align:right;margin-bottom: -10px;}
+    .msg.user .meta{text-align:right}
     .msg .card{margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
     .msg .row{display: flex;
     justify-content: space-between;
