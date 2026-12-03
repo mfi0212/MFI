@@ -128,26 +128,12 @@ const USERS = [
 
     entries: [
       {
-            amount: 40000,
+            amount: 100000,
             interest: 2,
-            takenDate: "2026-05-30",
-            borrowedBy: "Pawan naidu",
-            interestPaid: 2800
-          },
-          {
-            amount: 47800,
-            interest: 2,
-            takenDate: "2026-09-12",
+            takenDate: "2026-12-01",
             borrowedBy: "Pawan naidu",
             interestPaid: 0
           },
-          {
-            amount: 12200,
-            interest: 2,
-            takenDate: "2026-09-12",
-            borrowedBy: "Pawan naidu",
-            interestPaid: 0
-          }
     ]
   },
 ];
