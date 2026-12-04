@@ -91,6 +91,13 @@ const USERS = [
         takenDate: "2026-12-03",
         interestPaid: 0
       },
+{
+        borrowedBy: "P.Chandrahass",
+        amount: 20000,
+        interest: 2.3,
+        takenDate: "2026-12-04",
+        interestPaid: 0
+      },
     ]
   },
 
