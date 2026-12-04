@@ -143,4 +143,53 @@ const USERS = [
           },
     ]
   },
+   {
+    id: "Tony Montana",
+    name: "Tony Montana",
+    password: "Tony12",
+    premium: true,
+    sites: [
+      {
+        text: "New Entry",
+        href: "https://forms.gle/XntQLZXgpZAD8Quw7"
+      },
+      {
+        text: "STL",
+        href: "https://mfi0212.github.io/MFI/1.5.days"
+      }, {
+        text: "calculator",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/interest.checker"
+      },
+       {
+        text: "lend money",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/lender.lending.clients"
+      },
+       {
+        text: "Bont Int",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/bondint"
+      },
+       {
+        text: "Interest Split",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/interest.split"
+      },
+       {
+        text: "VSL INAP",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/vsl.lender.account.in.ap"
+      },
+       {
+        text: "Mini Lends",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/mini.lends"
+      },
+    ],
+
+    entries: [
+      {
+            amount: 440000,
+            interest: 2,
+            takenDate: "2026-05-30",
+            borrowedBy: "The World",
+            interestPaid: 2800
+          },
+    ]
+  },
 ];
