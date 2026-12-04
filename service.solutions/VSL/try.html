@@ -383,17 +383,75 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
 
     /* Music player */
     .music-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-    .music-track{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:18px;background:var(--bg)}
+    .music-track{    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 3px 8px 12px;
+    border-radius: 35px;
+    background: var(--bg);
+    corner-shape: squircle;}
     .music-track-info{min-width:0;flex:1}
     .music-track-title{font-size:.88rem;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .music-track-sub{font-size:.72rem;color:var(--muted);margin-top:2px}
-    .music-track button{flex-shrink:0;border-radius:50%;width:36px;height:36px;background:var(--primary);color:var(--primary-text);display:grid;place-items:center}
-    .music-track .delete-track{background:transparent;color:#d33;border:1px solid var(--border);font-size:1rem}
-    .music-player{margin-top:14px;padding:12px;border-radius:18px;background:var(--bg);border:1px solid var(--border)}
-    .music-player-title{font-size:.82rem;font-weight:600;margin-bottom:8px;overflow-wrap:anywhere}
-    .music-player audio{width:100%;height:38px}
-    .music-actions{display:flex;gap:8px;margin-top:12px}
-    .music-actions .btn{margin-top:0;flex:1}
+    .music-track button{flex-shrink: 0;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    background: var(--primary);
+    color: var(--primary-text);
+    display: grid;
+    place-items: center;
+    padding: 5px;}
+    .music-track .delete-track{background: transparent;
+    padding: 8px;}
+    button.delete-track svg {
+    fill: red;
+}
+    .music-player{margin: 15px 0;
+    padding: 10px;
+    border-radius: 45px;
+    background: var(--bg);
+    corner-shape: squircle;}
+    .music-player-title{font-size:.86rem;font-weight:650;margin-bottom:12px;overflow-wrap:anywhere;text-align:center}
+    .music-player audio{display:none}
+    .music-progress-row{width: 100%;
+    height: 4px;
+    accent-color: var(--primary);
+    min-width: 0;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--bot);border-radius: 99px;}
+    .music-progress{width:100%;height:4px;accent-color:var(--primary);cursor:pointer;min-width:0}
+    .music-controls{display: flex;
+    align-items: center;
+    margin: 12px 0 14px;
+    justify-content: center;
+    gap: 15px;}
+    button#musicRepeat {
+    display: none;
+}
+    .music-icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--text);background:transparent;flex-shrink:0}
+    .music-icon-btn svg{width:23px;height:23px;fill:currentColor}
+    .music-icon-btn.main{width: 48px;
+    height: 48px;
+    background: var(--primary);
+    color: var(--primary-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;}
+    .music-icon-btn.main svg{width:27px;height:27px;fill:currentColor}
+    .music-icon-btn.active{color:var(--primary)}
+    .music-volume-row{display:flex;align-items:center;gap:10px;margin-top:4px}
+    .music-volume-row .music-icon-btn{width:30px;height:30px}
+    .music-volume-row .music-icon-btn svg{width:20px;height:20px}
+    .music-volume{width: 100%;
+    height: 4px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;    border-radius: 99px;
+    background: var(--bot);}
     .music-empty{font-size:.82rem;color:var(--muted);text-align:center;padding:18px 5px}
     .music-note{font-size:.75rem;color:var(--muted);line-height:1.4;margin-top:10px}
     .music-upload-label{display:block;text-align:center;width:100%;padding:11px;background:var(--primary);color:var(--primary-text);border-radius:999px;font-weight:500;cursor:pointer;margin-top:12px}
@@ -781,6 +839,61 @@ function changeFont(d){
 /* ---------- Music player ---------- */
 let musicDBPromise = null;
 let currentMusicObjectURL = null;
+let currentMusicTracks = [];
+let currentMusicIndex = -1;
+let musicRepeat = false;
+
+const MUSIC_ICONS = {
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17.18V6.82q0-.42.3-.71.3-.29.7-.29.13 0 .26.04t.27.11l8.15 5.18q.23.15.34.38.11.23.11.48t-.11.47q-.11.23-.34.38l-8.15 5.18q-.13.08-.27.12-.13.04-.26.04-.4 0-.7-.29t-.3-.73Z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19q-.82 0-1.41-.59T14 17V7q0-.82.59-1.41T16 5q.82 0 1.41.59Q18 6.18 18 7V17q0 .82-.59 1.41T16 19ZM8 19q-.82 0-1.41-.59T6 17V7q0-.82.59-1.41T8 5q.83 0 1.41.59Q10 6.18 10 7V17q0 .82-.59 1.41Q8.83 19 8 19Z"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6a1 1 0 0 1 .117 1.993l-.117.007h-.081l-.919 11a3 3 0 0 1-2.824 2.995l-.176.005h-8c-1.598 0-2.904-1.249-2.992-2.75l-.005-.167-.923-11.083h-.08a1 1 0 0 1-.117-1.993L4 6h16ZM10 10a1 1 0 0 0-1 1v6a1 1 0 0 0 2 0v-6a1 1 0 0 0-1-1Zm4 0a1 1 0 0 0-1 1v6a1 1 0 0 0 2 0v-6a1 1 0 0 0-1-1ZM14 2a2 2 0 0 1 2 2 1 1 0 0 1-1.993.117L14 4h-4l-.007.117A1 1 0 0 1 8 4a2 2 0 0 1 1.85-1.995L10 2h4Z"/></svg>',
+  previous:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm13.5.8v12.4a.8.8 0 0 1-1.22.68L9 12.68a.8.8 0 0 1 0-1.36l9.28-6.2a.8.8 0 0 1 1.22.68Z"/></svg>',
+  next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4.5 5.8v12.4a.8.8 0 0 0 1.22.68L15 12.68a.8.8 0 0 0 0-1.36L5.72 5.12a.8.8 0 0 0-1.22.68Z"/></svg>',
+  repeat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-2-2 1.4-1.4L22 8l-4.6 4.4L16 11l2-2H7a2 2 0 0 0-2 2v2H3v-2a4 4 0 0 1 4-4Zm10 10H6l2 2-1.4 1.4L2 16l4.6-4.4L8 13l-2 2h11a2 2 0 0 0 2-2v-2h2v2a4 4 0 0 1-4 4Z"/></svg>',
+  volume:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Zm12.5 3a3.5 3.5 0 0 0-2-3.16v6.31a3.5 3.5 0 0 0 2-3.15ZM13.5 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54Z"/></svg>',
+  mute:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Zm13.6 0L15.2 10.4 17.8 13l-2.6 2.6 1.4 1.4 2.6-2.6 2.6 2.6 1.4-1.4-2.6-2.6 2.6-2.6-1.4-1.4-2.6 2.6L16.6 9Z"/></svg>'
+};
+function musicIcon(name){ return MUSIC_ICONS[name] || ''; }
+function musicTime(seconds){ if(!Number.isFinite(seconds)) return '0:00'; const m=Math.floor(seconds/60), s=Math.floor(seconds%60); return m+':'+String(s).padStart(2,'0'); }
+function updateMusicProgress(){
+  const a=$('musicAudio'); if(!a) return;
+  const seek=$('musicSeek'); if(seek && Number.isFinite(a.duration) && a.duration>0){ seek.max=a.duration; seek.value=a.currentTime; }
+  if($('musicElapsed')) $('musicElapsed').textContent=musicTime(a.currentTime);
+  if($('musicDuration')) $('musicDuration').textContent=musicTime(a.duration);
+}
+function updateMusicPlayIcon(){
+  const a=$('musicAudio'), b=$('musicPlayPause'); if(!a||!b) return;
+  b.innerHTML=musicIcon(a.paused?'play':'pause');
+  b.setAttribute('aria-label',a.paused?'Play':'Pause');
+}
+function setupMusicControls(){
+  const a=$('musicAudio'); if(!a) return;
+  a.addEventListener('timeupdate',updateMusicProgress);
+  a.addEventListener('loadedmetadata',updateMusicProgress);
+  a.addEventListener('play',updateMusicPlayIcon);
+  a.addEventListener('pause',updateMusicPlayIcon);
+  a.addEventListener('ended',()=>{ if(musicRepeat){ a.currentTime=0; a.play(); } else playNextMusic(1); });
+  $('musicPlayPause').onclick=()=>{ if(a.paused) a.play().catch(()=>{}); else a.pause(); };
+  $('musicPrevious').onclick=()=>playNextMusic(-1);
+  $('musicNext').onclick=()=>playNextMusic(1);
+  $('musicRepeat').onclick=()=>{ musicRepeat=!musicRepeat; $('musicRepeat').classList.toggle('active',musicRepeat); $('musicRepeat').setAttribute('aria-pressed',String(musicRepeat)); };
+  $('musicSeek').addEventListener('input',e=>{ if(Number.isFinite(a.duration)) a.currentTime=Number(e.target.value); });
+  $('musicVolume').addEventListener('input',e=>{ a.volume=Number(e.target.value); a.muted=a.volume===0; updateMusicVolumeIcon(); });
+  $('musicMute').onclick=()=>{ a.muted=!a.muted; updateMusicVolumeIcon(); };
+  updateMusicPlayIcon(); updateMusicVolumeIcon();
+}
+function updateMusicVolumeIcon(){
+  const a=$('musicAudio'), b=$('musicMute'); if(!a||!b) return;
+  b.innerHTML=musicIcon(a.muted||a.volume===0?'mute':'volume');
+  b.setAttribute('aria-label',a.muted?'Unmute':'Mute');
+}
+function playNextMusic(direction){
+  if(!currentMusicTracks.length) return;
+  let next=currentMusicIndex+direction;
+  if(next<0) next=currentMusicTracks.length-1;
+  if(next>=currentMusicTracks.length) next=0;
+  playMusic(currentMusicTracks[next],next);
+}
 
 function openMusicDB(){
   if(!("indexedDB" in window)) return Promise.reject(new Error("IndexedDB is not supported in this browser."));
@@ -857,9 +970,11 @@ function stopMusic(){
   }
   const player = $("musicPlayer");
   if(player) player.hidden = true;
+  currentMusicIndex = -1;
+  currentMusicTracks = [];
 }
 
-async function playMusic(track){
+async function playMusic(track, index){
   const audio = $("musicAudio");
   if(currentMusicObjectURL){
     URL.revokeObjectURL(currentMusicObjectURL);
@@ -870,14 +985,17 @@ async function playMusic(track){
     currentMusicObjectURL = URL.createObjectURL(track.file);
     src = currentMusicObjectURL;
   }
+  if(Number.isInteger(index)) currentMusicIndex = index;
+  else currentMusicIndex = currentMusicTracks.findIndex(t=>t.id===track.id);
   $("musicNowPlaying").textContent = track.title || "Now playing";
   $("musicPlayer").hidden = false;
   audio.src = src;
   audio.load();
+  updateMusicProgress();
   try{
     await audio.play();
   }catch(error){
-    reply("Tap the play button in the music player to start this song.");
+    updateMusicPlayIcon();
   }
 }
 
@@ -894,6 +1012,7 @@ async function renderMusicList(){
     const defaults = DEFAULT_MUSIC.filter(track => !deleted.includes(track.id));
     const uploaded = premium ? await getUploadedSongs() : [];
     const tracks = [...defaults, ...uploaded];
+    currentMusicTracks = tracks;
     list.innerHTML = "";
 
     if(!tracks.length){
@@ -917,16 +1036,16 @@ async function renderMusicList(){
 
       const play = document.createElement("button");
       play.type = "button";
-      play.textContent = "▶";
+      play.innerHTML = musicIcon("play");
       play.setAttribute("aria-label", "Play " + (track.title || "song"));
-      play.addEventListener("click", () => playMusic(track));
+      play.addEventListener("click", () => playMusic(track, tracks.findIndex(t=>t.id===track.id)));
       row.append(info, play);
 
       if(premium){
         const del = document.createElement("button");
         del.type = "button";
         del.className = "delete-track";
-        del.textContent = "×";
+        del.innerHTML = musicIcon("trash");
         del.setAttribute("aria-label", "Delete " + (track.title || "song"));
         del.addEventListener("click", async () => {
           if(!confirm('Delete "' + (track.title || "this song") + '" from your music list?')) return;
@@ -1000,7 +1119,15 @@ function openMusic(){
       '<div id="musicList" class="music-list"></div>' +
       '<div id="musicPlayer" class="music-player" hidden>' +
         '<div class="music-player-title" id="musicNowPlaying">Now playing</div>' +
-        '<audio id="musicAudio" controls preload="none"></audio>' +
+        '<audio id="musicAudio" preload="metadata"></audio>' +
+        '<div class="music-progress-row"><span id="musicElapsed">0:00</span><input class="music-progress" id="musicSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Song progress"><span id="musicDuration">0:00</span></div>' +
+        '<div class="music-controls">' +
+          '<button type="button" class="music-icon-btn" id="musicRepeat" aria-label="Repeat" aria-pressed="false">' + musicIcon('repeat') + '</button>' +
+          '<button type="button" class="music-icon-btn" id="musicPrevious" aria-label="Previous song">' + musicIcon('previous') + '</button>' +
+          '<button type="button" class="music-icon-btn main" id="musicPlayPause" aria-label="Play">' + musicIcon('play') + '</button>' +
+          '<button type="button" class="music-icon-btn" id="musicNext" aria-label="Next song">' + musicIcon('next') + '</button>' +
+        '</div>' +
+        '<div class="music-volume-row"><button type="button" class="music-icon-btn" id="musicMute" aria-label="Mute">' + musicIcon('volume') + '</button><input class="music-volume" id="musicVolume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div>' +
       '</div>' +
       '<div id="premiumMusicTools" hidden>' +
         '<label class="music-upload-label">+ Upload a song<input type="file" id="musicUpload" accept="audio/*" multiple onchange="uploadMusicFiles(this)"></label>' +
@@ -1009,6 +1136,7 @@ function openMusic(){
       '<p class="music-note" id="basicMusicNote">Premium+ is required to upload or delete songs.</p>' +
     '</div>', "bot"
   );
+  setupMusicControls();
   panel.scrollIntoView({behavior:"smooth", block:"nearest"});
   renderMusicList();
 }
