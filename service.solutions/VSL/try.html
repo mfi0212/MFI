@@ -389,7 +389,12 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     padding: 8px 3px 8px 12px;
     border-radius: 35px;
     background: var(--bg);
-    corner-shape: squircle;}
+    corner-shape: squircle;
+  transition: all 0.2s ease-in-out;
+  }
+    .music-track:active{
+    transform: scale(0.95);
+    }
     .music-track-info{min-width:0;flex:1}
     .music-track-title{font-size:.88rem;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .music-track-sub{font-size:.72rem;color:var(--muted);margin-top:2px}
@@ -411,7 +416,11 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     padding: 10px;
     border-radius: 45px;
     background: var(--bg);
-    corner-shape: squircle;}
+    corner-shape: squircle; transition: all 0.2s ease-in-out;
+  }
+    .music-player:active{
+    transform: scale(0.95);
+    }
     .music-player-title{font-size:.86rem;font-weight:650;margin-bottom:12px;overflow-wrap:anywhere;text-align:center}
     .music-player audio{display:none}
     .music-progress-row{display: flex;
@@ -462,7 +471,11 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     background: var(--bot);}
     .music-empty{font-size:.82rem;color:var(--muted);text-align:center;padding:18px 5px}
     .music-note{font-size:.75rem;color:var(--muted);line-height:1.4;margin-top:10px}
-    .music-upload-label{display:block;text-align:center;width:100%;padding:11px;background:var(--primary);color:var(--primary-text);border-radius:999px;font-weight:500;cursor:pointer;margin-top:12px}
+    .music-upload-label{display:block;text-align:center;width:100%;padding:11px;background:var(--primary);color:var(--primary-text);border-radius:999px;font-weight:500;cursor:pointer;margin-top:12px;
+       transition: all 0.2s ease-in-out;}
+    .music-upload-label:active{
+    transform: scale(0.95);
+    }
     .music-upload-label input{display:none}
     .music-chat-panel{min-width:0;width:100%}
     .music-chat-heading{font-size:1rem;font-weight:650;margin-bottom:4px}
