@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en" style="--primary: blue; --primary-text: #ffffff; --user: blue; --user-text: #ffffff;"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#111">
-  <title>VSL | Version S</title>
+  <title>VSL | Version V</title>
   <link rel="icon" href="https://mfi0212.github.io/MFI/mfi.aura.logo.png">
   <script src="vsl.lednder.account.js"></script>
   <style>
@@ -70,14 +68,16 @@
     .lock-input{flex: 1;
     padding: 10px 12px;
     border: 1px solid var(--border);
-    border-radius: 40px;
     background: var(--bg);
-    text-align: center;}
-    .lock-btn{    padding: 10px 20px;
+    border-radius: 60px;
+    corner-shape: squircle;}
+    .lock-btn{padding: 10px 20px;
     background: var(--primary);
     color: var(--primary-text);
-    border-radius: 999px;
-    font-weight: 500;}
+    border-radius: 8px;
+    font-weight: 500;
+    border-radius: 60px;
+    corner-shape: squircle;}
     .lock-error{color:#c00;text-align:center;margin-top:8px;font-size:.85rem}
     .lock-hint{text-align:center;font-size:.8rem;color:var(--muted);    margin-top: 15px;line-height:1.4}
     .faq-q{width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-size:.9rem}
@@ -142,7 +142,7 @@ button.back {
         transform: scale(0.95);
     }
     .menu-btn{
-     font-size: 15px;
+    font-size: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -152,15 +152,15 @@ button.back {
     color: white;
     border-radius: 999px;
     background: var(--primary);
-    font-weight: 500;
-    gap: 3px;
+    font-weight: 400;
     padding: 10px;
     height: 35px;
+    gap: 3px;
   }
-    .menu-btn svg {
+  .menu-btn svg {
     width: 21px;
     height: 21px;
-        fill: white;
+    fill: white;
 }
     .brand{flex:1;display:flex;align-items:center;gap:8px;min-width:0;    justify-content: center;}
 
@@ -197,30 +197,24 @@ button.back {
     background-position: center;
     background-repeat: no-repeat;
     }
-    .msg{
-      max-width: 95%;
-    padding: 10px 10px 8px 10px;
+    .msg{max-width: 95%;
+    padding: 8px 8px 5px 8px;
+    border-radius: 25px;
     transition: all 0.2s ease-in-out;
     word-break: break-word;
-    }
+    corner-shape: squircle;}
     .msg:active{
         transform: scale(0.95);
     }
-    .msg.bot{
-      align-self: flex-start;
+    .msg.bot{align-self: flex-start;
     background: var(--bot);
-    width: 95%;
-    max-width: 400px;
-    border-radius: 15px 15px 15px 5px;
-    }
-    
-    .msg.user{
-          align-self: flex-end;
+    width: 90%;
+    max-width: 400px;}
+    .msg.user{    align-self: flex-end;
     background: var(--primary);
-    color: var(--primary-text);width: 25%;
-    max-width: 100px;
-    border-radius: 15px 15px 5px 15px;
-    }
+    color: var(--primary-text);
+    width: 23%;
+    max-width: 100px;}
     .msg .meta{    font-size: .65rem;
     opacity: .5;
     margin-top: 5px;
@@ -237,14 +231,15 @@ button.back {
     .msg .qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;display: none;}
     .msg .qs button{padding:5px 10px;border:1px solid var(--border);border-radius:6px;font-size:.8rem;background:var(--bg)}
     .msg .site-link{
-        display: block;
-    padding: 7px;
-    margin-top: 6px;
+     display: block;
+    padding: 6px 10px;
+    margin-top: 5px;
     border: none;
-    border-radius: 28px;
     background: var(--bg);
     text-decoration: none;
     text-align: center;
+    border-radius: 30px;
+    corner-shape: squircle;
     text-transform: capitalize;
     }
     .msg .site-link:active{opacity:.7}
@@ -305,29 +300,30 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     transform: translateY(120%);
     transition: transform .2s ease;
     padding-bottom: env(safe-area-inset-bottom);
-    border-radius: 35px;
+    border-radius: 60px;
+    corner-shape: squircle;
     }
     .menu-bar-in-option {
-       padding: 15px;
+   padding: 16px;
     overflow-y: auto;
-    height: 425px;
+    height: 400px;
     scrollbar-width: none;
     display: flex;
     flex-direction: column;
     gap: 5px;
-  }
+}
     .sheet.open{transform:translateY(0)}
     .sheet-title{
-      text-align: center;
+        text-align: center;
     font-weight: 600;
-    padding: 15px 0px;
+    padding: 13px 0px 15px 0;
     position: sticky;
-    top: -18px;
-    border-radius: 30px 30px 0 0;
-    z-index: 0;
-    backdrop-filter: blur(5px);
+    top: -15px;
+    border-radius: 25px 25px 0 0;
+    backdrop-filter: blur(3px);
     border-bottom: 1px solid var(--border);
     width: 100%;
+    corner-shape: squircle;
 }
     .sheet-item{
       width: 100%;
@@ -346,12 +342,13 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     .modal-bg.open{opacity:1;pointer-events:auto}
     .modal{background: var(--bot);
     border: 1px solid var(--border);
-    border-radius: 35px;
     padding: 20px;
     width: 100%;
     max-width: 320px;
     max-height: 80vh;
-    overflow-y: auto;}
+    overflow-y: auto;
+    border-radius: 60px;
+    corner-shape: squircle;}
     .modal h3{margin-bottom: 15px;
     display: flex;
     justify-content: center;
@@ -372,8 +369,41 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     text-align: center;
     font-weight: 500;}
     .modal .font-row{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px 0}
-    .modal .font-row button{width:36px;height:36px;border:1px solid var(--border);border-radius:8px;font-size:1.1rem}
+    .modal .font-row button{border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 300;
+    font-size: 21px;
+    background: var(--bg);
+    width: 40px;
+    height: 40px;}
     .modal input[type=file]{width:100%;margin:10px 0;font-size:.85rem}
+
+
+    /* Music player */
+    .music-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .music-track{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:18px;background:var(--bg)}
+    .music-track-info{min-width:0;flex:1}
+    .music-track-title{font-size:.88rem;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .music-track-sub{font-size:.72rem;color:var(--muted);margin-top:2px}
+    .music-track button{flex-shrink:0;border-radius:50%;width:36px;height:36px;background:var(--primary);color:var(--primary-text);display:grid;place-items:center}
+    .music-track .delete-track{background:transparent;color:#d33;border:1px solid var(--border);font-size:1rem}
+    .music-player{margin-top:14px;padding:12px;border-radius:18px;background:var(--bg);border:1px solid var(--border)}
+    .music-player-title{font-size:.82rem;font-weight:600;margin-bottom:8px;overflow-wrap:anywhere}
+    .music-player audio{width:100%;height:38px}
+    .music-actions{display:flex;gap:8px;margin-top:12px}
+    .music-actions .btn{margin-top:0;flex:1}
+    .music-empty{font-size:.82rem;color:var(--muted);text-align:center;padding:18px 5px}
+    .music-note{font-size:.75rem;color:var(--muted);line-height:1.4;margin-top:10px}
+    .music-upload-label{display:block;text-align:center;width:100%;padding:11px;background:var(--primary);color:var(--primary-text);border-radius:999px;font-weight:500;cursor:pointer;margin-top:12px}
+    .music-upload-label input{display:none}
+    .music-chat-panel{min-width:0;width:100%}
+    .music-chat-heading{font-size:1rem;font-weight:650;margin-bottom:4px}
+    .music-chat-sub{font-size:.78rem;color:var(--muted);line-height:1.4}
+    .music-chat-panel .music-list{margin-top:12px}
+    .music-chat-panel .music-player{max-width:100%}
+    .music-chat-panel .music-player audio{display:block;max-width:100%}
 
     /* Color picker */
     .color-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
@@ -388,7 +418,7 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     }
   </style>
 </head>
-<body>
+<body data-theme="light">
 
 <!-- LOGIN -->
 <div id="lockScreen">
@@ -403,7 +433,7 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
       <input type="text" id="passwordInput" class="lock-input" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkPassword()">
       <button class="lock-btn" onclick="checkPassword()">Login</button>
     </div>
-    <p id="lockError" class="lock-error" hidden>Wrong password.</p>
+    <p id="lockError" class="lock-error" hidden="">Wrong password.</p>
     <div class="lock-hint">
       No active borrow/lend? Contact your coordinator.<br>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form" target="_blank" rel="noopener">Issue form</a>
@@ -411,11 +441,11 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
   </div>
   <div>
     <button class="faq-q" onclick="toggleFAQ(this)">What is VSL? <span>+</span></button>
-    <div class="faq-a" hidden>Service from BS&amp;MFI for verified accounts to view borrowing/lending records and notes.</div>
+    <div class="faq-a" hidden="">Service from BS&amp;MFI for verified accounts to view borrowing/lending records and notes.</div>
     <button class="faq-q" onclick="toggleFAQ(this)">Why can't I log in? <span>+</span></button>
-    <div class="faq-a" hidden>You need an active registered record and the correct password. Contact your coordinator if needed.</div>
+    <div class="faq-a" hidden="">You need an active registered record and the correct password. Contact your coordinator if needed.</div>
     <button class="faq-q" onclick="toggleFAQ(this)">What is Premium+? <span>+</span></button>
-    <div class="faq-a" hidden>Unlocks full details, dark theme, custom chat background, main color and profile picture. Contact coordinator · ₹160/mo or ₹1500/yr.</div>
+    <div class="faq-a" hidden="">Unlocks full details, dark theme, custom chat background, main color and profile picture. Contact coordinator · ₹160/mo or ₹1500/yr.</div>
   </div>
   <div class="lock-footer">
     <a href="#" onclick="openModal('termsModal');return false">Terms</a> ·
@@ -425,9 +455,9 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
 </div>
 
 <!-- CHAT -->
-<div id="chatApp" hidden>
+<div id="chatApp" hidden="">
   <header class="topbar">
-    <button class="back" onclick="doAction('logout')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-0.3L7.63,13.28q-0.27-0.27-0.4-0.61T7.09,12t0.13-0.67t0.4-0.61L15.3,3.05q0.3-0.3 0.71-0.29t0.71,0.31t0.3,0.7t-0.3,0.7L9.18,12Z"/></svg></button>
+    <button class="back" onclick="doAction('logout')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-0.3L7.63,13.28q-0.27-0.27-0.4-0.61T7.09,12t0.13-0.67t0.4-0.61L15.3,3.05q0.3-0.3 0.71-0.29t0.71,0.31t0.3,0.7t-0.3,0.7L9.18,12Z"></path></svg></button>
     <div class="brand">
       <div>
         <strong id="accountLabel">Holder name</strong>
@@ -443,11 +473,11 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
 
   <div class="lin-bg-adder">
     <div class="bottombar">
-   <div class="menu-option-style">
-      <button class="menu-btn" onclick="openSheet()" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M5.31,20.5q-0.76,0-1.28-0.52T3.5,18.69V5.31q0-0.76 0.52-1.28T5.31,3.5H18.69q0.76,0 1.28,0.52T20.5,5.31V18.69q0,0.76-0.52,1.28T18.69,20.5H5.31Zm0-1.5H18.69q0.12,0 0.21-0.1T19,18.69V8.08H5V18.69q0,0.12 0.1,0.21T5.31,19Z"/></svg> Open</button>
+    <div class="menu-option-style">
+      <button class="menu-btn" onclick="openSheet()" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M4,18q-0.42,0-0.71-0.29Q3,17.43 3,17t0.29-0.71T4,16H20q0.43,0 0.71,0.29T21,17t-0.29,0.71T20,18H4Zm0-5q-0.42,0-0.71-0.29Q3,12.43 3,12t0.29-0.71T4,11H20q0.43,0 0.71,0.29T21,12t-0.29,0.71T20,13H4ZM4,8Q3.58,8 3.29,7.71Q3,7.43 3,7T3.29,6.29T4,6H20q0.43,0 0.71,0.29T21,7T20.71,7.71T20,8H4Z"></path></svg> Menu</button>
     </div>
     <input type="text" id="chatInput" rows="1" placeholder="Message" onkeydown="onKey(event)">
-    <button class="send-btn" onclick="send()" aria-label="Send"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M11.25,7.37L6.08,12.54q-0.22,0.22-0.52,0.22T5.03,12.53Q4.81,12.29 4.8,12t0.22-0.53l6.34-6.34q0.14-0.14 0.3-0.2T12,4.88t0.34,0.06t0.3,0.2l6.34,6.34q0.21,0.21 0.21,0.51t-0.21,0.54q-0.23,0.23-0.53,0.23T17.9,12.53L12.75,7.37V18.75q0,0.32-0.22,0.53T12,19.5t-0.53-0.22t-0.22-0.53V7.37Z"/></svg></button>
+    <button class="send-btn" onclick="send()" aria-label="Send"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M11.25,7.37L6.08,12.54q-0.22,0.22-0.52,0.22T5.03,12.53Q4.81,12.29 4.8,12t0.22-0.53l6.34-6.34q0.14-0.14 0.3-0.2T12,4.88t0.34,0.06t0.3,0.2l6.34,6.34q0.21,0.21 0.21,0.51t-0.21,0.54q-0.23,0.23-0.53,0.23T17.9,12.53L12.75,7.37V18.75q0,0.32-0.22,0.53T12,19.5t-0.53-0.22t-0.22-0.53V7.37Z"></path></svg></button>
   </div>
   </div>
 
@@ -458,15 +488,16 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
       <button class="sheet-item" onclick="doAction('details')">My Details</button>
       <button class="sheet-item" onclick="doAction('total')">Total</button>
       <button class="sheet-item" onclick="doAction('notes')">Notes</button>
+      <button class="sheet-item" onclick="doAction('music')">Music</button>
       <button class="sheet-item" onclick="doAction('sites')">Allocated sites</button>
       <button class="sheet-item" onclick="doAction('faq')">FAQ</button>
       <button class="sheet-item" onclick="doAction('terms')">Terms</button>
       <button class="sheet-item" onclick="doAction('report')">Report</button>
       <button class="sheet-item" onclick="doAction('font')">Font size</button>
-      <button class="sheet-item" id="themeItem" onclick="doAction('theme')" hidden>Theme <span class="badge">Premium+</span></button>
-      <button class="sheet-item" id="bgItem" onclick="doAction('bg')" hidden>Background image <span class="badge">Premium+</span></button>
-      <button class="sheet-item" id="colorItem" onclick="doAction('color')" hidden>Main color <span class="badge">Premium+</span></button>
-      <button class="sheet-item" id="avatarItem" onclick="doAction('avatar')" hidden>Profile picture <span class="badge">Premium+</span></button>
+      <button class="sheet-item" id="themeItem" onclick="doAction('theme')" hidden="">Theme <span class="badge">Premium+</span></button>
+      <button class="sheet-item" id="bgItem" onclick="doAction('bg')" hidden="">Background image <span class="badge">Premium+</span></button>
+      <button class="sheet-item" id="colorItem" onclick="doAction('color')" hidden="">Main color <span class="badge">Premium+</span></button>
+      <button class="sheet-item" id="avatarItem" onclick="doAction('avatar')" hidden="">Profile picture <span class="badge">Premium+</span></button>
       <button class="sheet-item" onclick="doAction('premium')">Premium+</button>
       <button class="sheet-item" onclick="doAction('logout')">Logout</button>
     </div>
@@ -478,13 +509,14 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
   <div class="modal">
     <button class="close" onclick="closeModal('premiumModal')">✕</button>
     <h3>Premium+</h3>
-    <p>Unlocks full account details, dark theme, custom background, main color and profile picture.</p>
+    <p>Unlocks full account details, dark theme, custom background, main color, profile picture and music upload/delete controls.</p>
     <ul>
       <li>Borrowed By, Interest Rate, Days Passed</li>
       <li>Dark / Light theme</li>
       <li>Custom chat background image</li>
-      <li>Change main color (buttons & bubbles)</li>
+      <li>Change main color (buttons &amp; bubbles)</li>
       <li>Custom profile picture</li>
+      <li>Upload and delete songs in the chat music player</li>
     </ul>
     <p>Monthly ₹160 · Annual ₹1500<br>Contact your coordinator.</p>
     <button class="btn" onclick="closeModal('premiumModal')">OK</button>
@@ -496,9 +528,9 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     <button class="close" onclick="closeModal('fontModal')">✕</button>
     <h3>Font size</h3>
     <div class="font-row">
-      <button onclick="changeFont(-1)">−</button>
+      <button onclick="changeFont(-1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6.25,12.75q-0.32,0-0.53-0.22T5.5,12t0.22-0.53t0.53-0.22h11.5q0.32,0 0.53,0.22T18.5,12t-0.22,0.53t-0.53,0.22H6.25Z"></path></svg></button>
       <span id="fontLabel">15</span>
-      <button onclick="changeFont(1)">+</button>
+      <button onclick="changeFont(1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M11.25,12.75h-5q-0.32,0-0.53-0.22T5.5,12t0.22-0.53t0.53-0.22h5v-5q0-0.32 0.22-0.53T12,5.5t0.53,0.22t0.22,0.53v5h5q0.32,0 0.53,0.22T18.5,12t-0.22,0.53t-0.53,0.22h-5v5q0,0.32-0.22,0.53T12,18.5t-0.53-0.22t-0.22-0.53v-5Z"></path></svg></button>
     </div>
   </div>
 </div>
@@ -533,6 +565,7 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
   </div>
 </div>
 
+
 <div class="modal-bg" id="termsModal">
   <div class="modal">
     <button class="close" onclick="closeModal('termsModal')">✕</button>
@@ -556,6 +589,15 @@ const THEME_KEY  = "vslChatTheme_";
 const BG_KEY     = "vslChatBg_";
 const COLOR_KEY  = "vslChatColor_";
 const AVATAR_KEY = "vslChatAvatar_";
+const MUSIC_DB_NAME = "vslChatMusicDB";
+const MUSIC_STORE_NAME = "tracks";
+const DEFAULT_MUSIC = [
+  { id:"default-wonderful-world", title:"What A Wonderful World", artist:"Louis Armstrong", url:"https://blackswan19.github.io/bsfesta/english/What%20A%20Wonderful%20World.mp3", builtin:true },
+  { id:"default-bodies", title:"Bodies", artist:"Offset & JID", url:"https://blackswan19.github.io/bsfesta/english/Offset%20&%20JID%20-%20Bodies%20(Official%20Audio)%20_%202025%20Hip-Hop%20Collab%20-%20(320%20Kbps).mp3", builtin:true },
+  { id:"default-they-dont-care", title:"They Don't Care About Us", artist:"Michael Jackson", url:"https://blackswan19.github.io/bsfesta/english/Michael%20Jackson%20-%20They%20Don't%20Care%20About%20Us%20(Lyrics%20Video)%20-%20(320%20Kbps).mp3", builtin:true },
+  { id:"default-rasputin", title:"Rasputin", artist:"Boney M", url:"https://blackswan19.github.io/bsfesta/english/Boney%20M%20-%20Rasputin%20(Lyrics)%20-%20(320%20Kbps).mp3", builtin:true },
+  { id:"default-gangstas-paradise", title:"Gangsta's Paradise", artist:"Coolio ft. L.V.", url:"https://blackswan19.github.io/bsfesta/english/Coolio%20-%20Gangstas%20Paradise%20(Lyrics)%20ft.%20L.V..mp3", builtin:true }
+];
 
 const DEFAULT_AVATAR = "https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png";
 const DEFAULT_COLOR  = "blue";
@@ -735,6 +777,242 @@ function changeFont(d){
   try{ localStorage.setItem(FONT_KEY, fontSize); }catch{}
 }
 
+
+/* ---------- Music player ---------- */
+let musicDBPromise = null;
+let currentMusicObjectURL = null;
+
+function openMusicDB(){
+  if(!("indexedDB" in window)) return Promise.reject(new Error("IndexedDB is not supported in this browser."));
+  if(musicDBPromise) return musicDBPromise;
+  musicDBPromise = new Promise((resolve,reject) => {
+    const request = indexedDB.open(MUSIC_DB_NAME, 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if(!db.objectStoreNames.contains(MUSIC_STORE_NAME)){
+        const store = db.createObjectStore(MUSIC_STORE_NAME, {keyPath:"id"});
+        store.createIndex("userId", "userId", {unique:false});
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Could not open music storage."));
+  });
+  return musicDBPromise;
+}
+
+async function getUploadedSongs(){
+  if(!user) return [];
+  const db = await openMusicDB();
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(MUSIC_STORE_NAME, "readonly");
+    const request = tx.objectStore(MUSIC_STORE_NAME).index("userId").getAll(user.id);
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error || new Error("Could not load songs."));
+  });
+}
+
+async function saveUploadedSong(song){
+  const db = await openMusicDB();
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(MUSIC_STORE_NAME, "readwrite");
+    tx.objectStore(MUSIC_STORE_NAME).put(song);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error || new Error("Could not save song."));
+  });
+}
+
+async function removeUploadedSong(id){
+  const db = await openMusicDB();
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(MUSIC_STORE_NAME, "readwrite");
+    tx.objectStore(MUSIC_STORE_NAME).delete(id);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error || new Error("Could not delete song."));
+  });
+}
+
+function getDeletedDefaultSongs(){
+  if(!user) return [];
+  try{
+    const data = JSON.parse(localStorage.getItem("vslDeletedMusic_" + user.id) || "[]");
+    return Array.isArray(data) ? data : [];
+  }catch{return [];}
+}
+
+function setDeletedDefaultSongs(ids){
+  if(!user) return;
+  try{ localStorage.setItem("vslDeletedMusic_" + user.id, JSON.stringify(ids)); }catch{}
+}
+
+function stopMusic(){
+  const audio = $("musicAudio");
+  if(audio){
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+  }
+  if(currentMusicObjectURL){
+    URL.revokeObjectURL(currentMusicObjectURL);
+    currentMusicObjectURL = null;
+  }
+  const player = $("musicPlayer");
+  if(player) player.hidden = true;
+}
+
+async function playMusic(track){
+  const audio = $("musicAudio");
+  if(currentMusicObjectURL){
+    URL.revokeObjectURL(currentMusicObjectURL);
+    currentMusicObjectURL = null;
+  }
+  let src = track.url;
+  if(track.file){
+    currentMusicObjectURL = URL.createObjectURL(track.file);
+    src = currentMusicObjectURL;
+  }
+  $("musicNowPlaying").textContent = track.title || "Now playing";
+  $("musicPlayer").hidden = false;
+  audio.src = src;
+  audio.load();
+  try{
+    await audio.play();
+  }catch(error){
+    reply("Tap the play button in the music player to start this song.");
+  }
+}
+
+async function renderMusicList(){
+  if(!user) return;
+  const list = $("musicList");
+  list.innerHTML = '<div class="music-empty">Loading songs…</div>';
+  const premium = isPrem(user);
+  $("premiumMusicTools").hidden = !premium;
+  $("basicMusicNote").hidden = premium;
+
+  try{
+    const deleted = premium ? getDeletedDefaultSongs() : [];
+    const defaults = DEFAULT_MUSIC.filter(track => !deleted.includes(track.id));
+    const uploaded = premium ? await getUploadedSongs() : [];
+    const tracks = [...defaults, ...uploaded];
+    list.innerHTML = "";
+
+    if(!tracks.length){
+      list.innerHTML = '<div class="music-empty">No songs in your list. Upload a song to get started.</div>';
+      return;
+    }
+
+    tracks.forEach(track => {
+      const row = document.createElement("div");
+      row.className = "music-track";
+
+      const info = document.createElement("div");
+      info.className = "music-track-info";
+      const title = document.createElement("div");
+      title.className = "music-track-title";
+      title.textContent = track.title || "Untitled song";
+      const sub = document.createElement("div");
+      sub.className = "music-track-sub";
+      sub.textContent = track.artist || (track.builtin ? "VSL playlist" : "Uploaded song");
+      info.append(title, sub);
+
+      const play = document.createElement("button");
+      play.type = "button";
+      play.textContent = "▶";
+      play.setAttribute("aria-label", "Play " + (track.title || "song"));
+      play.addEventListener("click", () => playMusic(track));
+      row.append(info, play);
+
+      if(premium){
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "delete-track";
+        del.textContent = "×";
+        del.setAttribute("aria-label", "Delete " + (track.title || "song"));
+        del.addEventListener("click", async () => {
+          if(!confirm('Delete "' + (track.title || "this song") + '" from your music list?')) return;
+          try{
+            if(track.builtin){
+              const ids = getDeletedDefaultSongs();
+              if(!ids.includes(track.id)) ids.push(track.id);
+              setDeletedDefaultSongs(ids);
+            }else{
+              await removeUploadedSong(track.id);
+            }
+            if($("musicNowPlaying").textContent === track.title) stopMusic();
+            await renderMusicList();
+          }catch(error){
+            alert("Could not delete this song.");
+          }
+        });
+        row.append(del);
+      }
+      list.appendChild(row);
+    });
+  }catch(error){
+    list.innerHTML = '<div class="music-empty">Could not load songs in this browser.</div>';
+  }
+}
+
+async function uploadMusicFiles(input){
+  if(!isPrem(user)){
+    input.value = "";
+    openModal("premiumModal");
+    return;
+  }
+  const files = Array.from(input.files || []);
+  if(!files.length) return;
+  try{
+    for(const file of files){
+      if(!file.type.startsWith("audio/")){
+        alert(file.name + " is not an audio file and was skipped.");
+        continue;
+      }
+      const id = "upload-" + user.id + "-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+      await saveUploadedSong({
+        id,
+        userId:user.id,
+        title:file.name.replace(/\.[^.]+$/, ""),
+        artist:"Uploaded song",
+        file,
+        addedAt:new Date().toISOString()
+      });
+    }
+    await renderMusicList();
+  }catch(error){
+    alert("Could not save the song. Your browser storage may be full.");
+  }finally{
+    input.value = "";
+  }
+}
+
+function openMusic(){
+  if(!user) return;
+  const existing = $("musicChatPanel");
+  if(existing){
+    existing.scrollIntoView({behavior:"smooth", block:"nearest"});
+    renderMusicList();
+    return;
+  }
+  const panel = add(
+    '<div id="musicChatPanel" class="music-chat-panel">' +
+      '<div class="music-chat-heading">Music</div>' +
+      '<div class="music-chat-sub">Choose a song to play here in the chat.</div>' +
+      '<div id="musicList" class="music-list"></div>' +
+      '<div id="musicPlayer" class="music-player" hidden>' +
+        '<div class="music-player-title" id="musicNowPlaying">Now playing</div>' +
+        '<audio id="musicAudio" controls preload="none"></audio>' +
+      '</div>' +
+      '<div id="premiumMusicTools" hidden>' +
+        '<label class="music-upload-label">+ Upload a song<input type="file" id="musicUpload" accept="audio/*" multiple onchange="uploadMusicFiles(this)"></label>' +
+        '<p class="music-note">Uploaded files are saved only in this browser on this device.</p>' +
+      '</div>' +
+      '<p class="music-note" id="basicMusicNote">Premium+ is required to upload or delete songs.</p>' +
+    '</div>', "bot"
+  );
+  panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+  renderMusicList();
+}
+
 /* Login */
 function checkPassword(){
   const v = $("passwordInput").value.trim();
@@ -769,6 +1047,7 @@ function login(u){
   ]);
 }
 function logout(){
+  stopMusic();
   user = null;
   $("chatApp").hidden = true;
   $("lockScreen").hidden = false;
@@ -882,7 +1161,7 @@ function showSites(){
     reply("No allocated sites for this account.");
     return;
   }
-  let h = "<b>Allocated sites</b> (" + sites.length + ")";
+  let h = "<b>Allocated sites for you</b> (" + sites.length + ")";
   sites.forEach(s => {
     const text = esc(s.text || "Link");
     const href = esc(s.href || "#");
@@ -903,6 +1182,7 @@ function doAction(a){
   if(a === "details") showDetails();
   else if(a === "total") showTotal();
   else if(a === "notes") showNotes();
+  else if(a === "music") openMusic();
   else if(a === "sites") showSites();
   else if(a === "faq") showFAQ();
   else if(a === "terms") openModal("termsModal");
@@ -928,6 +1208,7 @@ function handle(low, orig){
   if(low === "details" || low === "my details" || low === "detail") showDetails();
   else if(low === "total" || low === "summary") showTotal();
   else if(low === "notes" || low === "my notes") showNotes();
+  else if(low === "music" || low === "play music" || low === "songs") openMusic();
   else if(low === "sites" || low === "allocated sites" || low === "site") showSites();
   else if(low.startsWith("note:") || low.startsWith("note ")) saveNote(orig.replace(/^note:\s*/i, "").replace(/^note\s+/i, ""));
   else if(low === "faq" || low === "help") showFAQ();
@@ -962,5 +1243,5 @@ document.addEventListener("keydown", e => {
 applyTheme("light");
 applyPrimaryColor(DEFAULT_COLOR);
 </script>
-</body>
-</html>
+
+</body></html>
