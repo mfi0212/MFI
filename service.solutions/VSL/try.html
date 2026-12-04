@@ -5,7 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
-<title>Lending Account</title>
+<title>BS&MFI | STL</title>
+<link rel="icon" href="https://mfi0212.github.io/MFI/mfi.aura.logo.png">
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
 * {
@@ -19,7 +21,15 @@
     padding: 0;
     box-sizing: border-box;
 }
-
+* {
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
 body {
     background: #000;
     color: #fff;
@@ -32,27 +42,52 @@ button, input {
 }
 
 .container {
-    max-width: 600px;
+   max-width: 600px;
     margin: auto;
-    padding: 25px 20px 40px;
+    padding: 0px 15px 40px;
 }
 
 /* HEADER */
 
 .header {
-   display: flex;
+  display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 0 0 25px;
+    margin: 0;
     position: sticky;
-    top: 0;
+    top: -5px;
     background: linear-gradient(180deg, black 50%, transparent);
-    padding: 20px 0;
+    padding: 20px 0 0px 0;
 }
 
 .header-title {
    font-size: 10px;
     font-weight: 500;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+   width: 45px;
+    height: 45px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+}
+.login-contrainer {
+        margin: 30px 0;
+}
+.logo h3 {
+    font-size: 18px;
+}
+
+.logo p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
 }
 
 .icon-btn {
@@ -74,7 +109,6 @@ button#backBtn span {
 }
 
 .login {
-    margin: 100px auto;
     max-width: 400px;
 }
 
@@ -119,7 +153,7 @@ button#backBtn span {
 }
 
 .error {
-    color: #ff6868;
+    color: red;
     font-size: 13px;
     margin-top: 15px;
 }
@@ -134,7 +168,7 @@ button#backBtn span {
     color: #999;
     font-size: 13px;
     font-weight: 400;
-    margin: 30px 0 12px;
+    margin: 25px 15px 12px;
 }
 
 .welcome {
@@ -334,10 +368,6 @@ button#backBtn span {
 }
 
 @media(max-width: 380px) {
-    .container {
-        padding: 18px 15px;
-    }
-
     .summary-main .amount {
         font-size: 33px;
     }
@@ -354,22 +384,17 @@ button#backBtn span {
 
 <div class="container">
 
-    <!-- HEADER -->
-
     <header class="header">
         <button class="icon-btn" id="backBtn"
             onclick="goBack()" style="display:none">
             <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-0.3L7.63,13.28q-0.27-0.27-0.4-0.61T7.09,12t0.13-0.67t0.4-0.61L15.3,3.05q0.3-0.3 0.71-0.29t0.71,0.31t0.3,0.7t-0.3,0.7L9.18,12Z"/></svg></span>
         </button>
-
-        <div class="header-title"><h1 id="userName">Lending Account</h1></div>
-
+<div class="header-title"><h1 id="userName">Lending Account</h1></div>
         <button style="display: block;
     background: transparent;
     box-shadow: unset;
     backdrop-filter: unset;" class="icon-btn" id="logoutBtn"
             onclick="logout()" >
-           
         </button>
     </header>
 
@@ -378,8 +403,17 @@ button#backBtn span {
 
     <section class="login" id="login">
 
-        <h1>Welcome back</h1>
+        <div class="logo">
+        <img src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png" alt="VSL">
+        <div>
+            <h3>STL</h3>
+            <p>Powered by BS&MFI</p>
+        </div>
+    </div>
 
+    <div class="login-contrainer">
+        
+        <h1>Welcome,</h1>
         <p class="description">
             Login to view your borrowing records,
             interest and outstanding balance.
@@ -389,7 +423,7 @@ button#backBtn span {
 
             <input
                 class="input"
-                type="password"
+                type="text"
                 id="password"
                 placeholder="Enter your password"
                 required
@@ -403,6 +437,7 @@ button#backBtn span {
 
         <p class="error" id="error"></p>
 
+    </div>
     </section>
 
 
@@ -489,11 +524,8 @@ button#backBtn span {
 
 
 <script>
-
-// ========================================
-// USERS AND BORROWING RECORDS
-// ========================================
-
+document.addEventListener("gesturestart", e => e.preventDefault());
+document.addEventListener('contextmenu', e => e.preventDefault());
 const USERS = [
 
     {
@@ -574,7 +606,7 @@ function loginUser(event) {
     if (!user) {
 
         document.getElementById("error").textContent =
-            "Incorrect password. Please try again.";
+            "Incorrect password. try again.";
 
         return;
     }
@@ -786,11 +818,6 @@ function showDashboard() {
         currentUser.loans.length;
 
 }
-
-
-// ========================================
-// BACK AND LOGOUT
-// ========================================
 
 function goBack() {
     logout();
