@@ -414,15 +414,23 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     corner-shape: squircle;}
     .music-player-title{font-size:.86rem;font-weight:650;margin-bottom:12px;overflow-wrap:anywhere;text-align:center}
     .music-player audio{display:none}
-    .music-progress-row{width: 100%;
+    .music-progress-row{display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .68rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    width: 100%;
+    white-space: nowrap;}
+    .music-progress{width: 100%;
     height: 4px;
     accent-color: var(--primary);
-    min-width: 0;
     cursor: pointer;
+    min-width: 0;
     -webkit-appearance: none;
     appearance: none;
-    background: var(--bot);border-radius: 99px;}
-    .music-progress{width:100%;height:4px;accent-color:var(--primary);cursor:pointer;min-width:0}
+    border-radius: 99px;
+    background: var(--bot);}
     .music-controls{display: flex;
     align-items: center;
     margin: 12px 0 14px;
