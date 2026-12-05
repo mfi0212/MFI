@@ -76,14 +76,14 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎉🎈, Click th
     name: "P.Chandrahass",
     password: "Bhu@124",
     premium: false,
- showCustomContent: "no",
+ showCustomContent: "yes",
 customContent: {
   type: "image",
   value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
-  url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
+  url: "https://mfi0212.github.io/MFI/service.solutions/VSL/special/offer"
 },
-showSpecialNotice: "no",
-specialNoticeText: "Mr., you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
+showSpecialNotice: "yes",
+specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
     sites: [
        {
         text: "calculator",
