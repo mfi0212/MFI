@@ -112,6 +112,13 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer ğŸŠğ
         takenDate: "2026-12-03",
         interestPaid: 0
       },
+ {
+        borrowedBy: "P.Chandrahass",
+        amount: 50000,
+        interest: 2.25,
+        takenDate: "2026-12-05",
+        interestPaid: 0
+      },
     ]
   },
 
