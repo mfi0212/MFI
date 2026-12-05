@@ -7,34 +7,24 @@
 <meta name="theme-color" content="#000000">
 <title>BS&MFI | STL</title>
 <link rel="icon" href="https://mfi0212.github.io/MFI/mfi.aura.logo.png">
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
+
+<style>
 * {
-	font-family: 'Inter', system-ui, -apple-system, sans-serif;
-	margin:0; padding:0;box-sizing: border-box;
-	letter-spacing: 0.4px;
-  scrollbar-width: thin;
-}
-* {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    letter-spacing: 0.4px;
+    scrollbar-width: thin;
+    -webkit-tap-highlight-color: transparent;
 }
-* {
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
+
 body {
     background: #000;
     color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
+    user-select: none;
 }
 
 button, input {
@@ -42,56 +32,38 @@ button, input {
 }
 
 .container {
-   max-width: 600px;
+    max-width: 600px;
     margin: auto;
-    padding: 0px 15px 40px;
+    padding: 0 15px 40px;
 }
 
 /* HEADER */
 
 .header {
-  display: flex;
+   display: flex;
     align-items: center;
     justify-content: space-between;
     margin: 0;
     position: sticky;
     top: -5px;
     background: linear-gradient(180deg, black 50%, transparent);
-    padding: 20px 0 0px 0;
+    padding: 25px 0 0;
+    min-height: 65px;
+    z-index: 10;
 }
 
 .header-title {
-   font-size: 10px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
     font-weight: 500;
-}
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.logo img {
-   width: 45px;
-    height: 45px;
-    object-fit: contain;
-    background: white;
-    border-radius: 50%;
-}
-.login-contrainer {
-        margin: 30px 0;
-}
-.logo h3 {
-    font-size: 18px;
-}
-
-.logo p {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 3px;
+    text-align: center;
+    white-space: nowrap;
 }
 
 .icon-btn {
-   width: 44px;
+    width: 44px;
     height: 44px;
     border: none;
     border-radius: 50%;
@@ -99,17 +71,61 @@ button, input {
     color: white;
     font-size: 23px;
     cursor: pointer;
-    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+    box-shadow: inset -0.8px 0 0 #0000001c, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001c, inset 0 -0.8px 0 #ffffff1f;
     backdrop-filter: blur(2px);
+    justify-content: center;
+    align-items: center;
 }
-button#backBtn span {
+
+.icon-btn span {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
+#backBtn,
+#logoutBtn {
+    display: none;
+}
+
+#logoutBtn {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+/* LOGIN */
+
 .login {
     max-width: 400px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+}
+
+.logo h3 {
+    font-size: 18px;
+}
+
+.logo p {
+    color: #999;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.login-contrainer {
+    margin: 30px 0;
 }
 
 .login h1 {
@@ -153,7 +169,7 @@ button#backBtn span {
 }
 
 .error {
-    color: red;
+    color: #ff4545;
     font-size: 13px;
     margin-top: 15px;
 }
@@ -186,10 +202,10 @@ button#backBtn span {
     margin-top: 5px;
 }
 
-/* CARDS */
+/* SUMMARY CARDS */
 
 .card {
-   background: #1e1e1e;
+    background: #1e1e1e;
     border-radius: 30px;
     padding: 15px;
     margin-bottom: 10px;
@@ -244,10 +260,10 @@ button#backBtn span {
     gap: 18px;
 }
 
-/* AVAILABLE BALANCE */
+/* BALANCE */
 
 .balance-card {
-  background: #1e1e1e;
+    background: #1e1e1e;
     border-radius: 30px;
     padding: 15px;
     text-align: center;
@@ -384,18 +400,30 @@ button#backBtn span {
 
 <div class="container">
 
+    <!-- HEADER -->
+
     <header class="header">
+
         <button class="icon-btn" id="backBtn"
-            onclick="goBack()" style="display:none">
-            <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-0.3L7.63,13.28q-0.27-0.27-0.4-0.61T7.09,12t0.13-0.67t0.4-0.61L15.3,3.05q0.3-0.3 0.71-0.29t0.71,0.31t0.3,0.7t-0.3,0.7L9.18,12Z"/></svg></span>
+            onclick="goBack()" aria-label="Back">
+            <span>
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    height="24px" width="24px"
+                    fill="#e3e3e3">
+                    <path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-.3L7.63,13.28q-.27-.27-.4-.61T7.09,12t.13-.67t.4-.61L15.3,3.05q.3-.3.71-.29t.71.31t.3.7t-.3.7L9.18,12Z"/>
+                </svg>
+            </span>
         </button>
-<div class="header-title"><h1 id="userName">Lending Account</h1></div>
-        <button style="display: block;
-    background: transparent;
-    box-shadow: unset;
-    backdrop-filter: unset;" class="icon-btn" id="logoutBtn"
-            onclick="logout()" >
+
+        <div class="header-title">
+            <h1 id="userName">Lending Account</h1>
+        </div>
+
+        <button class="icon-btn" id="logoutBtn"
+            onclick="logout()" aria-label="Logout">
         </button>
+
     </header>
 
 
@@ -404,40 +432,44 @@ button#backBtn span {
     <section class="login" id="login">
 
         <div class="logo">
-        <img src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png" alt="VSL">
-        <div>
-            <h3>STL</h3>
-            <p>Powered by BS&MFI</p>
+            <img src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png" alt="VSL">
+
+            <div>
+                <h3>STL</h3>
+                <p>Powered by BS&MFI</p>
+            </div>
         </div>
-    </div>
 
-    <div class="login-contrainer">
-        
-        <h1>Welcome,</h1>
-        <p class="description">
-            Login to view your borrowing records,
-            interest and outstanding balance.
-        </p>
+        <div class="login-contrainer">
 
-        <form onsubmit="loginUser(event)">
+            <h1>Welcome,</h1>
 
-            <input
-                class="input"
-                type="text"
-                id="password"
-                placeholder="Enter your password"
-                required
-            >
+            <p class="description">
+                Login to view your borrowing records,
+                interest and outstanding balance.
+            </p>
 
-            <button class="primary" type="submit">
-                Login
-            </button>
+            <form onsubmit="loginUser(event)">
 
-        </form>
+                <input
+                    class="input"
+                    type="text"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
 
-        <p class="error" id="error"></p>
+                <button class="primary" type="submit">
+                    Login
+                </button>
 
-    </div>
+            </form>
+
+            <p class="error" id="error"></p>
+
+        </div>
+
     </section>
 
 
@@ -448,7 +480,9 @@ button#backBtn span {
         <div class="section-label">
             ACCOUNT OVERVIEW
         </div>
+
         <div class="card">
+
             <div class="summary-main">
                 <div class="amount" id="grandTotal">₹0</div>
                 <div class="muted">Total Amount to Return</div>
@@ -483,7 +517,7 @@ button#backBtn span {
         </div>
 
 
-        <!-- AVAILABLE BALANCE -->
+        <!-- BALANCE -->
 
         <div class="section-label">
             BORROWING BALANCE
@@ -524,8 +558,15 @@ button#backBtn span {
 
 
 <script>
+
 document.addEventListener("gesturestart", e => e.preventDefault());
-document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+
+// ========================================
+// USER ACCOUNTS
+// ========================================
+
 const USERS = [
 
     {
@@ -606,7 +647,7 @@ function loginUser(event) {
     if (!user) {
 
         document.getElementById("error").textContent =
-            "Incorrect password. try again.";
+            "Incorrect password. Try again.";
 
         return;
     }
@@ -616,8 +657,9 @@ function loginUser(event) {
     document.getElementById("login").style.display = "none";
     document.getElementById("dashboard").style.display = "block";
 
+    // Show navigation only after login
+    document.getElementById("backBtn").style.display = "flex";
     document.getElementById("logoutBtn").style.display = "block";
-    document.getElementById("backBtn").style.display = "block";
 
     document.getElementById("userName").textContent =
         user.name;
@@ -625,8 +667,11 @@ function loginUser(event) {
     document.getElementById("infoName").textContent =
         user.name;
 
+    document.getElementById("error").textContent = "";
+
     showDashboard();
 
+    window.scrollTo(0, 0);
 }
 
 
@@ -819,9 +864,19 @@ function showDashboard() {
 
 }
 
+
+// ========================================
+// BACK BUTTON
+// ========================================
+
 function goBack() {
     logout();
 }
+
+
+// ========================================
+// LOGOUT / RETURN TO LOGIN
+// ========================================
 
 function logout() {
 
@@ -830,13 +885,30 @@ function logout() {
     document.getElementById("dashboard").style.display = "none";
     document.getElementById("login").style.display = "block";
 
-    document.getElementById("logoutBtns").style.display = "none";
+    // Hide both buttons on login screen
     document.getElementById("backBtn").style.display = "none";
+    document.getElementById("logoutBtn").style.display = "none";
+
+    document.getElementById("userName").textContent =
+        "Lending Account";
 
     document.getElementById("password").value = "";
     document.getElementById("error").textContent = "";
 
+    document.getElementById("loanList").innerHTML = "";
+
+    window.scrollTo(0, 0);
+
 }
+
+
+// ========================================
+// INITIAL STATE
+// ========================================
+
+// Make sure navigation is hidden on page load
+document.getElementById("backBtn").style.display = "none";
+document.getElementById("logoutBtn").style.display = "none";
 
 </script>
 
