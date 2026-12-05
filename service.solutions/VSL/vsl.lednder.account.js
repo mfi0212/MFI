@@ -5,7 +5,14 @@ const USERS = [
     name: "China Yerra",
     password: "17891",
     premium: false,
-
+ showCustomContent: "no",
+customContent: {
+  type: "image",
+  value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
+  url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
+},
+showSpecialNotice: "no",
+specialNoticeText: "Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
     topBanner: [
       {
         text: "STL",
@@ -34,7 +41,14 @@ const USERS = [
     name: "Kiran Tummala",
     password: "Kiran@2004",
     premium: false,
-
+ showCustomContent: "no",
+customContent: {
+  type: "image",
+  value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
+  url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
+},
+showSpecialNotice: "no",
+specialNoticeText: "Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
     sites: [
       {
         text: "lend money",
@@ -62,7 +76,14 @@ const USERS = [
     name: "P.Chandrahass",
     password: "Bhu@124",
     premium: false,
-
+ showCustomContent: "no",
+customContent: {
+  type: "image",
+  value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
+  url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
+},
+showSpecialNotice: "no",
+specialNoticeText: "Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
     sites: [
        {
         text: "calculator",
@@ -91,20 +112,6 @@ const USERS = [
         takenDate: "2026-12-03",
         interestPaid: 0
       },
-{
-        borrowedBy: "P.Chandrahass",
-        amount: 20000,
-        interest: 2.3,
-        takenDate: "2026-12-04",
-        interestPaid: 0
-      },
-{
-        borrowedBy: "P.Chandrahass",
-        amount: 50000,
-        interest: 2.25,
-        takenDate: "2026-12-05",
-        interestPaid: 0
-      },
     ]
   },
 
@@ -113,6 +120,14 @@ const USERS = [
     name: "Phani Yerra",
     password: "9919",
     premium: true,
+    showCustomContent: "no",
+customContent: {
+  type: "image",
+  value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
+  url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
+},
+showSpecialNotice: "no",
+specialNoticeText: "Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
     sites: [
       {
         text: "New Entry",
@@ -162,6 +177,14 @@ const USERS = [
     name: "Tony Montana",
     password: "Tony12",
     premium: true,
+     showCustomContent: "yes",
+customContent: {
+  type: "image",
+  value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
+  url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
+},
+showSpecialNotice: "yes",
+specialNoticeText: "Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
     sites: [
       {
         text: "New Entry",
@@ -195,7 +218,6 @@ const USERS = [
         href: "https://mfi0212.github.io/MFI/service.solutions/VSL/mini.lends"
       },
     ],
-
     entries: [
       {
             amount: 440000,
