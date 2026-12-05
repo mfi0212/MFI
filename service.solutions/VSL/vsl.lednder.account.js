@@ -12,7 +12,7 @@ customContent: {
   url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
 },
 showSpecialNotice: "no",
-specialNoticeText: "Mr., you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
+specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click the banner below to open and view your offer",
     topBanner: [
       {
         text: "STL",
@@ -48,7 +48,7 @@ customContent: {
   url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
 },
 showSpecialNotice: "no",
-specialNoticeText: "Mr., you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
+specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click the banner below to open and view your offer",
     sites: [
       {
         text: "lend money",
@@ -83,7 +83,7 @@ customContent: {
   url: "https://mfi0212.github.io/MFI/service.solutions/VSL/special/offer"
 },
 showSpecialNotice: "yes",
-specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
+specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊🎉, Click the banner below to open and view your offer",
     sites: [
        {
         text: "calculator",
@@ -127,7 +127,7 @@ customContent: {
   url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
 },
 showSpecialNotice: "no",
-specialNoticeText: "Mr., you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
+specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click the banner below to open and view your offer",
     sites: [
       {
         text: "New Entry",
@@ -184,7 +184,7 @@ customContent: {
   url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
 },
 showSpecialNotice: "yes",
-specialNoticeText: "Mr., you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
+specialNoticeText: "Mr.Tony Montana, you are eligible for a special offer 🎊🎉, Click the banner below to open and view your offer",
     sites: [
       {
         text: "New Entry",
