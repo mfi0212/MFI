@@ -58,11 +58,15 @@ button.back{width:40px;height:40px;border-radius:99px;background:var(--bar);font
 .msg:active{transform:scale(.95)}
 .msg.bot{align-self:flex-start;background:var(--bot);border-radius:15px 15px 15px 3px}
 .msg.user{align-self:flex-end;background:var(--primary);color:var(--primary-text);border-radius:15px 15px 3px 15px}
-.msg .meta{font-size: .65rem;
-    opacity: .5;
-    margin-top: 3px;
-    text-align: end;;}
-.msg.user .meta{text-align:right}
+.msg .meta{    font-size: .65rem;
+    opacity: 60%;
+    margin-left: 5px;
+    white-space: nowrap;
+    text-align: end;}
+.msg.user .meta{    display: inline-flex;}
+.msg.bot .meta{
+        margin-top: 5px;
+}
 .msg .card{margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
 .msg .row{display:flex;justify-content:space-between;gap:90px;padding:5px 0}
 .msg .row .l{color:var(--muted)}
