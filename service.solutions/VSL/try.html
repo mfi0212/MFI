@@ -56,12 +56,13 @@ button.back{width:40px;height:40px;border-radius:99px;background:var(--bar);font
 #messages{flex:1;overflow-y:auto;padding:70px 8px;display:flex;flex-direction:column;gap:10px;background:var(--bg);background-size:cover;background-position:center;background-repeat:no-repeat}
 .msg{max-width:100%;padding:10px 10px 8px;transition:all .2s;word-break:break-word}
 .msg:active{transform:scale(.95)}
-.msg.bot{align-self:flex-start;background:var(--bot);border-radius:15px 15px 15px 3px}
-.msg.user{align-self:flex-end;background:var(--primary);color:var(--primary-text);border-radius:15px 15px 3px 15px}
-.msg .meta{font-size: .65rem;
+.msg.bot{align-self:flex-start;background:var(--bot);border-radius:15px 15px 15px 5px}
+.msg.user{align-self:flex-end;background:var(--primary);color:var(--primary-text);border-radius:15px 15px 5px 15px}
+.msg .meta{    font-size: .65rem;
     opacity: .5;
-    margin-top: 3px;
-    text-align: end;;}
+    margin-top: 4px;
+    float: inline-end;
+    margin-left: 3px;}
 .msg.user .meta{text-align:right}
 .msg .card{margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
 .msg .row{display:flex;justify-content:space-between;gap:90px;padding:5px 0}
@@ -1120,66 +1121,34 @@ function showTotal(){
 }
 
 /* NOTES */
-
 function getNotes(){
-  if(!user)return [];
-  try{
-    const n=JSON.parse(localStorage.getItem("vslNotes_"+user.id));
-    return Array.isArray(n)?n:[];
-  }catch{return [];}
+  if(!user) return [];
+  try{ const n = JSON.parse(localStorage.getItem("vslNotes_" + user.id)); return Array.isArray(n) ? n : []; }catch{ return []; }
 }
-
 function showNotes(){
-  const notes=getNotes();
-
-  if(!notes.length){
-    reply("No notes. Type <b>note: your text</b> to add one.");
-    return;
-  }
-
-  let h="<b>Notes</b> ("+notes.length+")";
-
-  notes.slice(0,6).forEach(n=>{
-    h+="<div class='card' style='margin-top:6px'>"+
-      "<div style='white-space:pre-wrap'>"+esc(n.text)+"</div>"+
-      "<div class='meta' style='margin-top:4px'>"+
-      esc(new Date(n.date).toLocaleString())+
-      " · <a href='#' onclick=\"delNote("+JSON.stringify(String(n.id))+");return false\">Delete</a>"+
-      "</div></div>";
+  const notes = getNotes();
+  if(!notes.length){ reply("No notes. Type <b>note: your text</b> to add one."); return; }
+  let h = "<b>Notes</b> (" + notes.length + ")";
+  notes.slice(0,6).forEach(n => {
+    h += "<div class='card' style='margin-top:6px'><div style='white-space:pre-wrap'>" + esc(n.text) + "</div>" +
+      "<div class='meta' style='margin-top:4px'>" + new Date(n.date).toLocaleString() +
+      " · <a href='#' onclick=\"delNote('" + n.id + "');return false\">Delete</a></div></div>";
   });
-
   reply(h);
 }
-
 function saveNote(text){
-  if(!user||!text.trim())return;
-
-  const notes=getNotes();
-  notes.unshift({
-    id:Date.now()+"-"+Math.random().toString(36).slice(2),
-    text:text.trim(),
-    date:new Date().toISOString()
-  });
-
-  try{
-    localStorage.setItem("vslNotes_"+user.id,JSON.stringify(notes));
-  }catch{
-    reply("Could not save.");
-    return;
-  }
-
+  if(!user || !text.trim()) return;
+  const notes = getNotes();
+  notes.unshift({ id: Date.now() + "-" + Math.random().toString(36).slice(2), text: text.trim(), date: new Date().toISOString() });
+  try{ localStorage.setItem("vslNotes_" + user.id, JSON.stringify(notes)); }catch{ reply("Could not save."); return; }
   reply("Note saved.");
 }
-
 function delNote(id){
-  if(!user)return;
-  const notes=getNotes().filter(n=>n.id!==id);
-  try{
-    localStorage.setItem("vslNotes_"+user.id,JSON.stringify(notes));
-  }catch{}
+  if(!user) return;
+  const notes = getNotes().filter(n => n.id !== id);
+  try{ localStorage.setItem("vslNotes_" + user.id, JSON.stringify(notes)); }catch{}
   reply("Deleted.");
 }
-
 /* FAQ */
 
 function showFAQ(){
