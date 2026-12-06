@@ -27,10 +27,10 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
     entries: [
       {
         borrowedBy: "China Yerra",
-        amount: 100000,
+        amount: 50730,
         interest: 2.2,
-        takenDate: "2026-10-23",
-        interestPaid: 2000
+        takenDate: "2026-11-23",
+        interestPaid: 0
       },
     ]
   },
@@ -112,14 +112,14 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊�
         takenDate: "2026-12-03",
         interestPaid: 0
       },
-{
+      {
         borrowedBy: "P.Chandrahass",
         amount: 20000,
         interest: 2.3,
         takenDate: "2026-12-04",
         interestPaid: 0
       },
- {
+      {
         borrowedBy: "P.Chandrahass",
         amount: 50000,
         interest: 2.25,
