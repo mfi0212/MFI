@@ -27,7 +27,7 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
     entries: [
       {
         borrowedBy: "China Yerra",
-        amount: 50730,
+        amount: 50780,
         interest: 2.2,
         takenDate: "2026-11-23",
         interestPaid: 0
@@ -76,13 +76,13 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
     name: "P.Chandrahass",
     password: "Bhu@124",
     premium: false,
- showCustomContent: "yes",
+ showCustomContent: "no",
 customContent: {
   type: "image",
   value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
   url: "https://mfi0212.github.io/MFI/service.solutions/VSL/special/offer"
 },
-showSpecialNotice: "yes",
+showSpecialNotice: "no",
 specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊🎉, Click the banner below to open and view your offer",
     sites: [
        {
