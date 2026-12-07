@@ -188,7 +188,7 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
             amount: 15000,
             interest: 2,
             takenDate: "2026-12-06",
-            borrowedBy: "Swamkapu pedanna",
+            borrowedBy: "Swamikapu naidu",
             interestPaid: 0
           },
     ]
