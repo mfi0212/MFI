@@ -1388,7 +1388,7 @@ function toggleSavedChat(){
     try{ localStorage.removeItem(savedChatStorageKey()); }catch{}
     savedChatActive = false;
     updateSaveChatButton();
-    reply("Chat unsaved. The saved conversation has been deleted.");
+    reply("Chat unsaved.");
     return;
   }
   savedChatActive = true;
