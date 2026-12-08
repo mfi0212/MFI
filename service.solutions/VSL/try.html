@@ -1394,7 +1394,7 @@ function toggleSavedChat(){
   try{
     writeSavedChat();
     updateSaveChatButton();
-    reply("Chat saved. You can continue this conversation after logging in again.");
+    reply("Chat saved.");
     writeSavedChat();
   }catch{
     savedChatActive = false;
