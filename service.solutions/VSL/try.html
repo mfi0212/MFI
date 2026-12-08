@@ -148,7 +148,8 @@ button.back {
     align-items: center;
     padding: 20px 10px 0 10px;
     justify-content: space-between;
-    width: 100%;background: linear-gradient(180deg, var(--bg) 30%, transparent);
+    width: 100%;
+    /* background: linear-gradient(180deg, var(--bg) 30%, transparent); */
     }
     .topbar::before {
     content: "";
@@ -159,7 +160,7 @@ button.back {
     bottom: 0px;
     z-index: -1;
     pointer-events: none;
-    backdrop-filter: blur(2px);
+    backdrop-filter: blur(3px);
     -webkit-mask-image: linear-gradient( to bottom, black 0%, black 40%, rgb(0 0 0 / 94%) 65%, transparent 100% );
 }
     .topbar div{
