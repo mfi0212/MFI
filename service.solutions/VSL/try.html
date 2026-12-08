@@ -17,6 +17,10 @@
     scrollbar-width: thin;
     -webkit-tap-highlight-color: transparent;
 }
+input::-webkit-color-swatch {
+    border: none;
+}
+
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;scrollbar-color: #838383bd transparent;
     scrollbar-width: thin;}
     [hidden]{display:none!important}
@@ -283,10 +287,11 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     padding: 0 10px 20px 10px;
 }
     .bottombar{
-         display: flex;
+        display: flex;
     align-items: center;
     gap: 8px;
-        width: 90%;max-width: 680px;
+    width: 85%;
+    max-width: 500px;
     justify-content: space-between;
     }
     .message-field{position:relative;flex:1;min-width:0;}
@@ -566,10 +571,16 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     position: relative;
     corner-shape: squircle;
     }
-    .color-swatch.active{border-color:var(--text);box-shadow:0 0 0 2px var(--bg)}
     .color-swatch.active::after{
-      content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-      color:#fff;font-size:.9rem;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.5);
+     content: "✓";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 100;
+    font-size: 23px;
     }
     .offer-notice{margin-bottom:10px;line-height:1.5;}
     .offer-image{display: block;
@@ -723,11 +734,21 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
     <h3>Main color</h3>
     <p>Choose the accent color for buttons and your messages. Pick a preset or any color you want.</p>
     <div class="color-grid" id="colorGrid"></div>
-    <div class="custom-color-row" style="display:flex;align-items:center;gap:12px;margin:14px 0;justify-content:center;flex-wrap:wrap;">
+    <div class="custom-color-row" style="    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+    justify-content: center;
+    flex-wrap: wrap;">
       <label for="customColorPicker" style="font-size:.88rem;color:var(--muted);">Custom color</label>
-      <input type="color" id="customColorPicker" value="#0000ff" style="width:48px;height:40px;border:none;background:none;cursor:pointer;padding:0;" title="Pick any color" oninput="onCustomColorPick(this.value)" onchange="setColor(this.value)">
-      <input type="text" id="customColorHex" placeholder="#0000ff" maxlength="7" style="width:90px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--bg);text-align:center;font-size:.9rem;" onkeydown="if(event.key==='Enter')applyCustomHex()">
-      <button class="btn" style="width:auto;padding:8px 16px;margin:0;" onclick="applyCustomHex()">Apply</button>
+      <input type="color" id="customColorPicker" value="#0000ff" style="width:40px;height:40px;border:none;background:none;cursor:pointer;padding:0;" title="Pick any color" oninput="onCustomColorPick(this.value)" onchange="setColor(this.value)">
+      <input type="text" id="customColorHex" placeholder="#0000ff" maxlength="7" style="    width: 90px;
+    padding: 10px;
+    background: var(--bg);
+    text-align: center;
+    border-radius: 80px;
+    corner-shape: squircle;" onkeydown="if(event.key==='Enter')applyCustomHex()">
+      <button class="btn" style="margin:0;" onclick="applyCustomHex()">Apply</button>
     </div>
     <button class="btn" style="background:red;margin-top:4px" onclick="resetColor()">Reset to default</button>
   </div>
