@@ -101,8 +101,7 @@ input#password-input {
 
 /* SIDEBAR */
 #sidebar {
- width: 100%;
-    max-width: 100%;
+  width: var(--sidebar-width);
     height: 99%;
     display: flex;
     flex-direction: column;
@@ -175,7 +174,7 @@ input#password-input {
     align-items: center;
     justify-content: space-around;
     gap: 2px;
-    width: 100%;
+    width: 90%;
     position: absolute;
     bottom: 15px;
     background: var(--bg-secondary);
@@ -184,6 +183,7 @@ input#password-input {
     box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
     padding: 3px;
     height: 60px;
+    max-width: 350px;
 }
 .sidebar-bottom-nav button {
   flex: 1;
@@ -717,21 +717,21 @@ textarea { min-height: 90px; resize: vertical; }
   body:not(.has-selection) #main-panel .main-empty { display: flex; }
   body:not(.has-selection) #main-panel .chat-container,
   body:not(.has-selection) #main-panel .page-view { display: none !important; }
-  #sidebar{
-    width: 100%;
-    max-width: 100%;
-    height: 100%;
+}
+@media (max-width: 480px) {
+  #sidebar {
     display: flex;
     flex-direction: column;
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    border-right: 1px solid rgba(255, 255, 255, 0);
     position: relative;
     z-index: 20;
     transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
-    border-radius: 0;
-    margin: 0;
+    border-radius: 18px;
+    margin: 3px;
     justify-content: center;
     align-items: center;
-  }
+}
 }
 </style>
 </head>
@@ -1211,7 +1211,7 @@ function openChat(index) {
   const actions = document.getElementById("main-actions");
   actions.innerHTML = `
     <button type="button" id="main-share-btn" title="Share">
-     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M17,22q-1.25,0-2.13-0.88T14,19q0-0.15 0.08-0.7L7.05,14.2q-0.4,0.38-0.93,0.59T5,15q-1.25,0-2.13-0.88T2,12T2.88,9.88T5,9Q5.6,9 6.13,9.21T7.05,9.8l7.03-4.1q-0.05-0.18-0.06-0.34T14,5q0-1.25 0.88-2.13T17,2t2.13,0.88T20,5T19.13,7.13T17,8q-0.6,0-1.13-0.21T14.95,7.2L7.93,11.3q0.05,0.18 0.06,0.34T8,12T7.99,12.36T7.93,12.7l7.03,4.1q0.4-0.38 0.92-0.59T17,16q1.25,0 2.13,0.88T20,19t-0.88,2.13T17,22Z"/></svg>
+     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6.31,21.5q-0.76,0-1.28-0.52T4.5,19.69V10.31q0-0.76 0.52-1.28T6.31,8.5H8.12q0.32,0 0.53,0.22T8.87,9.25T8.65,9.78T8.12,10H6.31Q6.19,10 6.1,10.1T6,10.31v9.38q0,0.12 0.1,0.21T6.31,20H17.69q0.12,0 0.21-0.1T18,19.69V10.31q0-0.12-0.1-0.21T17.69,10H15.88q-0.32,0-0.53-0.22T15.13,9.25t0.22-0.53T15.88,8.5h1.81q0.76,0 1.28,0.52t0.52,1.28v9.38q0,0.76-0.52,1.28T17.69,21.5H6.31Zm5.16-5.97Q11.25,15.32 11.25,15V4.72L9.93,6.04Q9.7,6.27 9.4,6.26T8.87,6.03Q8.66,5.79 8.65,5.5T8.87,4.97l2.49-2.49q0.14-0.14 0.3-0.2T12,2.22t0.34,0.06t0.3,0.2l2.49,2.49q0.21,0.21 0.21,0.51T15.13,6.03q-0.23,0.23-0.53,0.23T14.06,6.03L12.75,4.72V15q0,0.32-0.22,0.53T12,15.75t-0.53-0.22Z"/></svg>
      </button>`;
   document.getElementById("main-share-btn").onclick = () => shareLoanDetails(loan, index);
 
