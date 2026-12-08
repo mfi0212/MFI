@@ -723,8 +723,14 @@ background: linear-gradient(0deg, var(--bg) 50%, transparent);
   <div class="modal">
     <button class="close" onclick="closeModal('colorModal')">✕</button>
     <h3>Main color</h3>
-    <p>Choose the accent color for buttons and your messages.</p>
+    <p>Choose the accent color for buttons and your messages. Pick a preset or any color you want.</p>
     <div class="color-grid" id="colorGrid"></div>
+    <div class="custom-color-row" style="display:flex;align-items:center;gap:12px;margin:14px 0;justify-content:center;flex-wrap:wrap;">
+      <label for="customColorPicker" style="font-size:.88rem;color:var(--muted);">Custom color</label>
+      <input type="color" id="customColorPicker" value="#0000ff" style="width:48px;height:40px;border:none;background:none;cursor:pointer;padding:0;" title="Pick any color" oninput="onCustomColorPick(this.value)" onchange="setColor(this.value)">
+      <input type="text" id="customColorHex" placeholder="#0000ff" maxlength="7" style="width:90px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--bg);text-align:center;font-size:.9rem;" onkeydown="if(event.key==='Enter')applyCustomHex()">
+      <button class="btn" style="width:auto;padding:8px 16px;margin:0;" onclick="applyCustomHex()">Apply</button>
+    </div>
     <button class="btn" style="background:red;margin-top:4px" onclick="resetColor()">Reset to default</button>
   </div>
 </div>
@@ -809,8 +815,29 @@ function toggleFAQ(btn){
 }
 
 /* ---------- Appearance helpers ---------- */
+function normalizeColor(input){
+  if(!input) return DEFAULT_COLOR;
+  const s = String(input).trim();
+  if(/^#[0-9a-fA-F]{6}$/.test(s)) return s.toLowerCase();
+  if(/^#[0-9a-fA-F]{3}$/.test(s)){
+    const h = s.slice(1);
+    return ("#" + h[0]+h[0]+h[1]+h[1]+h[2]+h[2]).toLowerCase();
+  }
+  // named / keyword colors – leave as-is (browser resolves them)
+  return s;
+}
+
 function getContrastText(hex){
-  const c = hex.replace("#","");
+  let c = String(hex || "").replace("#","").trim();
+  // resolve common named colors to approximate hex for contrast
+  const named = {
+    blue:"0000ff", black:"000000", white:"ffffff", red:"ff0000",
+    green:"008000", teal:"008080", purple:"800080", orange:"ffa500",
+    gray:"808080", grey:"808080"
+  };
+  if(named[c.toLowerCase()]) c = named[c.toLowerCase()];
+  if(c.length === 3) c = c[0]+c[0]+c[1]+c[1]+c[2]+c[2];
+  if(!/^[0-9a-fA-F]{6}$/.test(c)) return "#ffffff";
   const r = parseInt(c.substr(0,2),16);
   const g = parseInt(c.substr(2,2),16);
   const b = parseInt(c.substr(4,2),16);
@@ -819,12 +846,21 @@ function getContrastText(hex){
 }
 
 function applyPrimaryColor(hex){
-  const color = hex || DEFAULT_COLOR;
+  const color = normalizeColor(hex) || DEFAULT_COLOR;
   const text  = getContrastText(color);
   document.documentElement.style.setProperty("--primary", color);
   document.documentElement.style.setProperty("--primary-text", text);
   document.documentElement.style.setProperty("--user", color);
   document.documentElement.style.setProperty("--user-text", text);
+  // keep the custom picker in sync when possible
+  const picker = $("customColorPicker");
+  const hexInput = $("customColorHex");
+  if(picker && /^#[0-9a-fA-F]{6}$/i.test(color)){
+    picker.value = color;
+    if(hexInput) hexInput.value = color;
+  } else if(hexInput){
+    hexInput.value = color === DEFAULT_COLOR ? "" : color;
+  }
 }
 
 function applyTheme(t){
@@ -864,11 +900,12 @@ function resetBg(){
 /* Color */
 function setColor(hex){
   if(!isPrem(user)) return;
-  applyPrimaryColor(hex);
-  try{ localStorage.setItem(COLOR_KEY + user.id, hex); }catch{}
-  // update active swatch
+  const color = normalizeColor(hex);
+  applyPrimaryColor(color);
+  try{ localStorage.setItem(COLOR_KEY + user.id, color); }catch{}
+  // update active swatch (exact match or none for custom)
   document.querySelectorAll(".color-swatch").forEach(el => {
-    el.classList.toggle("active", el.dataset.color === hex);
+    el.classList.toggle("active", normalizeColor(el.dataset.color) === color);
   });
   reply("Main color updated.");
   closeModal("colorModal");
@@ -880,8 +917,26 @@ function resetColor(){
   document.querySelectorAll(".color-swatch").forEach(el => {
     el.classList.toggle("active", el.dataset.color === DEFAULT_COLOR);
   });
+  const picker = $("customColorPicker");
+  const hexInput = $("customColorHex");
+  if(picker) picker.value = "#0000ff";
+  if(hexInput) hexInput.value = "";
   reply("Color reset to default.");
   closeModal("colorModal");
+}
+function onCustomColorPick(val){
+  const hexInput = $("customColorHex");
+  if(hexInput) hexInput.value = val;
+}
+function applyCustomHex(){
+  if(!isPrem(user)) return;
+  const raw = ($("customColorHex") && $("customColorHex").value) || "";
+  const color = normalizeColor(raw);
+  if(!color || (color.startsWith("#") && !/^#[0-9a-fA-F]{3,6}$/i.test(color))){
+    reply("Enter a valid color (e.g. #ff5500 or a color name).");
+    return;
+  }
+  setColor(color);
 }
 function buildColorGrid(){
   const grid = $("colorGrid");
