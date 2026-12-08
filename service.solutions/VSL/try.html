@@ -902,8 +902,12 @@ function uploadBg(input){
   const r = new FileReader();
   r.onload = () => {
     const data = r.result;
-    $("messages").style.backgroundImage = "url(" + data + ")";
-    try{ localStorage.setItem(BG_KEY + user.id, data); }catch{ reply("Could not save (storage full)."); }
+   $("messages").style.backgroundImage = "url(" + data + ")";
+try {
+  localStorage.setItem(BG_KEY + user.id, data);
+} catch {
+  reply("Could not save (storage full).");
+}
     reply("Background set.");
     closeModal("bgModal");
   };
