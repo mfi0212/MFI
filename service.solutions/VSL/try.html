@@ -1542,7 +1542,7 @@ function reply(html, qs){
   const baseDelay = Math.max(0, Number(nextBotReplyDelay) || 0);
   nextBotReplyDelay = 0;
   const premiumAccount = isPrem(user);
-  const charInterval = premiumAccount ? 13 : 42; // Premium types noticeably faster.
+  const charInterval = premiumAccount ? 8 : 22; // Premium types noticeably faster.
 
   // The reply and the typing indicator are two separate chat messages.
   const el = add("", "bot");
@@ -1755,7 +1755,7 @@ function doAction(a){
   const actionsWithBotReply = ["details","total","notes","offer","sites","faq","theme"];
   const premiumAccount = isPrem(user);
   nextBotReplyDelay = actionsWithBotReply.includes(a)
-    ? (premiumAccount ? 1400 : 7500)
+    ? (premiumAccount ? 1000 : 5500)
     : 0;
 
   if(a === "details") showDetails();
