@@ -1373,7 +1373,7 @@ function reply(html) {
   const menuDelay = premium ? 1400 : 7500;
   const charSpeed = premium ? 13 : 42;
 
-  // Typing indicator
+  // Create typing indicator and put it at the bottom
   const indicator = document.createElement("div");
   indicator.className = "msg bot vsl-typing-indicator";
   indicator.innerHTML = `
@@ -1389,42 +1389,21 @@ function reply(html) {
   replySource = "normal";
 
   setTimeout(() => {
-    indicator.remove();
+    // Prepare the HTML with individual character spans
+    const template = document.createElement("template");
+    template.innerHTML = html;
 
-    // Create the real message element first
-    const message = document.createElement("div");
-    message.className = "msg bot";
-    message.innerHTML = html;
-
-    // Add timestamp
-    const meta = document.createElement("div");
-    meta.className = "meta";
-    meta.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    message.appendChild(meta);
-
-    $("messages").appendChild(message);
-    $("messages").scrollTop = $("messages").scrollHeight;
-
-    // Now walk the LIVE DOM and wrap characters
     const walker = document.createTreeWalker(
-      message,
-      NodeFilter.SHOW_TEXT,
-      {
-        acceptNode(node) {
-          // Skip the meta timestamp and empty text
-          if (node.parentElement?.classList.contains("meta")) return NodeFilter.FILTER_REJECT;
-          if (!node.textContent.trim() && node.textContent.length === 0) return NodeFilter.FILTER_REJECT;
-          return NodeFilter.FILTER_ACCEPT;
-        }
-      }
+      template.content,
+      NodeFilter.SHOW_TEXT
     );
 
-    const characters = [];
-    let node;
     const textNodes = [];
-
+    let node;
     while ((node = walker.nextNode())) {
-      textNodes.push(node);
+      if (node.textContent.length) {
+        textNodes.push(node);
+      }
     }
 
     textNodes.forEach(textNode => {
@@ -1434,17 +1413,35 @@ function reply(html) {
         span.className = "vsl-char";
         span.textContent = char;
         fragment.appendChild(span);
-        characters.push(span);
       });
       textNode.parentNode.replaceChild(fragment, textNode);
     });
 
+    // Create the real message element
+    const message = document.createElement("div");
+    message.className = "msg bot";
+    message.innerHTML = template.innerHTML;
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    message.appendChild(meta);
+
+    // Insert the message *before* the typing indicator
+    // so the indicator stays at the very bottom while typing
+    $("messages").insertBefore(message, indicator);
+    $("messages").scrollTop = $("messages").scrollHeight;
+
+    // Get the live character spans
+    const characters = Array.from(message.querySelectorAll(".vsl-char"));
+
+    // If there is nothing to type, just remove the indicator
     if (!characters.length) {
+      indicator.remove();
       if (chatSaved) persistChatIfSaved();
       return;
     }
 
-    // Animate the real spans
     let index = 0;
     let lastTime = 0;
 
@@ -1456,10 +1453,12 @@ function reply(html) {
 
       if (count > 0) {
         const end = Math.min(index + count, characters.length);
+
         while (index < end) {
           characters[index].classList.add("visible");
           index++;
         }
+
         lastTime = timestamp;
         $("messages").scrollTop = $("messages").scrollHeight;
       }
@@ -1467,12 +1466,13 @@ function reply(html) {
       if (index < characters.length) {
         requestAnimationFrame(typeCharacters);
       } else {
+        // Message fully typed → now remove the typing indicator
+        indicator.remove();
         if (chatSaved) persistChatIfSaved();
       }
     }
 
     requestAnimationFrame(typeCharacters);
-
   }, delay);
 }
 
