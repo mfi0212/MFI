@@ -235,20 +235,21 @@ button.back {
     }
 
     /* Smooth Telegram-style typing indicator, anchored at the bottom of the bot bubble */
-    .bot-typing-indicator{display:flex;flex-direction:column;gap:7px;margin-top:9px;padding-top:2px;animation:botBubbleIn .32s cubic-bezier(.16,1,.3,1) both;}
+    .bot-typing-indicator{display:flex;flex-direction:column;gap:7px;animation:botBubbleIn .42s cubic-bezier(.16,1,.3,1) both;}
+    .bot-typing-message{padding:10px 12px!important;opacity:.96;}
     .bot-loading-label{font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:7px;line-height:1.2;}
     .bot-loading-dots{display:inline-flex;gap:3px;align-items:center;height:10px;}
-    .bot-loading-dots i{width:4px;height:4px;border-radius:50%;background:var(--primary);animation:botDot 1.05s infinite cubic-bezier(.22,1,.36,1);will-change:transform,opacity;}
+    .bot-loading-dots i{width:4px;height:4px;border-radius:50%;background:var(--primary);animation:botDot .9s infinite cubic-bezier(.22,1,.36,1);will-change:transform,opacity;}
     .bot-loading-dots i:nth-child(2){animation-delay:.15s}
     .bot-loading-dots i:nth-child(3){animation-delay:.3s}
     .bot-progress-track{height:3px;width:100%;overflow:hidden;border-radius:99px;background:var(--border);}
-    .bot-progress-fill{height:100%;width:100%;border-radius:99px;background:var(--primary);transform:scaleX(0);transform-origin:left center;animation:botProgress var(--load-duration,6.5s) cubic-bezier(.16,1,.3,1) forwards;position:relative;will-change:transform;}
-    .bot-progress-fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-100%);animation:botShimmer 1.35s ease-in-out infinite;}
+    .bot-progress-fill{height:100%;width:100%;border-radius:99px;background:var(--primary);transform:scaleX(0);transform-origin:left center;animation:botProgress var(--load-duration,6.5s) linear forwards;position:relative;will-change:transform;}
+    .bot-progress-fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-100%);animation:botShimmer 1.8s cubic-bezier(.4,0,.2,1) infinite;}
     @keyframes botDot{0%,65%,100%{opacity:.35;transform:translate3d(0,0,0) scale(.82)}32%{opacity:1;transform:translate3d(0,-3px,0) scale(1.18)}}
     @keyframes botProgress{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
     @keyframes botShimmer{100%{transform:translateX(100%)}}
     @keyframes botBubbleIn{0%{opacity:0;transform:translate3d(0,5px,0) scale(.985)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-    .bot-typed-content{animation:botTextIn .25s ease-out both;}
+    .bot-typed-content{animation:botTextIn .35s cubic-bezier(.16,1,.3,1) both;will-change:opacity;}
     @keyframes botTextIn{from{opacity:.82}to{opacity:1}}
     @media(prefers-reduced-motion:reduce){.bot-typing-indicator,.bot-loading-dots i,.bot-progress-fill,.bot-progress-fill:after,.bot-typed-content{animation:none!important}.bot-progress-fill{transform:scaleX(1)}}
 
@@ -1530,7 +1531,7 @@ function createBotLoading(delay){
   const d = document.createElement("div");
   d.className = "bot-typing-indicator";
   d.innerHTML =
-    '<div class="bot-loading-label">VSL is typing' +
+    '<div class="bot-loading-label">Typing' +
       '<span class="bot-loading-dots"><i></i><i></i><i></i></span>' +
     '</div>' +
     '<div class="bot-progress-track"><div class="bot-progress-fill" style="--load-duration:' + delay + 'ms"></div></div>';
@@ -1538,32 +1539,19 @@ function createBotLoading(delay){
 }
 
 function reply(html, qs){
-  const duration = Math.max(0, Number(nextBotReplyDelay) || 0);
+  const baseDelay = Math.max(0, Number(nextBotReplyDelay) || 0);
   nextBotReplyDelay = 0;
+  const premiumAccount = isPrem(user);
+  const charInterval = premiumAccount ? 13 : 42; // Premium types noticeably faster.
 
-  // Keep the typing label and progress bar inside the same bot bubble,
-  // below the reply text, so it always stays at the bottom of the message.
+  // The reply and the typing indicator are two separate chat messages.
   const el = add("", "bot");
   const meta = el.querySelector(".meta");
   const content = document.createElement("div");
   content.className = "bot-typed-content";
   el.insertBefore(content, meta || null);
-  const loading = duration > 0 ? createBotLoading(duration) : null;
-  if(loading) el.insertBefore(loading, meta || null);
-
-  const template = document.createElement("div");
-  template.innerHTML = html;
-  const textNodes = [];
-  const walker = document.createTreeWalker(template, NodeFilter.SHOW_TEXT);
-  while(walker.nextNode()){
-    const node = walker.currentNode;
-    if(node.nodeValue.length){
-      textNodes.push({full:node.nodeValue, current:""});
-      node.nodeValue = "";
-    }
-  }
-  // Clone the prepared HTML structure while retaining references to text nodes.
   content.innerHTML = html;
+
   const liveNodes = [];
   const liveWalker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
   while(liveWalker.nextNode()){
@@ -1573,10 +1561,23 @@ function reply(html, qs){
     }
   }
   const totalChars = liveNodes.reduce((sum,item)=>sum+item.full.length,0);
+  const duration = Math.max(baseDelay, totalChars * charInterval);
+
+  let typingMessage = null;
+  if(totalChars && duration > 0){
+    typingMessage = document.createElement("div");
+    typingMessage.className = "msg bot bot-typing-message";
+    typingMessage.appendChild(createBotLoading(duration));
+    const typingMeta = document.createElement("div");
+    typingMeta.className = "meta";
+    typingMeta.textContent = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+    typingMessage.appendChild(typingMeta);
+    $("messages").appendChild(typingMessage);
+  }
 
   const finish = () => {
     liveNodes.forEach(item => item.node.nodeValue = item.full);
-    if(loading) loading.remove();
+    if(typingMessage) typingMessage.remove();
     if(qs && qs.length){
       const w = document.createElement("div");
       w.className = "qs";
@@ -1594,12 +1595,13 @@ function reply(html, qs){
 
   if(!totalChars || duration <= 0){ finish(); return; }
 
-  // Animate with requestAnimationFrame for fluid, frame-rate-independent typing.
+  // Smooth frame-based reveal with a gentle ease-in-out curve.
   let revealed = 0;
   const startedAt = performance.now();
   const revealFrame = (now) => {
     const progress = Math.min(1, (now-startedAt)/duration);
-    const target = Math.min(totalChars, Math.floor(totalChars * (progress*progress*(3-2*progress))));
+    const eased = progress < .5 ? 4*progress*progress*progress : 1-Math.pow(-2*progress+2,3)/2;
+    const target = Math.min(totalChars, Math.floor(totalChars * eased));
     while(revealed < target){
       let pos = revealed;
       for(const item of liveNodes){
@@ -1753,7 +1755,7 @@ function doAction(a){
   const actionsWithBotReply = ["details","total","notes","offer","sites","faq","theme"];
   const premiumAccount = isPrem(user);
   nextBotReplyDelay = actionsWithBotReply.includes(a)
-    ? (premiumAccount ? 1600 : 7000)
+    ? (premiumAccount ? 1400 : 7500)
     : 0;
 
   if(a === "details") showDetails();
@@ -1779,8 +1781,8 @@ function sendText(t){
   bubble(t);
   // Premium accounts get a shorter typing delay than standard accounts.
   nextBotReplyDelay = isPrem(user)
-    ? Math.floor(Math.random() * 201)
-    : Math.floor(Math.random() * 1001);
+    ? 250 + Math.floor(Math.random() * 151)
+    : 1100 + Math.floor(Math.random() * 501);
   handle(t.trim().toLowerCase(), t.trim());
 }
 function send(){
