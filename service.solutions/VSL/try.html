@@ -235,7 +235,7 @@ button.back {
     }
 
     /* Telegram-style bot response progress */
-    .bot-loading{width: min(230px, 75vw);padding: 10px 12px 9px!important;}
+    .bot-loading{padding: 10px 12px 9px!important;}
     .bot-loading-label{font-size:.76rem;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:7px;}
     .bot-loading-dots{display:inline-flex;gap:3px;align-items:center;}
     .bot-loading-dots i{width:4px;height:4px;border-radius:50%;background:var(--muted);animation:botDot .9s infinite ease-in-out;}
@@ -1526,7 +1526,7 @@ function createBotLoading(delay){
   const d = document.createElement("div");
   d.className = "msg bot bot-loading";
   d.innerHTML =
-    '<div class="bot-loading-label">VSL is typing' +
+    '<div class="bot-loading-label">Typing' +
       '<span class="bot-loading-dots"><i></i><i></i><i></i></span>' +
     '</div>' +
     '<div class="bot-progress-track"><div class="bot-progress-fill" style="--load-duration:' + delay + 'ms"></div></div>';
@@ -1539,7 +1539,9 @@ function reply(html, qs){
   const duration = Math.max(0, Number(nextBotReplyDelay) || 0);
   nextBotReplyDelay = 0;
 
-  // Create the bot bubble first, then reveal its text progressively.
+  // Keep the Telegram-style "VSL is typing" progress bubble visible
+  // while the reply is being revealed, then remove it when finished.
+  const loading = duration > 0 ? createBotLoading(duration) : null;
   const el = add(html, "bot");
   const meta = el.querySelector(".meta");
   const content = document.createElement("div");
@@ -1562,6 +1564,7 @@ function reply(html, qs){
 
   const totalChars = textNodes.reduce((sum, item) => sum + item.full.length, 0);
   const finish = () => {
+    if(loading) loading.remove();
     textNodes.forEach(item => item.node.nodeValue = item.full);
     if(qs && qs.length){
       const w = document.createElement("div");
@@ -1744,9 +1747,12 @@ function openReport(){ window.open("https://docs.google.com/forms/d/e/1FAIpQLSdm
 function doAction(a){
   closeSheet();
 
-  // Menu-driven bot replies use the longer Telegram-like loading animation.
+  // Premium accounts receive faster menu responses than standard accounts.
   const actionsWithBotReply = ["details","total","notes","offer","sites","faq","theme"];
-  nextBotReplyDelay = actionsWithBotReply.includes(a) ? 5500 : 0;
+  const premiumAccount = isPrem(user);
+  nextBotReplyDelay = actionsWithBotReply.includes(a)
+    ? (premiumAccount ? 2200 : 5500)
+    : 0;
 
   if(a === "details") showDetails();
   else if(a === "total") showTotal();
@@ -1769,8 +1775,10 @@ function doAction(a){
 function onKey(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); send(); } }
 function sendText(t){
   bubble(t);
-  // Typed commands stay quick: a short 0–800 ms response delay.
-  nextBotReplyDelay = Math.floor(Math.random() * 801);
+  // Premium accounts get a shorter typing delay than standard accounts.
+  nextBotReplyDelay = isPrem(user)
+    ? Math.floor(Math.random() * 251)
+    : Math.floor(Math.random() * 801);
   handle(t.trim().toLowerCase(), t.trim());
 }
 function send(){
