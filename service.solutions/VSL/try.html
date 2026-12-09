@@ -235,8 +235,7 @@ button.back {
     }
 
     /* Telegram-style bot response progress */
-    .bot-loading{    padding: 10px 12px 9px!important;
-    width: 25%;}
+    .bot-loading{width: min(230px, 75vw);padding: 10px 12px 9px!important;}
     .bot-loading-label{font-size:.76rem;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:7px;}
     .bot-loading-dots{display:inline-flex;gap:3px;align-items:center;}
     .bot-loading-dots i{width:4px;height:4px;border-radius:50%;background:var(--muted);animation:botDot .9s infinite ease-in-out;}
@@ -1527,7 +1526,7 @@ function createBotLoading(delay){
   const d = document.createElement("div");
   d.className = "msg bot bot-loading";
   d.innerHTML =
-    '<div class="bot-loading-label">VSL' +
+    '<div class="bot-loading-label">VSL is typing' +
       '<span class="bot-loading-dots"><i></i><i></i><i></i></span>' +
     '</div>' +
     '<div class="bot-progress-track"><div class="bot-progress-fill" style="--load-duration:' + delay + 'ms"></div></div>';
@@ -1537,11 +1536,33 @@ function createBotLoading(delay){
 }
 
 function reply(html, qs){
-  const delay = Math.max(180, Number(nextBotReplyDelay) || 0);
+  const duration = Math.max(0, Number(nextBotReplyDelay) || 0);
   nextBotReplyDelay = 0;
 
-  const showReply = () => {
-    const el = add(html, "bot");
+  // Create the bot bubble first, then reveal its text progressively.
+  const el = add(html, "bot");
+  const meta = el.querySelector(".meta");
+  const content = document.createElement("div");
+  content.className = "bot-typed-content";
+
+  // Move the reply content into its own wrapper while keeping the timestamp.
+  const nodes = Array.from(el.childNodes).filter(node => node !== meta);
+  nodes.forEach(node => content.appendChild(node));
+  el.insertBefore(content, meta || null);
+
+  const textNodes = [];
+  const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+    const node = walker.currentNode;
+    if(node.nodeValue.length){
+      textNodes.push({node, full:node.nodeValue});
+      node.nodeValue = "";
+    }
+  }
+
+  const totalChars = textNodes.reduce((sum, item) => sum + item.full.length, 0);
+  const finish = () => {
+    textNodes.forEach(item => item.node.nodeValue = item.full);
     if(qs && qs.length){
       const w = document.createElement("div");
       w.className = "qs";
@@ -1552,22 +1573,41 @@ function reply(html, qs){
         w.appendChild(b);
       });
       el.appendChild(w);
-      writeSavedChat();
     }
+    writeSavedChat();
+    $("messages").scrollTop = $("messages").scrollHeight;
   };
 
-  if(delay <= 0){
-    showReply();
+  if(!totalChars || duration <= 0){
+    finish();
     return;
   }
 
-  const loading = createBotLoading(delay);
-  const timer = setTimeout(() => {
-    pendingBotReplyTimers.delete(timer);
-    if(loading.isConnected) loading.remove();
-    showReply();
-  }, delay);
-  pendingBotReplyTimers.add(timer);
+  // Spread the typing animation across the selected response time.
+  const tickMs = 22;
+  const steps = Math.max(1, Math.ceil(duration / tickMs));
+  let revealed = 0;
+  let step = 0;
+  const timer = setInterval(() => {
+    step++;
+    const target = Math.min(totalChars, Math.ceil(totalChars * step / steps));
+    while(revealed < target){
+      let position = revealed;
+      for(const item of textNodes){
+        if(position < item.full.length){
+          item.node.nodeValue += item.full[position];
+          break;
+        }
+        position -= item.full.length;
+      }
+      revealed++;
+    }
+    $("messages").scrollTop = $("messages").scrollHeight;
+    if(revealed >= totalChars || step >= steps){
+      clearInterval(timer);
+      finish();
+    }
+  }, tickMs);
 }
 function bubble(t){ add(esc(t), "user"); }
 
@@ -1706,7 +1746,7 @@ function doAction(a){
 
   // Menu-driven bot replies use the longer Telegram-like loading animation.
   const actionsWithBotReply = ["details","total","notes","offer","sites","faq","theme"];
-  nextBotReplyDelay = actionsWithBotReply.includes(a) ? 8000 : 0;
+  nextBotReplyDelay = actionsWithBotReply.includes(a) ? 5500 : 0;
 
   if(a === "details") showDetails();
   else if(a === "total") showTotal();
