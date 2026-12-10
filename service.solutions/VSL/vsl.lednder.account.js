@@ -78,7 +78,7 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
     id: "P.Chandrahass",
     name: "P.Chandrahass",
     password: "Bhu@124",
-    premium: false,
+    premium: true,
  showCustomContent: "no",
 customContent: {
   type: "image",
