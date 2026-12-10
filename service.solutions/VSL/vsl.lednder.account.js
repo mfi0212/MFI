@@ -78,7 +78,7 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
     id: "P.Chandrahass",
     name: "P.Chandrahass",
     password: "Bhu@124",
-    premium: true,
+    premium: false,
  showCustomContent: "no",
 customContent: {
   type: "image",
@@ -91,6 +91,14 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊�
        {
         text: "calculator",
         href: "https://mfi0212.github.io/MFI/service.solutions/VSL/interest.checker"
+      },
+       {
+        text: "Tomar Juntos",
+        href: "https://mfi0212.github.io/mfi.f/multi.mem.acc"
+      },
+       {
+        text: "Buy Limit",
+        href: "https://mfi0212.github.io/mfi.f/v/solutions/buy-limit"
       },
     ],
     entries: [
