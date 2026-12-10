@@ -373,6 +373,49 @@ button#musicRepeat{display:none}
     height: 8px;
   }
 }
+
+/* In-chat ad (non-Premium) */
+.msg.ad{
+  align-self:flex-start;    padding: 10px;
+}
+.msg.ad .ad-badge{
+ display: inline-block;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--primary-text);
+    background: var(--primary);
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+.msg.ad .ad-title{
+  font-weight:600;
+  margin-bottom:6px;
+  line-height:1.3;
+}
+.msg.ad .ad-body{
+  color:var(--muted);
+  line-height:1.45;
+  margin-bottom:10px;
+}
+.msg.ad .ad-timer{
+  color:var(--muted);
+  margin-bottom:10px;
+}
+.msg.ad .ad-timer span{font-weight:600;color:var(--text)}
+.msg.ad .ad-cta{
+  display: inline-block;
+    padding: 8px 16px;
+    background: var(--primary);
+    color: var(--primary-text);
+    border-radius: 999px;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
 </style>
 </head>
 
@@ -407,7 +450,7 @@ button#musicRepeat{display:none}
     <div class="faq-a" hidden="">You need an active registered record and the correct password. Contact your coordinator if needed.</div>
 
     <button class="faq-q" onclick="toggleFAQ(this)">What is Premium+? <span>+</span></button>
-    <div class="faq-a" hidden="">Unlocks full details, dark theme, custom chat background, main color and profile picture. Contact coordinator · ₹160/mo or ₹1500/yr.</div>
+    <div class="faq-a" hidden="">Unlocks full details, 65× faster replies, ad-free experience, dark theme, custom background, main color, profile picture, music controls &amp; save chat. Contact coordinator · ₹260/mo or ₹2595/yr.</div>
   </div>
 
   <div class="lock-footer">
@@ -443,7 +486,7 @@ button#musicRepeat{display:none}
   <div class="lin-bg-adder">
     <div class="bottombar">
       <div class="menu-option-style">
-        <button class="menu-btn" onclick="openSheet()" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M4,18q-0.42,0-0.71-0.29Q3,17.43 3,17t0.29-0.71T4,16H20q0.43,0 0.71,0.29T21,17t-0.29,0.71T20,18H4Zm0-5q-0.42,0-0.71-0.29Q3,12.43 3,12t0.29-0.71T4,11H20q0.43,0 0.71,0.29T21,12t-0.29,0.71T20,13H4ZM4,8Q3.58,8 3.29,7.71Q3,7.43 3,7T3.29,6.29T4,6H20q0.43,0 0.71,0.29T21,7T20.71,7.71T20,8H4Z"/></svg> Menu</button>
+        <button class="menu-btn" onclick="openSheet()" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M4,18q-0.42,0-0.71-0.29Q3,17.43 3,17t0.29-0.71T4,16H20q0.43,0 0.71,0.29T21,17t-0.29,0.71T20,18H4Zm0-5q-0.42,0-0.71-0.29Q3,12.43 3,12t0.29-0.71T4,11H20q0.43,0 0.71,0.29T21,12t-0.29,0.71T20,13H4ZM4,8Q3.58,8 3.29,7.71Q3,7.43 3,7T3.29,6.29T4,6H20q0.43,0 0.71,0.29T21,7T20.71,7.71T20,8H4Z"></path></svg> Menu</button>
       </div>
       <!-- Save chat (Premium+) -->
       <button id="saveChatBtn" class="save-chat-btn" hidden="" onclick="toggleSaveChat()" aria-label="Save chat" title="Save chat">
@@ -494,15 +537,21 @@ button#musicRepeat{display:none}
   <div class="modal">
     <button class="close" onclick="closeModal('premiumModal')">✕</button>
     <h3>Premium+</h3>
-    <p>Unlocks full account details, dark theme, custom background, main color, profile picture, music upload/delete controls and save chat.</p>
+    <p>Unlock full details, customisation, faster replies and an ad-free experience.</p>
     <ul>
-      <li>Borrowed By, Interest Rate, Days Passed</li>
+      <li>Borrowed By, Interest Rate, Days Passed &amp; all record details</li>
+      <li>65× faster bot replies</li>
+      <li>Ad-free experience</li>
       <li>Dark / Light theme</li>
       <li>Custom chat background image</li>
       <li>Change main color (buttons &amp; bubbles) – any color you want</li>
       <li>Custom profile picture</li>
       <li>Upload and delete songs in the chat music player</li>
       <li>Save &amp; continue chat across sessions</li>
+      <li>Borrow up to ₹3,00,000 · Buy Limit · Private borrowing</li>
+      <li>View purpose of borrowing · Set repayment / lending period</li>
+      <li>Tomar Juntos (Borrow Together) · Premium Budget tools</li>
+      <li>Fix money arrangement date · Advanced menu options</li>
     </ul>
     <p>Cost: ₹260/mo or ₹2595/yr<br>Contact your coordinator.</p>
     <button class="btn" onclick="closeModal('premiumModal')">OK</button>
@@ -621,6 +670,86 @@ function $(id){return document.getElementById(id);}
 
 function isPrem(u){
   return !!(u && (u.premium === true || String(u.premium).toLowerCase() === "yes"));
+}
+
+/* Premium feature ads (shown only to non-Premium users) */
+const PREMIUM_ADS = [
+  {title:"Borrow up to ₹3,00,000", body:"Unlock higher limits and more flexibility with Premium+."},
+  {title:"View the purpose of borrowing", body:"See full context on every record. Premium+ only."},
+  {title:"Set repayment or lending period", body:"Plan before you transact. Available with Premium+."},
+  {title:"Tomar Juntos", body:"Borrow Together Service – share and manage with others. Premium+."},
+  {title:"Buy Limit", body:"Need more headroom? Raise your borrow limit with Premium+."},
+  {title:"65× faster bot replies", body:"No more waiting. Premium+ replies in a flash."},
+  {title:"Ad-free experience", body:"Skip these ads forever with Premium+."},
+  {title:"Fix money arrangement date", body:"Adjust dates when you need to. Premium+ feature."},
+  {title:"Premium Budget tools", body:"Smarter money planning built into VSL."},
+  {title:"Private borrowing", body:"Keep selected activity more private with Premium+."},
+  {title:"Custom colours & themes", body:"Make the app yours – colours, dark mode and more."},
+  {title:"Custom backgrounds", body:"Set any chat wallpaper. Premium+ exclusive."},
+  {title:"Update your profile picture", body:"Personalise your account look with Premium+."},
+  {title:"Unlock all details", body:"Borrowed by, interest rate, days passed and more."},
+  {title:"Upload & delete songs", body:"Build your own playlist inside the chat."},
+  {title:"Save chats", body:"Continue conversations across sessions with Premium+."}
+];
+
+let adTimer = null;
+let adCountdownInterval = null;
+let currentAdEl = null;
+
+function showAd(){
+  return new Promise(resolve => {
+    if(isPrem(user)){
+      resolve();
+      return;
+    }
+
+    // Remove any previous ad bubble still in chat
+    if(currentAdEl && currentAdEl.parentNode){
+      currentAdEl.remove();
+      currentAdEl = null;
+    }
+    if(adTimer){ clearTimeout(adTimer); adTimer = null; }
+    if(adCountdownInterval){ clearInterval(adCountdownInterval); adCountdownInterval = null; }
+
+    const ad = PREMIUM_ADS[Math.floor(Math.random() * PREMIUM_ADS.length)];
+    const duration = 20000; // 20 seconds
+    const seconds = 20;
+
+    // Build in-chat ad bubble
+    const d = document.createElement("div");
+    d.className = "msg ad";
+    d.innerHTML =
+      '<div class="ad-badge">Ad</div>' +
+      '<div class="ad-title">' + esc(ad.title) + '</div>' +
+      '<div class="ad-body">' + esc(ad.body) + '</div>' +
+      '<div class="ad-timer">Reply in <span class="ad-countdown">' + seconds + '</span>s</div>' +
+      '<button type="button" class="ad-cta" onclick="openModal(\'premiumModal\')">Get Premium+</button>';
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+    d.appendChild(meta);
+
+    $("messages").appendChild(d);
+    $("messages").scrollTop = $("messages").scrollHeight;
+    currentAdEl = d;
+
+    const countdownEl = d.querySelector(".ad-countdown");
+    let remaining = seconds;
+    adCountdownInterval = setInterval(() => {
+      remaining -= 1;
+      if(countdownEl) countdownEl.textContent = String(Math.max(0, remaining));
+      if(remaining <= 0) clearInterval(adCountdownInterval);
+    }, 1000);
+
+    adTimer = setTimeout(() => {
+      if(adCountdownInterval) clearInterval(adCountdownInterval);
+      adCountdownInterval = null;
+      adTimer = null;
+      // Keep the ad visible in chat history; just finish the wait
+      resolve(); // bot reply starts only after ad timer completes
+    }, duration);
+  });
 }
 
 function esc(value){
@@ -1382,6 +1511,11 @@ function logout(){
   // Persist one last time if save is on
   if(chatSaved && isPrem(user)) persistChatIfSaved();
 
+  // Clear any running ad
+  if(adTimer){ clearTimeout(adTimer); adTimer=null; }
+  if(adCountdownInterval){ clearInterval(adCountdownInterval); adCountdownInterval=null; }
+  currentAdEl = null;
+
   stopMusic();
   user=null;
   chatSaved=false;
@@ -1420,111 +1554,120 @@ function add(html,who){
 
 function reply(html) {
   const premium = isPrem(user);
-
-  const menuDelay = premium ? 1800 : 7800;
+  const menuDelay = premium ? 1800 : 400; // short extra delay after ad for non-prem
   const charSpeed = premium ? 20 : 55;
-
-  // Create typing indicator and put it at the bottom
-  const indicator = document.createElement("div");
-  indicator.className = "msg bot vsl-typing-indicator";
-  indicator.innerHTML = `
-    <span class="vsl-typing-label">VSL bot typing</span>
-    <span class="vsl-typing-wave">
-      <i></i><i></i><i></i><i></i><i></i>
-    </span>
-  `;
-  $("messages").appendChild(indicator);
-  $("messages").scrollTop = $("messages").scrollHeight;
-
-  const delay = replySource === "menu" ? menuDelay : 0;
+  const isMenu = replySource === "menu";
   replySource = "normal";
 
-  setTimeout(() => {
-    // Prepare the HTML with individual character spans
-    const template = document.createElement("template");
-    template.innerHTML = html;
-
-    const walker = document.createTreeWalker(
-      template.content,
-      NodeFilter.SHOW_TEXT
-    );
-
-    const textNodes = [];
-    let node;
-    while ((node = walker.nextNode())) {
-      if (node.textContent.length) {
-        textNodes.push(node);
-      }
-    }
-
-    textNodes.forEach(textNode => {
-      const fragment = document.createDocumentFragment();
-      Array.from(textNode.textContent).forEach(char => {
-        const span = document.createElement("span");
-        span.className = "vsl-char";
-        span.textContent = char;
-        fragment.appendChild(span);
-      });
-      textNode.parentNode.replaceChild(fragment, textNode);
-    });
-
-    // Create the real message element
-    const message = document.createElement("div");
-    message.className = "msg bot";
-    message.innerHTML = template.innerHTML;
-
-    const meta = document.createElement("div");
-    meta.className = "meta";
-    meta.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    message.appendChild(meta);
-
-    // Insert the message *before* the typing indicator
-    // so the indicator stays at the very bottom while typing
-    $("messages").insertBefore(message, indicator);
+  const runReply = () => {
+    // Create typing indicator and put it at the bottom
+    const indicator = document.createElement("div");
+    indicator.className = "msg bot vsl-typing-indicator";
+    indicator.innerHTML = `
+      <span class="vsl-typing-label">VSL bot typing</span>
+      <span class="vsl-typing-wave">
+        <i></i><i></i><i></i><i></i><i></i>
+      </span>
+    `;
+    $("messages").appendChild(indicator);
     $("messages").scrollTop = $("messages").scrollHeight;
 
-    // Get the live character spans
-    const characters = Array.from(message.querySelectorAll(".vsl-char"));
+    const delay = isMenu ? menuDelay : 0;
 
-    // If there is nothing to type, just remove the indicator
-    if (!characters.length) {
-      indicator.remove();
-      if (chatSaved) persistChatIfSaved();
-      return;
-    }
+    setTimeout(() => {
+      // Prepare the HTML with individual character spans
+      const template = document.createElement("template");
+      template.innerHTML = html;
 
-    let index = 0;
-    let lastTime = 0;
+      const walker = document.createTreeWalker(
+        template.content,
+        NodeFilter.SHOW_TEXT
+      );
 
-    function typeCharacters(timestamp) {
-      if (!lastTime) lastTime = timestamp;
-
-      const elapsed = timestamp - lastTime;
-      const count = Math.floor(elapsed / charSpeed);
-
-      if (count > 0) {
-        const end = Math.min(index + count, characters.length);
-
-        while (index < end) {
-          characters[index].classList.add("visible");
-          index++;
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.textContent.length) {
+          textNodes.push(node);
         }
-
-        lastTime = timestamp;
-        $("messages").scrollTop = $("messages").scrollHeight;
       }
 
-      if (index < characters.length) {
-        requestAnimationFrame(typeCharacters);
-      } else {
-        // Message fully typed → now remove the typing indicator
+      textNodes.forEach(textNode => {
+        const fragment = document.createDocumentFragment();
+        Array.from(textNode.textContent).forEach(char => {
+          const span = document.createElement("span");
+          span.className = "vsl-char";
+          span.textContent = char;
+          fragment.appendChild(span);
+        });
+        textNode.parentNode.replaceChild(fragment, textNode);
+      });
+
+      // Create the real message element
+      const message = document.createElement("div");
+      message.className = "msg bot";
+      message.innerHTML = template.innerHTML;
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      message.appendChild(meta);
+
+      // Insert the message *before* the typing indicator
+      // so the indicator stays at the very bottom while typing
+      $("messages").insertBefore(message, indicator);
+      $("messages").scrollTop = $("messages").scrollHeight;
+
+      // Get the live character spans
+      const characters = Array.from(message.querySelectorAll(".vsl-char"));
+
+      // If there is nothing to type, just remove the indicator
+      if (!characters.length) {
         indicator.remove();
         if (chatSaved) persistChatIfSaved();
+        return;
       }
-    }
 
-    requestAnimationFrame(typeCharacters);
-  }, delay);
+      let index = 0;
+      let lastTime = 0;
+
+      function typeCharacters(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+
+        const elapsed = timestamp - lastTime;
+        const count = Math.floor(elapsed / charSpeed);
+
+        if (count > 0) {
+          const end = Math.min(index + count, characters.length);
+
+          while (index < end) {
+            characters[index].classList.add("visible");
+            index++;
+          }
+
+          lastTime = timestamp;
+          $("messages").scrollTop = $("messages").scrollHeight;
+        }
+
+        if (index < characters.length) {
+          requestAnimationFrame(typeCharacters);
+        } else {
+          // Message fully typed → now remove the typing indicator
+          indicator.remove();
+          if (chatSaved) persistChatIfSaved();
+        }
+      }
+
+      requestAnimationFrame(typeCharacters);
+    }, delay);
+  };
+
+  // Non-premium: show ad for 20s, then reply only after it completes. Premium: no ad.
+  if (!premium) {
+    showAd().then(runReply);
+  } else {
+    runReply();
+  }
 }
 
 function bubble(t){
@@ -1667,7 +1810,7 @@ function showFAQ(){
     "<b>FAQ</b><br><br>"+
     "<b>What is VSL?</b><br>Service from BS&amp;MFI for verified accounts to view borrows/lends and notes.<br><br>"+
     "<b>Login issues?</b><br>Need active record + correct password. Contact coordinator.<br><br>"+
-    "<b>Premium+?</b><br>Full details, theme, background, main color, profile picture &amp; save chat. ₹260/mo or ₹2595/yr."
+    "<b>Premium+?</b><br>Full details, 65× faster replies, ad-free experience, theme, background, main color, profile picture, music controls &amp; save chat. ₹260/mo or ₹2595/yr."
   );
 }
 
