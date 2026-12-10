@@ -1035,7 +1035,7 @@ function showSites(){
   sites.forEach(s => {
     const text = esc(s.text || "Link");
     const href = esc(s.href || "#");
-    h += "<a class='site-link' href='" + href + "' target='_blank' rel='noopener'>" + text + "</a>";
+    h += "<a class='site-link' href='" + href + "' target='_self' rel='noopener'>" + text + "</a>";
   });
   reply(h);
 }
