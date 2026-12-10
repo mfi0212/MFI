@@ -1,3 +1,6 @@
+const BOT_START_DATE = "2026-12-10T00:00:00+05:30";
+const BOT_END_DATE   = "2026-12-12T23:59:59+05:30";
+
 document.addEventListener("contextmenu", event => event.preventDefault());
 const USERS = [
   {
