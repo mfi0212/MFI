@@ -928,7 +928,7 @@ function add(html,who){
 function reply(html) {
   const premium = isPrem(user);
   const menuDelay = premium ? 1800 : 400; // short extra delay after ad for non-prem
-  const charSpeed = premium ? 20 : 55;
+  const charSpeed = premium ? 15 : 45;
   const isMenu = replySource === "menu";
   replySource = "normal";
 
@@ -1235,7 +1235,7 @@ function closeModal(id){
 function openReport(){
   window.open(
     "https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form",
-    "_self",
+    "_blank",
     "noopener"
   );
 }
