@@ -927,8 +927,12 @@ function add(html,who){
 
 function reply(html) {
   const premium = isPrem(user);
-  const menuDelay = premium ? 1800 : 400; // short extra delay after ad for non-prem
-  const charSpeed = premium ? 15 : 45;
+ 
+  // Much faster menu responses
+  const menuDelay = premium ? 0 : 50;
+
+  // Typing speed differences
+  const charSpeed = premium ? 5 : 18;
   const isMenu = replySource === "menu";
   replySource = "normal";
 
