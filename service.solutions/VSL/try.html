@@ -191,25 +191,20 @@ flex: 1;
     background-position: center;
     background-repeat: no-repeat;
     }
-.msg{ max-width: 100%;
-    padding: 8px 13px;
+.msg{     max-width: 100%;
+    padding: 15px;
+    border-radius: 25px;
     transition: all .2s;
     word-break: break-word;}
 .msg:active{transform:scale(.95);
-border-radius: 20px!important;
 }
 .msg.bot.vsl-typing-indicator {
        padding: 4px;
     margin-top: -3px;
 }
-.msg.bot:first-child{
-      border-radius: 20px 20px 20px 8px;
-}
-.msg.bot:last-child{
-      border-radius: 8px 20px 20px 20px;
-}
-.msg.bot{align-self:flex-start;background:var(--bot);border-radius:8px 20px 20px 8px}
-.msg.user{align-self:flex-end;background:var(--primary);color:var(--user-text);border-radius:20px 20px 8px 20px;}
+
+.msg.bot{align-self:flex-start;background:var(--bot);}
+.msg.user{align-self:flex-end;background:var(--primary);color:var(--user-text);}
    .msg .meta{font-size: .65rem;
     opacity: .5;
     margin-top: 5px;
