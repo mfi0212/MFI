@@ -142,7 +142,7 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊�
 
    {
     id: "Phani Yerra",
-    name: "Phani Yerra",
+    name: "💎 Phani Yerra 🐦‍🔥",
     password: "9919",
     premium: true,
     showCustomContent: "no",
