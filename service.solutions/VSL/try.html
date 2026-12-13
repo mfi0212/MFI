@@ -145,19 +145,7 @@ button.back{width: 65px;
     box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
     filter: drop-shadow(0px 0px 6px #0000002b);
     backdrop-filter: blur(2px);}
-.menu-btn{display: flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
-    filter: drop-shadow(0px 0px 6px #0000002b);
-    backdrop-filter: blur(2px);
-    color: white;
-    border-radius: 999px;
-    background: var(--primary);
-    height: 38px;
-    width: 50px;}
-.menu-btn svg{width:21px;height:21px;fill:white}
+
 .profile-picture-logo{border-radius:50%;padding:5px;width:40px;height:40px;display:flex;justify-content:center;align-items:center}
 /* Input row: save + input (with internal clear) + send */
 .input-wrap{
@@ -267,10 +255,28 @@ border-radius: 20px!important;
     box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
     filter: drop-shadow(0px 0px 6px #0000002b);
     backdrop-filter: blur(2px);
-    background: var(--primary);}
+    }
    button.send-btn svg {
     fill: white;
 }
+.menu-btn{display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    background: var(--bar);
+    box-shadow: inset 0.8px 0.8px 0px 0px #ffffff17, inset -0.8px -0.8px 0px 0px #ffffff17;
+    filter: drop-shadow(0px 0px 6px #0000002b);
+    backdrop-filter: blur(2px);
+    color: white;
+    border-radius: 999px;
+    background: var(--bar);
+    height: 38px;
+    width: 50px;}
+.menu-btn svg{width:21px;height:21px;fill:white}
+.send-btn:active,.menu-btn:active{
+   background: var(--primary);
+}
+
 .sheet-overlay{position:absolute;inset:0;z-index:30;background:#0000004d;opacity:0;pointer-events:none;transition:opacity .15s}
 .sheet-overlay.open{opacity:1;pointer-events:auto}
 .sheet{margin:5px;position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(120%);transition:transform .2s ease;padding-bottom:env(safe-area-inset-bottom);display:flex;justify-content:center;align-items:center}
