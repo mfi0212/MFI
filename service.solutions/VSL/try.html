@@ -163,7 +163,7 @@ button.back{width:40px;height:40px;border-radius:99px;background:var(--bar);font
 #messages{
 flex: 1;
     overflow-y: auto;
-    padding: 110px 8px 70px 8px;
+    padding: 115px 8px 70px 8px;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -224,7 +224,18 @@ border-radius: 20px!important;
 .msg .offer-link{display:block;text-align:center;padding:10px;margin-top:9px;border-radius:999px;background:var(--bg);text-decoration:none}
 .lin-bg-adder{background:linear-gradient(0deg,var(--bg) 50%,transparent);width:100%;position:fixed;bottom:0;left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;padding:0 10px 20px}
 .bottombar{display:flex;align-items:center;gap:8px;width:85%;max-width:500px;justify-content:space-between}
-.send-btn{width:40px;height:40px;border-radius:99px;background:var(--bar);font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;backdrop-filter:blur(2px)}
+.send-btn{width: 50px;
+    height: 40px;
+    border-radius: 99px;
+    background: var(--bar);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+    backdrop-filter: blur(2px);
+    background: var(--primary);}
 .sheet-overlay{position:absolute;inset:0;z-index:30;background:#0000004d;opacity:0;pointer-events:none;transition:opacity .15s}
 .sheet-overlay.open{opacity:1;pointer-events:auto}
 .sheet{margin:5px;position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(120%);transition:transform .2s ease;padding-bottom:env(safe-area-inset-bottom);display:flex;justify-content:center;align-items:center}
