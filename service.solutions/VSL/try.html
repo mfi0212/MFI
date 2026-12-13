@@ -63,7 +63,8 @@ a{color:inherit;text-decoration:underline}
 .faq-q{width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-size:.9rem}
 .faq-a{padding:8px 0;font-size:.85rem;color:var(--muted);line-height:1.5}
 .lock-footer{text-align:center;font-size:.75rem;color:var(--muted)}
-.menu-option-style,.brand div{background:var(--bar);box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;backdrop-filter:blur(2px)}
+.brand div{background:var(--bar);box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;backdrop-filter:blur(2px)}
+/* .menu-option-style,.brand div{background:var(--bar);box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;backdrop-filter:blur(2px)} */
 .menu-option-style{resize:none;border-radius:999px;height:40px;display:flex;align-items:center;justify-content:center;padding:3px}
 #chatApp{height:100%;margin:0 auto;position:relative;display:flex;flex-direction:column}
 .brand{flex:1;display:flex;align-items:center;gap:8px;min-width:0;justify-content:center}
@@ -111,7 +112,20 @@ button.back{width:40px;height:40px;border-radius:99px;background:var(--bar);font
     z-index: 1000;
     box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
     backdrop-filter: blur(2px);}
-.menu-btn{display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;backdrop-filter:blur(2px);color:white;border-radius:999px;background:var(--primary);font-weight:500;gap:3px;padding:0 10px;height:35px}
+.menu-btn{display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+    backdrop-filter: blur(2px);
+    color: white;
+    border-radius: 999px;
+    background: var(--primary);
+    font-weight: 500;
+    gap: 3px;
+    padding: 0 10px;
+    height: 40px;
+    width: 50px;}
 .menu-btn svg{width:21px;height:21px;fill:white}
 .profile-picture-logo{box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;backdrop-filter:blur(2px);border-radius:50%;padding:5px;width:40px;height:40px;background:var(--bar);display:flex;justify-content:center;align-items:center}
 /* Input row: save + input (with internal clear) + send */
