@@ -200,10 +200,10 @@ flex: 1;
 .msg:active{transform:scale(.95);
 }
 .msg.bot.vsl-typing-indicator {
-margin-top: 0px;
-    border-radius: 15px 30px 30px 30px;
+    margin-top: -20px;
+    border-radius: 10px 30px 30px 30px;
     padding: 7px !important;
-    margin-left: 15px;
+    margin-left: 43px;
 }
 
 .msg.bot{align-self:flex-start;background:var(--bot);}
@@ -212,11 +212,7 @@ margin-top: 0px;
     font-size: .60rem;
     margin-top: 14px;
     position: absolute;
-    background: var(--bar);
-    border-radius: 99px;
-    padding: 2px 5px;
     margin-left: 0;
-    backdrop-filter: blur(9px);
    }
 .msg .card{margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
 .msg .row{display:flex;justify-content:space-between;gap:90px;padding:5px 0}
@@ -1797,7 +1793,7 @@ function reply(html) {
  
   const menuDelay = premium ? 0 : 50;
 
-  const charSpeed = premium ? 5 : 18;
+  const charSpeed = premium ? 100000005 : 18;
   const isMenu = replySource === "menu";
   replySource = "normal";
 
