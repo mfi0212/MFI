@@ -65,7 +65,11 @@ a{color:inherit;text-decoration:underline}
 .lock-footer{text-align:center;font-size:.75rem;color:var(--muted)}
 .brand div{background:var(--bar);box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;backdrop-filter:blur(2px)}
 /* .menu-option-style,.brand div{background:var(--bar);box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;backdrop-filter:blur(2px)} */
-.menu-option-style{resize:none;border-radius:999px;height:40px;display:flex;align-items:center;justify-content:center;padding:3px}
+.menu-option-style{    resize: none;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;}
 #chatApp{height:100%;margin:0 auto;position:relative;display:flex;flex-direction:column}
 .brand{flex: 1;
     display: flex;
@@ -128,10 +132,7 @@ button.back{width:40px;height:40px;border-radius:99px;background:var(--bar);font
     color: white;
     border-radius: 999px;
     background: var(--primary);
-    font-weight: 500;
-    gap: 3px;
-    padding: 0 10px;
-    height: 40px;
+    height: 39px;
     width: 50px;}
 .menu-btn svg{width:21px;height:21px;fill:white}
 .profile-picture-logo{border-radius:50%;padding:5px;width:40px;height:40px;display:flex;justify-content:center;align-items:center}
@@ -140,9 +141,14 @@ button.back{width:40px;height:40px;border-radius:99px;background:var(--bar);font
   position:relative;flex:1;display:flex;align-items:center;min-width:0;
 }
 #chatInput{
-  padding:5px 36px 5px 14px;border-radius:999px;background:var(--bar);resize:none;
-  box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
-  backdrop-filter:blur(2px);height:40px;width:100%;
+  padding: 0px 36px 0px 15px;
+    border-radius: 999px;
+    background: var(--bar);
+    resize: none;
+    box-shadow: inset -0.8px 0px 0px #0000001c, inset 0px 0.8px 0px #ffffff1f, inset 0.8px 0px 0px #0000001c, inset 0px -0.8px 0px #ffffff1f;
+    backdrop-filter: blur(2px);
+    height: 40px;
+    width: 100%;
 }
 .clear-btn{
   position:absolute;right:8px;top:50%;transform:translateY(-50%);
