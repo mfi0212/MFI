@@ -1,361 +1,7 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Emoji Store</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f6fa;
-  color: #171717;
-  padding-bottom: 40px;
-}
-
-header {
-  background: white;
-  padding: 22px 18px;
-  border-bottom: 1px solid #eee;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.header-inner {
-  max-width: 950px;
-  margin: auto;
-}
-
-header h1 {
-  font-size: 24px;
-  margin-bottom: 5px;
-}
-
-header p {
-  font-size: 13px;
-  color: #777;
-}
-
-.container {
-  max-width: 950px;
-  margin: 22px auto;
-  padding: 0 15px;
-}
-
-.section-title {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 14px;
-}
-
-.search {
-  width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #e4e4e4;
-  border-radius: 13px;
-  outline: none;
-  font-size: 15px;
-  margin-bottom: 17px;
-  background: white;
-}
-
-.search:focus {
-  border-color: #222;
-}
-
-.category-info {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.category-tag {
-  background: white;
-  border: 1px solid #eee;
-  padding: 8px 11px;
-  border-radius: 20px;
-  font-size: 11px;
-  color: #555;
-}
-
-.emoji-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-  gap: 10px;
-}
-
-.emoji-card {
-  background: white;
-  border: 1px solid #ededed;
-  border-radius: 14px;
-  padding: 13px 5px;
-  text-align: center;
-  cursor: pointer;
-  transition: .18s;
-  position: relative;
-}
-
-.emoji-card:active {
-  transform: scale(.94);
-}
-
-.emoji-card.selected {
-  border: 2px solid #222;
-  background: #f1f1f1;
-}
-
-.emoji-card .emoji {
-  font-size: 34px;
-  display: block;
-  margin-bottom: 9px;
-}
-
-.emoji-card .id {
-  font-size: 11px;
-  color: #777;
-  display: block;
-  margin-bottom: 5px;
-}
-
-.emoji-card .price {
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.emoji-card .check {
-  position: absolute;
-  right: 7px;
-  top: 7px;
-  font-size: 12px;
-  display: none;
-}
-
-.emoji-card.selected .check {
-  display: block;
-}
-
-.buy-section {
-  background: white;
-  border: 1px solid #eee;
-  border-radius: 17px;
-  padding: 17px;
-  margin-top: 30px;
-}
-
-.buy-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
-
-.count {
-  background: #eee;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-}
-
-.empty {
-  text-align: center;
-  color: #999;
-  font-size: 14px;
-  padding: 25px 0;
-}
-
-.buy-item {
-  display: flex;
-  align-items: center;
-  padding: 11px 0;
-  border-bottom: 1px solid #eee;
-  gap: 12px;
-}
-
-.buy-emoji {
-  font-size: 30px;
-}
-
-.buy-info {
-  flex: 1;
-}
-
-.buy-info strong {
-  display: block;
-  font-size: 13px;
-}
-
-.buy-info small {
-  color: #888;
-  font-size: 11px;
-}
-
-.buy-price {
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.remove {
-  border: none;
-  background: #fff0f0;
-  color: #e33;
-  padding: 8px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.total-area {
-  border-top: 1px solid #eee;
-  margin-top: 12px;
-  padding-top: 15px;
-}
-
-.total-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-
-.total-row.final {
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.action-btn {
-  width: 100%;
-  border: none;
-  padding: 14px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 10px;
-}
-
-.copy-btn {
-  background: #eee;
-  color: #111;
-}
-
-.submit-btn {
-  background: #111;
-  color: white;
-}
-
-.note {
-  color: #888;
-  font-size: 12px;
-  line-height: 1.6;
-  margin-top: 13px;
-}
-
-@media(max-width:450px) {
-  .emoji-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="header-inner">
-    <h1>Emoji Store ✨</h1>
-    <p>Buy emojis and customize your account name.</p>
-  </div>
-</header>
-
-<div class="container">
-
-  <div class="section-title">Explore Emojis</div>
-
-  <input
-    class="search"
-    id="search"
-    type="text"
-    placeholder="Search emoji or ID..."
-    autocomplete="off"
-  >
-
-  <div class="category-info">
-    <span class="category-tag">Basic · ₹5</span>
-    <span class="category-tag">Cute · ₹10</span>
-    <span class="category-tag">Nature · ₹10</span>
-    <span class="category-tag">Animals · ₹15</span>
-    <span class="category-tag">Fantasy · ₹25</span>
-    <span class="category-tag">Premium · ₹30–₹50</span>
-  </div>
-
-  <div class="emoji-grid" id="emojiGrid"></div>
-
-  <div class="buy-section">
-
-    <div class="buy-header">
-      <div class="section-title" style="margin:0">
-        Your Buy Section
-      </div>
-      <span class="count" id="count">0 Selected</span>
-    </div>
-
-    <div id="buyList">
-      <div class="empty">Your selected emojis will appear here.</div>
-    </div>
-
-    <div class="total-area">
-
-      <div class="total-row">
-        <span>Selected Emojis</span>
-        <span id="totalCount">0</span>
-      </div>
-
-      <div class="total-row final">
-        <span>Total Amount</span>
-        <span id="total">₹0</span>
-      </div>
-
-      <button class="action-btn copy-btn" onclick="copyIDs()">
-        Copy All Emoji IDs
-      </button>
-
-      <button class="action-btn submit-btn" onclick="submitOrder()">
-        Submit Order →
-      </button>
-
-      <p class="note">
-        Copy your selected emoji IDs and submit your order through
-        the Google Form. Your emojis will be activated after
-        payment verification.
-      </p>
-
-    </div>
-  </div>
-
-</div>
-
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <meta name="theme-color" content="#ffffff"> <title>Emoji Store</title> <style> * { -webkit-tap-highlight-color: transparent; } body { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; } * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; } body { font-family: Arial, sans-serif; background: #f5f6fa; color: #171717; padding-bottom: 40px; } header { background: white; padding: 22px 18px; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 10; } .header-inner { max-width: 950px; margin: auto; } header h1 { font-size: 24px; margin-bottom: 5px; } header p { font-size: 13px; color: #777; } .container { max-width: 950px; margin: 22px auto; padding: 0 15px; } .section-title { font-size: 18px; font-weight: bold; margin-bottom: 14px; } .search { width: 100%; padding: 14px 16px; border: 1px solid #e4e4e4; border-radius: 13px; outline: none; font-size: 15px; margin-bottom: 17px; background: white; } .search:focus { border-color: #222; } .category-info { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; } .category-tag { background: white; border: 1px solid #eee; padding: 8px 11px; border-radius: 20px; font-size: 11px; color: #555; } .emoji-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 10px; } .emoji-card { background: white; border: 1px solid #ededed; border-radius: 14px; padding: 13px 5px; text-align: center; cursor: pointer; transition: .18s; position: relative; } .emoji-card:active { transform: scale(.94); } .emoji-card.selected { border: 2px solid #222; background: #f1f1f1; } .emoji-card .emoji { font-size: 34px; display: block; margin-bottom: 9px; } .emoji-card .id { font-size: 11px; color: #777; display: block; margin-bottom: 5px; } .emoji-card .price { font-size: 12px; font-weight: bold; } .emoji-card .check { position: absolute; right: 7px; top: 7px; font-size: 12px; display: none; } .emoji-card.selected .check { display: block; } .buy-section { background: white; border: 1px solid #eee; border-radius: 17px; padding: 17px; margin-top: 30px; } .buy-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; } .count { background: #eee; padding: 6px 10px; border-radius: 20px; font-size: 12px; } .empty { text-align: center; color: #999; font-size: 14px; padding: 25px 0; } .buy-item { display: flex; align-items: center; padding: 11px 0; border-bottom: 1px solid #eee; gap: 12px; } .buy-emoji { font-size: 30px; } .buy-info { flex: 1; } .buy-info strong { display: block; font-size: 13px; } .buy-info small { color: #888; font-size: 11px; } .buy-price { font-size: 13px; font-weight: bold; } .remove { border: none; background: #fff0f0; color: #e33; padding: 8px 10px; border-radius: 8px; cursor: pointer; } .total-area { border-top: 1px solid #eee; margin-top: 12px; padding-top: 15px; } .total-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 12px; } .total-row.final { font-size: 20px; font-weight: bold; } .action-btn { width: 100%; border: none; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 10px; } .copy-btn { background: #eee; color: #111; } .submit-btn { background: #111; color: white; } .note { color: #888; font-size: 12px; line-height: 1.6; margin-top: 13px; } @media(max-width:450px) { .emoji-grid { grid-template-columns: repeat(3, 1fr); } } </style> </head> <body> <header> <div class="header-inner"> <h1>Emoji Store ✨</h1> <p>Buy emojis and customize your account name.</p> </div> </header> <div class="container"> <div class="section-title">Explore Emojis</div> <input class="search" id="search" type="text" placeholder="Search emoji or ID..." autocomplete="off" > <div class="category-info"> <span class="category-tag">Basic · ₹5</span> <span class="category-tag">Cute · ₹10</span> <span class="category-tag">Nature · ₹10</span> <span class="category-tag">Animals · ₹15</span> <span class="category-tag">Fantasy · ₹25</span> <span class="category-tag">Premium · ₹30–₹50</span> </div> <div class="emoji-grid" id="emojiGrid"></div> <div class="buy-section"> <div class="buy-header"> <div class="section-title" style="margin:0"> Your Buy Section </div> <span class="count" id="count">0 Selected</span> </div> <div id="buyList"> <div class="empty">Your selected emojis will appear here.</div> </div> <div class="total-area"> <div class="total-row"> <span>Selected Emojis</span> <span id="totalCount">0</span> </div> <div class="total-row final"> <span>Total Amount</span> <span id="total">₹0</span> </div> <button class="action-btn copy-btn" onclick="copyIDs()"> Copy All Emoji IDs </button> <button class="action-btn submit-btn" onclick="submitOrder()"> Submit Order → </button> <p class="note"> Copy your selected emoji IDs and submit your order through the Google Form. Your emojis will be activated after payment verification. </p> </div> </div> </div>
 <script>
 
-// =====================================
-// GOOGLE FORM
-// =====================================
-
 const GOOGLE_FORM_URL = "YOUR_GOOGLE_FORM_URL";
-
-// =====================================
-// EMOJI DATABASE
-// =====================================
-
 const emojiData = `
 🥰 😘 😇 🤓 😎 🥸 🙂‍↕️ 🫣 🫡 🤗 🫠 👻 ☠️ 😈 🤐 🎃 👺 🤡 🤞 🙏 👀 🫀
 👩 🧑 👩‍🦱 🦁 🐶 🐱 🐹 🦊 🐵 🙈 🙉 🙉 🙊 🐒 🐣 🐥 🪿 🦅 🦋 🐌 🦂
@@ -369,14 +15,6 @@ const emojiData = `
 🤍 🤎 💔 ❤️‍🔥 ❤️‍🩹 ❣️ 💓 ☢️ ☣️ 🔱 ⚜️ 💯 ❌ ⭕ 🛑 ⛔ 📛 🚫 💢
 ♨️ 🔞 📵 ❗ ❕ ❓ ❔ ‼️ ⁉️ 🔔 🔕 ♠️ ♣️ 🚩 🏴‍☠️
 `;
-
-// =====================================
-// PRICE CATEGORIES
-// =====================================
-
-// Each emoji gets its own price.
-// The category rules can be customized.
-
 const priceRules = {
 
   basic: 5,
@@ -395,10 +33,6 @@ const priceRules = {
   premium: 50
 
 };
-
-// =====================================
-// CATEGORY ASSIGNMENT
-// =====================================
 
 const cute = [
   "🥰","😘","😇","🤓","😎","🥸","🙂‍↕️","🫣","🫡","🤗","🫠",
@@ -481,9 +115,6 @@ function getCategory(emoji) {
   return "basic";
 }
 
-// =====================================
-// CREATE PRODUCTS
-// =====================================
 
 const segmenter = new Intl.Segmenter("en", {
   granularity: "grapheme"
@@ -717,9 +348,9 @@ function submitOrder() {
 
   copyText(orderDetails, "Order details copied! Now complete your Google Form.");
 
-  if (GOOGLE_FORM_URL !== "YOUR_GOOGLE_FORM_URL") {
+  if (GOOGLE_FORM_URL !== "https://forms.gle/dpxztZo8xHv7j3Em6") {
     setTimeout(() => {
-      window.open(GOOGLE_FORM_URL, "_blank");
+      window.open(GOOGLE_FORM_URL, "_self");
     }, 500);
   } else {
     alert("Add your Google Form URL in the JavaScript first.");
@@ -727,10 +358,8 @@ function submitOrder() {
 
 }
 
-// =====================================
-// INITIALIZE
-// =====================================
-
+document.addEventListener("contextmenu", event => event.preventDefault());
+document.addEventListener("gesturestart", e => e.preventDefault());
 renderProducts();
 renderBuySection();
 
