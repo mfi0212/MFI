@@ -223,7 +223,7 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
   },
    {
     id: "Tony Montana",
-    name: "Tony Montana",
+    name: "💎 Tony Montana 🎄",
     password: "Tony12",
     premium: true,
      showCustomContent: "yes",
