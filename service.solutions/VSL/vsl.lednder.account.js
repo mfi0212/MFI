@@ -100,6 +100,10 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊�
         text: "Buy Limit",
         href: "https://mfi0212.github.io/mfi.f/v/solutions/buy-limit"
       },
+       {
+        text: "SWU Store",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/quantam.store"
+      },
     ],
     entries: [
       {
@@ -185,6 +189,19 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
         text: "Mini Lends",
         href: "https://mfi0212.github.io/MFI/service.solutions/VSL/mini.lends"
       },
+       {
+        text: "Tomar Juntos",
+        href: "https://mfi0212.github.io/mfi.f/multi.mem.acc"
+      },
+       {
+        text: "Buy Limit",
+        href: "https://mfi0212.github.io/mfi.f/v/solutions/buy-limit"
+      },
+      {
+        text: "SWU Store",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/quantam.store"
+      },
+      
     ],
 
     entries: [
@@ -206,7 +223,7 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
   },
    {
     id: "Tony Montana",
-    name: "💎Tony Montana🎄",
+    name: "Tony Montana",
     password: "Tony12",
     premium: true,
      showCustomContent: "yes",
