@@ -146,7 +146,7 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊�
 
    {
     id: "Phani Yerra",
-    name: "💎 Phani Yerra 🧿",
+    name: "💎 Phani Yerra 🧿🐦‍🔥",
     password: "9919",
     premium: true,
     showCustomContent: "no",
@@ -223,7 +223,7 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
   },
    {
     id: "Tony Montana",
-    name: "💎 Tony Montana 🎄",
+    name: "💎🎃",
     password: "Tony12",
     premium: true,
      showCustomContent: "yes",
