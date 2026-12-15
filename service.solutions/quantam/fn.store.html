@@ -4,8 +4,6 @@ document.addEventListener("contextmenu", event => event.preventDefault());
 document.addEventListener("gesturestart", e => e.preventDefault());
 const names = [
 
-  // TWO LETTER NAMES
-
   {name:"MJ",price:250,category:"Two Letters"},
   {name:"AK",price:200,category:"Two Letters"},
   {name:"VX",price:400,category:"Two Letters"},
@@ -16,12 +14,9 @@ const names = [
   {name:"QX",price:450,category:"Two Letters",premium:true},
   {name:"KA",price:200,category:"Two Letters"},
   {name:"LM",price:200,category:"Two Letters"},
-
-  // POWERFUL NAMES
-
-  {name:"Thunder",price:450,category:"Powerful",premium:true},
-  {name:"Storm",price:350,category:"Powerful"},
-  {name:"King",price:400,category:"Powerful",premium:true},
+  {name:"Thunder",price:850,category:"Powerful",premium:true},
+  {name:"Storm",price:850,category:"Powerful",premium:true},
+  {name:"King",price:800,category:"Powerful",premium:true},
   {name:"Royal",price:350,category:"Powerful"},
   {name:"Legend",price:450,category:"Powerful",premium:true},
   {name:"Warrior",price:350,category:"Powerful"},
@@ -32,7 +27,7 @@ const names = [
   {name:"Savage",price:400,category:"Powerful"},
   {name:"Alpha",price:450,category:"Powerful",premium:true},
   {name:"Rogue",price:350,category:"Powerful"},
-  {name:"Hunter",price:300,category:"Powerful"},
+  {name:"Hunter",price:830,category:"Powerful",premium:true},
   {name:"Master",price:400,category:"Powerful"},
   {name:"Knight",price:350,category:"Powerful"},
   {name:"Blaze",price:350,category:"Powerful"},
@@ -72,9 +67,13 @@ const names = [
   {name:"Tempest",price:400,category:"Powerful"},
   {name:"Anarchy",price:350,category:"Powerful"},
   {name:"Mighty",price:300,category:"Powerful"},
-
-  // MYSTERIOUS NAMES
-
+  {name:"-",price:1200,category:"Mystery",premium:true},
+  {name:"@",price:1200,category:"Mystery",premium:true},
+  {name:"#",price:1200,category:"Mystery",premium:true},
+  {name:"$",price:1200,category:"Mystery",premium:true},
+  {name:"&",price:1200,category:"Mystery",premium:true},
+  {name:"*****",price:1200,category:"Mystery",premium:true},
+  {name:"*",price:1200,category:"Mystery",premium:true},
   {name:"Monk",price:600,category:"Mystery",premium:true},
   {name:"Shadow",price:350,category:"Mystery"},
   {name:"Ghost",price:350,category:"Mystery"},
@@ -90,19 +89,16 @@ const names = [
   {name:"NoName",price:300,category:"Mystery"},
   {name:"DarkSoul",price:350,category:"Mystery"},
   {name:"HiddenOne",price:300,category:"Mystery"},
-  {name:"WhoAmI",price:300,category:"Mystery"},
-  {name:"TheUnknown",price:400,category:"Mystery"},
-  {name:"Faceless",price:350,category:"Mystery"},
+  {name:"WhoAmI",price:830,category:"Mystery",premium:true},
+  {name:"TheUnknown",price:790,category:"Mystery",premium:true},
+  {name:"Faceless",price:950,category:"Mystery",premium:true},
   {name:"LostIdentity",price:300,category:"Mystery"},
   {name:"Oblivion",price:450,category:"Mystery"},
   {name:"Cryptic",price:350,category:"Mystery"},
   {name:"Ethereal",price:400,category:"Mystery"},
   {name:"MidnightSoul",price:350,category:"Mystery"},
-  {name:"NoTrace",price:300,category:"Mystery"},
-  {name:"DarkMatter",price:400,category:"Mystery"},
-
-  // AESTHETIC NAMES
-
+  {name:"NoTrace",price:900,category:"Mystery",premium:true},
+  {name:"DarkMatter",price:880,category:"Mystery",premium:true},
   {name:"Moonlight",price:350,category:"Aesthetic"},
   {name:"Wonder",price:300,category:"Aesthetic"},
   {name:"Serenity",price:400,category:"Aesthetic"},
@@ -120,23 +116,24 @@ const names = [
   {name:"Wanderer",price:300,category:"Aesthetic"},
   {name:"Eternity",price:400,category:"Aesthetic"},
   {name:"Moonchild",price:350,category:"Aesthetic"},
+  {name:"DifferentSpecie",price:850,category:"Aesthetic",premium:true},
   {name:"Sunshine",price:250,category:"Aesthetic"},
   {name:"Stardust",price:350,category:"Aesthetic"},
   {name:"Wonderland",price:450,category:"Aesthetic"},
   {name:"BlueMoon",price:300,category:"Aesthetic"},
   {name:"Velvet",price:300,category:"Aesthetic"},
   {name:"Heavenly",price:350,category:"Aesthetic"},
-  {name:"Whisper",price:300,category:"Aesthetic"},
+  {name:"WhisperMyName",price:800,category:"Aesthetic",premium:true},
+  {name:"ALot",price:800,category:"Aesthetic",premium:true},
+  {name:"GotDam",price:850,category:"Aesthetic",premium:true},
+  {name:"GoIngBad",price:880,category:"Aesthetic",premium:true},
   {name:"Bloom",price:250,category:"Aesthetic"},
-  {name:"Aurora",price:400,category:"Aesthetic"},
-
-  // SHORT AND UNIQUE
-
+  {name:"Aurora",price:600,category:"Aesthetic",premium:true},
   {name:"Echo",price:250,category:"Unique"},
   {name:"Nova",price:300,category:"Unique"},
   {name:"Zen",price:250,category:"Unique"},
-  {name:"Aura",price:300,category:"Unique"},
-  {name:"Lux",price:400,category:"Unique"},
+  {name:"Aura",price:600,category:"Unique",premium:true},
+  {name:"Lux",price:500,category:"Unique"},
   {name:"Neo",price:250,category:"Unique"},
   {name:"Ace",price:250,category:"Unique"},
   {name:"Zenith",price:400,category:"Unique"},
@@ -153,40 +150,36 @@ const names = [
   {name:"Drift",price:250,category:"Unique"},
   {name:"Muse",price:300,category:"Unique"},
   {name:"Aero",price:250,category:"Unique"},
-  {name:"Karma",price:350,category:"Unique"},
-
-  // ANONYMOUS NAMES
-
-  {name:"JustMe",price:250,category:"Anonymous"},
-  {name:"PrivateOne",price:300,category:"Anonymous"},
-  {name:"HiddenSoul",price:300,category:"Anonymous"},
-  {name:"NoIdentity",price:350,category:"Anonymous"},
-  {name:"SecretSoul",price:300,category:"Anonymous"},
-  {name:"UnknownOne",price:300,category:"Anonymous"},
-  {name:"NobodyHere",price:300,category:"Anonymous"},
-  {name:"Offline",price:250,category:"Anonymous"},
-  {name:"NotFound",price:300,category:"Anonymous"},
-  {name:"404",price:250,category:"Anonymous"},
-  {name:"GhostMode",price:400,category:"Anonymous"},
-  {name:"Hidden",price:250,category:"Anonymous"},
-  {name:"NoSignal",price:300,category:"Anonymous"},
-  {name:"Private",price:350,category:"Anonymous"},
-  {name:"UnknownMe",price:300,category:"Anonymous"},
-  {name:"NobodyElse",price:300,category:"Anonymous"},
-
-  // PHRASES
-
-  {name:"WhatAWonderfulWorld",price:450,category:"Phrases",premium:true},
-  {name:"TheLastMonk",price:400,category:"Phrases"},
-  {name:"LostInTime",price:350,category:"Phrases"},
-  {name:"JustAnotherSoul",price:350,category:"Phrases"},
+  {name:"Karma",price:850,category:"Unique",premium:true},
+  {name:"JustMe",price:670,category:"Anonymous"},
+  {name:"PrivateOne",price:640,category:"Anonymous"},
+  {name:"HiddenSoul",price:740,category:"Anonymous",premium:true},
+  {name:"NoIdentity",price:560,category:"Anonymous"},
+  {name:"SecretSoul",price:560,category:"Anonymous"},
+  {name:"LookListen",price:880,category:"Anonymous",premium:true},
+  {name:"UnknownOne",price:630,category:"Anonymous"},
+  {name:"Nobody",price:750,category:"Anonymous",premium:true},
+  {name:"Offline",price:650,category:"Anonymous"},
+  {name:"NotFound",price:860,category:"Anonymous",premium:true},
+  {name:"404",price:875,category:"Anonymous",premium:true},
+  {name:"GhostMode",price:890,category:"Anonymous",premium:true},
+  {name:"Hidden",price:670,category:"Anonymous"},
+  {name:"NoSignal",price:890,category:"Anonymous",premium:true},
+  {name:"Private",price:800,category:"Anonymous",premium:true},
+  {name:"UnknownMe",price:780,category:"Anonymous"},
+  {name:"NobodyElse",price:760,category:"Anonymous"},
+  {name:"WhatAWonderfulWorld",price:750,category:"Phrases",premium:true},
+  {name:"TheWorldIsYours",price:1450,category:"Phrases",premium:true},
+  {name:"TheLastMonk",price:800,category:"Phrases",premium:true},
+  {name:"LostInTime",price:650,category:"Phrases"},
+  {name:"JustAnotherSoul",price:750,category:"Phrases",premium:true},
   {name:"BeyondReality",price:450,category:"Phrases"},
-  {name:"MrUnknown",price:350,category:"Phrases"},
-  {name:"SilentDreams",price:350,category:"Phrases"},
+  {name:"MrUnknown",price:850,category:"Phrases",premium:true},
+  {name:"SilentDreams",price:580,category:"Phrases"},
   {name:"TheWanderer",price:400,category:"Phrases"},
   {name:"ForeverAlone",price:300,category:"Phrases"},
   {name:"NothingPersonal",price:400,category:"Phrases"},
-  {name:"JustPassingBy",price:350,category:"Phrases"},
+  {name:"JustPassingBy",price:650,category:"Phrases"},
   {name:"LifeIsBeautiful",price:450,category:"Phrases"},
   {name:"OneOfOne",price:350,category:"Phrases"},
   {name:"SomewhereElse",price:350,category:"Phrases"},
@@ -194,33 +187,33 @@ const names = [
   {name:"LivingLegend",price:450,category:"Phrases"},
   {name:"SimplyUnknown",price:350,category:"Phrases"},
   {name:"JustThunder",price:350,category:"Phrases"},
-  {name:"NoLookingBack",price:350,category:"Phrases"},
+  {name:"NoLookingBack",price:950,category:"Phrases",premium:true},
   {name:"AWorldApart",price:400,category:"Phrases"},
-  {name:"BeautifulChaos",price:400,category:"Phrases"},
-  {name:"SilentStorm",price:400,category:"Phrases"},
-  {name:"BeyondTheSky",price:400,category:"Phrases"},
+  {name:"BeautifulChaos",price:600,category:"Phrases"},
+  {name:"SilentStorm",price:500,category:"Phrases"},
+  {name:"BeyondTheSky",price:660,category:"Phrases"},
   {name:"TheUnknownWorld",price:650,category:"Phrases"},
-  {name:"OnceUponATime",price:400,category:"Phrases"}
+  {name:"OnceUponATime",price:860,category:"Phrases",premium:true}
 
 ];
 
 
-const soldNames = [
-  "Thunder",
-  "Monk",
-  "RX",
-  "Phantom",
-  "King",
-  "Infinity",
-  "Apex",
-  "Ghost",
-  "MJ",
-  "WhatAWonderfulWorld",
-  "ZX",
-  "Enigma"
+const soldNames = ["SilentDreams","MrUnknown",
+  "Monk","OneOfOne","JustPassingBy","NothingPersonal",
+  "WhatAWonderfulWorld","ForeverAlone","404","Champion",
+  "LifeIsBeautiful","UnknownOne","NotFound","Overlord",
+  "BeautifulChaos","Nobody","Offline","GhostMode","Warlock",
+  "SilentStorm","NoSignal","Private","Pixel","Velvet",
+  "AWorldApart","Orbit","Neo","Nova","Aurora","Supreme",
+  "JustThunder","GotDam","GoIngBad","Paradise","Viper",
+  "LostInTime","Faceless","Nameless","Silent","Blaze",
+  "Aura","DarkSoul","HiddenOne","Wolf","Titan","Sultan",
+  "NoLookingBack","Unknown","Hunter","Boss","LM","Vanguard",
+  "SimplyUnknown","@","#","Master","MJ","QX","Ruthless",
+  "SomewhereElse","*****","Rebel","AJ","VX","Untouchable",
+  "Godlike","Predator","Eternal","Reign","Sovereign",
 ];
 
-// Automatically apply sold status
 names.forEach(item => {
   if (soldNames.includes(item.name)) {
     item.sold = true;
