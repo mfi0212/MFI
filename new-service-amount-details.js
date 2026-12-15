@@ -36,7 +36,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
       },
       "Tony Montana": {
         password: "929",
-        displayName: "Tony Montana",
+        displayName: "💎🦁",
         premiumType: "Premium+",
         fixedInterest: 20,
         customui: "no",
