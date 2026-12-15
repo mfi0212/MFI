@@ -25,6 +25,10 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
         text: "Bond Int",
         href: "https://mfi0212.github.io/MFI/service.solutions/VSL/bondint"
       },
+       {
+        text: "SWU Store",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/quantam.store"
+      },
     ],
 
     entries: [
@@ -60,6 +64,10 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
        {
         text: "calculator",
         href: "https://mfi0212.github.io/MFI/service.solutions/VSL/interest.checker"
+      },
+       {
+        text: "SWU Store",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/quantam.store"
       },
     ],
 
@@ -146,7 +154,7 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊�
 
    {
     id: "Phani Yerra",
-    name: "💎 Phani Yerra 🧿🐦‍🔥",
+    name: "💎 Monk 🧿🐦‍🔥",
     password: "9919",
     premium: true,
     showCustomContent: "no",
@@ -223,7 +231,7 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
   },
    {
     id: "Tony Montana",
-    name: "💎🎃",
+    name: "💎🌍The World Is Yours",
     password: "Tony12",
     premium: true,
      showCustomContent: "yes",
@@ -265,6 +273,10 @@ specialNoticeText: "Mr.Tony Montana, you are eligible for a special offer 🎊�
        {
         text: "Mini Lends",
         href: "https://mfi0212.github.io/MFI/service.solutions/VSL/mini.lends"
+      },
+       {
+        text: "SWU Store",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/quantam.store"
       },
     ],
     entries: [
