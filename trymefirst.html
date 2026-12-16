@@ -1,114 +1,195 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
-<title>STL | BS&MFI</title>
+<title>BS&MFI | STL</title>
 <link rel="icon" href="https://mfi0212.github.io/MFI/mfi.aura.logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
-    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     margin: 0;
     padding: 0;
-    font-family: Inter, sans-serif;
-    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+    letter-spacing: 0.4px;
     scrollbar-width: thin;
-    scrollbar-color: rgba(128, 128, 128, 0.518) transparent;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
     background: #000;
     color: #fff;
-    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
     user-select: none;
 }
-
+a{
+    text-decoration: none;
+    color: white;
+}
 button, input {
-    font: inherit;
+    width: 98%;
+    padding: 14px;
+    border-radius: 999px;
+    border: none;
+    font-weight: 500;
+    font-size: 17px;
+    background: #0030ff;
+    color: white;    cursor: pointer;
+    box-shadow: inset -0.8px 0 0 #0000001c, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001c, inset 0 -0.8px 0 #ffffff1f;
 }
 
-button {
-    cursor: pointer;
-}
-
-#app {
-    max-width: 600px;
-    height: 100dvh;
-    height: 100svh;
+.container {
+   max-width: 600px;
     margin: auto;
-    display: flex;
-    flex-direction: column;
-    background: #000;
-    overflow: hidden;
+    padding: 0 15px 20px 15px;
 }
 
-/* LOGIN */
+/* HEADER */
+
+.header {
+  display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    position: sticky;
+    top: -5px;
+    background: linear-gradient(180deg, #000000e8 68%, transparent);
+    padding: 25px 0 0;
+    min-height: 65px;
+    z-index: 10;
+}
+
+.header-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+}
+.balance-card svg {
+    width: 55px;
+    height: 55px;
+    fill: blue;
+}
+.icon-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    
+    color: white;
+    font-size: 23px;
+    cursor: pointer;background: #ffffff33;
+    box-shadow: inset -0.8px 0 0 #0000001c, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001c, inset 0 -0.8px 0 #ffffff1f;
+    backdrop-filter: blur(3px);
+    
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-btn span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#backBtn,
+#logoutBtn {
+    display: none;
+}
+
+#logoutBtn {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+}
 
 .login {
-    padding: 30px 22px;
-    margin: auto 0;
+   width: 100%;
+    padding-top: 25px;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 48px;
+    gap: 10px;
 }
 
 .logo img {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: white;
+    width: 45px;
+    height: 45px;
     object-fit: contain;
+    background: white;
+    border-radius: 50%;
 }
 
 .logo h3 {
-    font-size: 19px;
+    font-size: 18px;
 }
 
 .logo p {
-    font-size: 12px;
-    color: #888;
-    margin-top: 4px;
+    color: #999;
+    font-size: 11px;
+    margin-top: 3px;
 }
 
+.login-contrainer {
+    margin: 30px 0;
+}
+.rightside-options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 44px;
+    border: none;
+    border-radius: 99px;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    background: #ffffff33;
+    box-shadow: inset -0.8px 0 0 #0000001c, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001c, inset 0 -0.8px 0 #ffffff1f;
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+}
+.rightside-options .icon-btn {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
 .login h1 {
-    font-size: 31px;
+    font-size: 29px;
+    font-weight: 600;
     margin-bottom: 12px;
 }
 
 .description {
     color: #999;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.6;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
-.login input {
-    width: 100%;
-    padding: 17px;
-    border-radius: 17px;
-    background: #202020;
+.input {
+background: #1e1e1e;
     color: white;
-    border: 1px solid #333;
     outline: none;
-    margin-bottom: 13px;
+    margin-bottom: 14px;
     text-align: center;
 }
 
-.primary {
-    width: 100%;
-    border: none;
-    border-radius: 17px;
-    padding: 16px;
-    color: white;
-    background: #0645ed;
-    font-weight: 600;
+.input:focus {
+    border-color: #777;
 }
 
 .error {
@@ -117,262 +198,244 @@ button {
     margin-top: 15px;
 }
 
-.login footer {
-    color: #777;
-    text-align: center;
-    font-size: 11px;
-    margin-top: 65px;
-    line-height: 2;
-}
+/* DASHBOARD */
 
-/* CHAT */
-
-.chat {
+.dashboard {
     display: none;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-    position: relative;
 }
 
-/* FLOATING TOP NAVIGATION */
-
-.topbar {
-   position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 10;
-    min-height: 62px;
-    padding: 30px 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: linear-gradient( to bottom, #000000e8 65%, transparent );
+.section-label {
+        color: #999;
+    font-size: 13px;
+    font-weight: 400;
+    margin: 25px 20px 10px;
 }
 
-.icon-btn {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    background: #232323b3;
-    box-shadow: inset -0.8px 0 0 #0000001c, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001c, inset 0 -0.8px 0 #ffffff1f;
-    backdrop-filter: blur(3px);
-    border-radius: 999px;
-    border: none;
-    padding: 9px;
+.welcome {
+    margin-bottom: 25px;
 }
 
-.icon-btn svg {
-       width: 30px;
-    height: 30px;
-}
-
-.account {
-    flex: 1;
-    min-width: 0;
-    text-align: center;
-    background: #232323b3;
-    box-shadow: inset -0.8px 0 0 #0000001c, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001c, inset 0 -0.8px 0 #ffffff1f;
-    backdrop-filter: blur(3px);
-    border-radius: 999px;
-    height:48px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    width: fit-content;
-}
-
-.account h3 {
-    font-size: 15px;
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.account p {
+.welcome small {
     color: #999;
-    font-size: 10px;
-    margin-top: 4px;
+    font-size: 13px;
 }
 
-
-.icon-btn:active,
-.send-btn:active,
-.help-btn:active {
-    transform: scale(.91);
-}
-
-/* CHAT MESSAGES */
-
-.messages {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-
-    padding: 100px 13px 105px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-
-    scroll-behavior: smooth;
-}
-
-.date-label {
-    text-align: center;
-    color: #777;
-    font-size: 10px;
-    margin: 0 0 12px;
-}
-
-.message {
-max-width: 90%;
-    width: fit-content;
-    padding: 12px 15px;
-    line-height: 25px;
-    animation: appear .2s ease;
-    font-size: 15px;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(5px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.bot {
-    align-self: flex-start;
-    background: #161616;
-    border-radius: 19px 19px 19px 5px;
-        color: #ffffff91;
-}
-
-.user {
-    align-self: flex-end;
-    background: #0645ed;
-    border-radius: 19px 19px 5px 19px;
-    color: white;
-}
-
-.message strong {color: white;
+.welcome h1 {
+    font-size: 27px;
     font-weight: 600;
-}
-.rightside-options {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    background: #232323b3;
-    box-shadow: inset -0.8px 0 0 #0000001c, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001c, inset 0 -0.8px 0 #ffffff1f;
-    backdrop-filter: blur(3px);
-    border-radius: 999px;
-}
-.rightside-options button {
-    background: transparent;
-    box-shadow: none;
-    backdrop-filter: none;
-    border: none;
-}
-.message .muted {
-        margin-left: 10px;
+    margin-top: 5px;
 }
 
-.message .line {
+/* SUMMARY CARDS */
+
+.card {
+ background: #1e1e1e;
+    border-radius: 35px;
+    padding: 20px;
+    margin-bottom: 10px;
+}
+
+.summary-main {
+    margin-bottom: 22px;
+}
+
+.summary-main .amount {
+    font-size: 39px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+}
+
+.muted {
+    color: #999;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.divider {
     height: 1px;
-    background: #444;
-    margin: 10px 0;
+    background: #373737;
+    margin: 17px 0;
 }
 
-.message .value {
-    font-size: 21px;
+.summary-item {
+    margin-bottom: 17px;
+}
+
+.summary-item:last-child {
+    margin-bottom: 0;
+}
+
+.summary-item strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.summary-item span {
+    display: block;
+    color: #999;
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* BALANCE */
+
+.balance-card {
+   background: #1e1e1e;
+    border-radius: 35px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.balance-card strong {
+    font-size: 43px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+/* LOANS */
+
+.loan-card {
+    background: #1e1e1e;
+    border-radius: 35px;
+    padding: 20px;
+    margin-bottom: 13px;
+}
+
+.loan-heading {
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.loan-amount {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.loan-caption {
+    color: #999;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.loan-details {
+    margin-top: 22px;
+}
+
+.detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.detail:last-child {
+    margin-bottom: 0;
+}
+
+.detail span {
+    color: #999;
+    font-size: 14px;
+}
+
+.detail strong {
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+}
+
+.loan-total {
+    border-top: 1px solid #3a3a3a;
+    margin-top: 20px;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.loan-total span {
+    color: #999;
+    font-size: 14px;
+}
+
+.loan-total strong {
+    font-size: 20px;
     font-weight: 600;
 }
 
-.message a {
-    text-decoration: none;
-}
-
-/* FLOATING BOTTOM INPUT */
-
-.input-wrapper {
-   position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 10;
-    padding: 30px 10px;
-    background: linear-gradient( to top, #000000e8 65%, transparent );
-}
-.input-area {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    padding: 0 10px;
-    background: #232323b3;
-    box-shadow: inset -0.8px 0 0 #0000001c, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001c, inset 0 -0.8px 0 #ffffff1f;
-    backdrop-filter: blur(3px);
-    border-radius: 999px;
-    height: 55px;
-}
-
-.help-btn, .send-btn {
-    width: 43px;
-    height: 43px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 50%;
-    color: white;
-    background: transparent;
-}
-
-
-.help-btn svg,
-.send-btn svg {
-       width: 30px;
-    height: 30px;
-}
-
-#chatInput {
-    flex: 1;
-    width: 100%;
-    min-width: 0;
-    height: 43px;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: white;
-    padding: 0 5px;
-    font-size: 15px;
-    user-select: text;
-}
-
-#chatInput::placeholder {
+.loan-rate {
     color: #999;
+    font-size: 12px;
+    margin-top: 17px;
 }
 
-button {
-    transition: transform .15s ease, background .15s ease;
+/* OTHER */
+
+.empty {
+    background: #1e1e1e;
+    padding: 25px;
+    border-radius: 20px;
+    color: #999;
+    text-align: center;
+    font-size: 14px;
+}
+footer {
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    margin-top: 45px;
+}
+footer h5 {
+ text-align: center;
+    margin-bottom: 20px;
+}
+.footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column-reverse;
+    gap: 5px;
+}
+footer a{
+    text-decoration: none;
+    opacity: 60%;
+}
+footer a:hover{
+    opacity: 100%;
+    text-decoration: underline;
+}
+.info-card {
+    background: #1e1e1e;
+    border-radius: 40px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
 }
 
-@media(max-width: 370px) {
-    .messages {
-        padding-left: 10px;
-        padding-right: 10px;
+
+@media(max-width: 380px) {
+    .summary-main .amount {
+        font-size: 33px;
+    }
+
+    .detail span,
+    .detail strong {
+        font-size: 13px;
     }
 }
 </style>
@@ -380,184 +443,190 @@ button {
 
 <body>
 
-<div id="app">
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <button class="icon-btn" id="backBtn"
+            onclick="goBack()" aria-label="Back">
+            <span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-0.3L7.63,13.28q-0.27-0.27-0.4-0.61T7.09,12t0.13-0.67t0.4-0.61L15.3,3.05q0.3-0.3 0.71-0.29t0.71,0.31t0.3,0.7t-0.3,0.7L9.18,12Z"/></svg>
+            </span>
+        </button>
+
+        <div class="header-title">
+            <h1 id="userName">Lending Account</h1>
+        </div>
+<button id="logoutBtn" style="opacity: 0;"></button>
+        <div class="rightside-options">
+            <a href="https://forms.gle/ibKEL6H76GKQC3Hu7" onclick="alert('Today interest Rate : 4.2%\n\n Short Term Loans is only service which lend money for short period lends.\n\n you are rediverting to google form.')">
+            <button class="icon-btn" aria-label="Logout">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M11.47,20.28q-0.22-0.22-0.22-0.53v-7h-7q-0.32,0-0.53-0.22T3.5,12t0.22-0.53t0.53-0.22h7v-7q0-0.32 0.22-0.53T12,3.5t0.53,0.22t0.22,0.53v7h7q0.32,0 0.53,0.22T20.5,12t-0.22,0.53t-0.53,0.22h-7v7q0,0.32-0.22,0.53T12,20.5t-0.53-0.22Z"/></svg>
+            </button>
+            </a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form" onclick="alert('You are rediverting to google form.')">
+                <button class="icon-btn" aria-label="Logout">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,16.71q0.34,0 0.58-0.23t0.23-0.57t-0.23-0.57T12,15.1t-0.58,0.23T11.19,15.9t0.23,0.57T12,16.71Zm0.53-3.7q0.22-0.22 0.22-0.53V7.94q0-0.32-0.22-0.53T12,7.19T11.47,7.41T11.25,7.94v4.54q0,0.32 0.22,0.53T12,13.23t0.53-0.22ZM9.21,20.5q-0.37,0-0.7-0.14T7.93,19.97L4.03,16.07q-0.25-0.25-0.39-0.58T3.5,14.79V9.21q0-0.37 0.14-0.7T4.03,7.93L7.93,4.03Q8.18,3.78 8.51,3.64T9.21,3.5h5.58q0.37,0 0.7,0.14t0.58,0.39l3.91,3.91q0.25,0.25 0.39,0.58t0.14,0.7v5.58q0,0.37-0.14,0.7t-0.39,0.58l-3.91,3.91q-0.25,0.25-0.58,0.39t-0.7,0.14H9.21Z"/></svg>
+            </button>
+            </a>
+        </div>
+
+    </header>
+
 
     <!-- LOGIN -->
 
     <section class="login" id="login">
 
         <div class="logo">
-            <img src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png">
+            <img src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png" alt="VSL">
+
             <div>
                 <h3>STL</h3>
                 <p>Powered by BS&MFI</p>
             </div>
         </div>
 
-        <h1>Welcome,</h1>
+        <div class="login-contrainer">
 
-        <p class="description">
-            Login to your verified account to view borrowing
-            records, interest and outstanding balance.
-        </p>
+            <h1>Welcome,</h1>
 
-        <form onsubmit="loginUser(event)">
+            <p class="description">
+                Login to view your borrowing records,
+                interest and outstanding balance.
+            </p>
 
-            <input
-                id="password"
-                type="password"
-                placeholder="Enter your account password"
-                autocomplete="current-password"
-                required
-            >
-
-            <button class="primary" type="submit">
-                Continue
-            </button>
-
-        </form>
-
-        <p class="error" id="error"></p>
-
-        <footer>
-            STL · All rights reserved.<br>
-            Powered by BS&MFI
-        </footer>
-
-    </section>
-
-
-    <!-- CHAT -->
-
-    <section class="chat" id="chat">
-
-        <!-- FLOATING TOP BAR -->
-
-        <header class="topbar">
-
-            <!-- BACK -->
-
-            <button
-                class="icon-btn"
-                onclick="logout()"
-                aria-label="Back"
-                title="Back"
-            >
-               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-0.3L7.63,13.28q-0.27-0.27-0.4-0.61T7.09,12t0.13-0.67t0.4-0.61L15.3,3.05q0.3-0.3 0.71-0.29t0.71,0.31t0.3,0.7t-0.3,0.7L9.18,12Z"/></svg>
-            </button>
-
-            <!-- ACCOUNT NAME -->
-
-            <div class="account">
-                <h3 id="accountName">Account Holder</h3>
-                <p>STL bot</p>
-            </div>
-
-            <!-- TAKE MONEY -->
-
-            <div class="rightside-options"><button
-                class="icon-btn blue"
-                onclick="takeMoney()"
-                aria-label="Take Money"
-                title="Take Money"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M11.47,20.28q-0.22-0.22-0.22-0.53v-7h-7q-0.32,0-0.53-0.22T3.5,12t0.22-0.53t0.53-0.22h7v-7q0-0.32 0.22-0.53T12,3.5t0.53,0.22t0.22,0.53v7h7q0.32,0 0.53,0.22T20.5,12t-0.22,0.53t-0.53,0.22h-7v7q0,0.32-0.22,0.53T12,20.5t-0.53-0.22Z"/></svg>
-            </button>
-
-            <!-- ISSUE -->
-
-            <button
-                class="icon-btn"
-                onclick="issue()"
-                aria-label="Report Issue"
-                title="Report Issue"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,16.71q0.34,0 0.58-0.23t0.23-0.57t-0.23-0.57T12,15.1t-0.58,0.23T11.19,15.9t0.23,0.57T12,16.71Zm0.53-3.7q0.22-0.22 0.22-0.53V7.94q0-0.32-0.22-0.53T12,7.19T11.47,7.41T11.25,7.94v4.54q0,0.32 0.22,0.53T12,13.23t0.53-0.22ZM9.21,20.5q-0.37,0-0.7-0.14T7.93,19.97L4.03,16.07q-0.25-0.25-0.39-0.58T3.5,14.79V9.21q0-0.37 0.14-0.7T4.03,7.93L7.93,4.03Q8.18,3.78 8.51,3.64T9.21,3.5h5.58q0.37,0 0.7,0.14t0.58,0.39l3.91,3.91q0.25,0.25 0.39,0.58t0.14,0.7v5.58q0,0.37-0.14,0.7t-0.39,0.58l-3.91,3.91q-0.25,0.25-0.58,0.39t-0.7,0.14H9.21ZM9.1,19h5.8L19,14.9V9.1L14.9,5H9.1L5,9.1v5.8L9.1,19ZM12,12Z"/></svg>
-            </button></div>
-
-        </header>
-
-
-        <!-- MESSAGES -->
-
-        <main class="messages" id="messages">
-
-            <div class="date-label" id="dateLabel"></div>
-
-        </main>
-
-
-        <!-- FLOATING INPUT BAR -->
-
-        <div class="input-wrapper">
-
-            <form class="input-area" onsubmit="sendMessage(event)">
-
-                <!-- HELP -->
-
-                <button
-                    type="button"
-                    class="help-btn"
-                    onclick="showHelp()"
-                    aria-label="Help"
-                    title="Help"
-                >
-                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9.21,19.5H5.31q-0.76,0-1.28-0.52T3.5,17.69V4.31q0-0.76 0.52-1.28T5.31,2.5H18.69q0.76,0 1.28,0.52T20.5,4.31V17.69q0,0.76-0.52,1.28T18.69,19.5h-3.9l-2.16,2.16Q12.36,21.93 12,21.93t-0.63-0.27L9.21,19.5Zm2.74-2.89q0.43,0 0.72-0.3t0.3-0.72t-0.3-0.72t-0.72-0.3t-0.72,0.3t-0.3,0.72t0.3,0.72t0.72,0.3Zm1.82-8.45q0,0.45-0.26,0.93t-0.85,1q-0.41,0.37-0.67,0.69t-0.43,0.66q-0.11,0.21-0.16,0.41t-0.1,0.45q-0.04,0.29 0.15,0.5t0.5,0.21q0.27,0 0.49-0.19t0.28-0.51q0.08-0.37 0.29-0.69t0.7-0.8q0.81-0.81 1.15-1.4t0.34-1.28q0-1.23-0.84-2T12.09,5.39q-0.98,0-1.76,0.44T9.08,7.05Q8.95,7.28 9.07,7.54T9.46,7.89q0.25,0.1 0.51,0t0.42-0.31q0.31-0.42 0.74-0.64t0.97-0.23q0.74,0 1.21,0.39t0.47,1.05Z"/></svg>
-                </button>
-
-                <!-- INPUT -->
+            <form onsubmit="loginUser(event)">
 
                 <input
-                    id="chatInput"
+                    class="input"
                     type="text"
-                    placeholder="Message STL..."
-                    autocomplete="off"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
                 >
 
-                <!-- SEND -->
-
-                <button
-                    class="send-btn"
-                    type="submit"
-                    aria-label="Send"
-                    title="Send"
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M4.77,18.72Q4.31,18.9 3.91,18.65T3.5,17.89V13.67L10.42,12L3.5,10.33V6.11q0-0.49 0.41-0.75T4.77,5.28l13.96,5.88q0.56,0.25 0.56,0.84t-0.56,0.84L4.77,18.72Z"/></svg>
+                <button class="primary" type="submit">
+                    Continue Now
                 </button>
 
             </form>
 
+            <p class="error" id="error"></p>
+
+        </div>
+  <footer> <h5>STL, All rights reserved.<br>
+          Powered  by BS&MFI</h5>
+          <div class="footer-links">
+           <a href="https://mfi0212.github.io/MFI/patron.info">Patron Information</a>
+             <a href="https://mfi0212.github.io/MFI/privacyandterms">Privacy Policy & Terms and Conditions</a>
+        </div></footer>
+    </section>
+
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard" id="dashboard">
+
+        <div class="section-label">
+            ACCOUNT OVERVIEW
         </div>
 
+        <div class="card">
+
+            <div class="summary-main">
+                <div class="amount" id="grandTotal">₹0</div>
+                <div class="muted">Total Amount to Return</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="summary-grid">
+
+                <div class="summary-item">
+                    <strong id="totalBorrowed">₹0</strong>
+                    <span>Total Borrowed</span>
+                </div>
+
+                <div class="summary-item">
+                    <strong id="totalInterest">₹0</strong>
+                    <span>Interest Till Today</span>
+                </div>
+
+                <div class="summary-item">
+                    <strong id="loanCount">0</strong>
+                    <span>Active Borrowings</span>
+                </div>
+
+                <div class="summary-item">
+                    <strong id="totalPaid">₹0</strong> <br>
+                    <span>Interest Paid</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BALANCE -->
+
+        <div class="section-label">
+            BORROWING BALANCE
+        </div>
+
+        <div class="balance-card">
+            <div style="display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M5.31,20.5q-0.76,0-1.28-0.52T3.5,18.69V5.31q0-0.76 0.52-1.28T5.31,3.5H18.69q0.76,0 1.28,0.52T20.5,5.31V6H13.31q-1.49,0-2.4,0.91T10,9.31v5.38q0,1.49 0.91,2.4T13.31,18H20.5v0.69q0,0.76-0.52,1.28T18.69,20.5H5.31Zm8-4q-0.76,0-1.28-0.52T11.5,14.69V9.31q0-0.76 0.52-1.28T13.31,7.5h6.38q0.76,0 1.28,0.52T21.5,9.31v5.38q0,0.76-0.52,1.28T19.69,16.5H13.31Zm3.77-3.42Q17.5,12.65 17.5,12t-0.43-1.08T16,10.5t-1.07,0.42T14.5,12t0.43,1.07T16,13.5t1.07-0.43Z"/></svg>
+                <strong id="balance">₹0</strong>
+            </div>
+            <span class="description" style="margin: 0;
+    line-height: 0;">Wallet balance</span>
+             </div>
+
+
+        <!-- LOANS -->
+
+        <div class="section-label">
+            BORROWING DETAILS
+        </div>
+
+        <div id="loanList"></div>
+
+
+        <!-- ACCOUNT INFO -->
+
+        <div class="section-label">
+            ACCOUNT INFORMATION
+        </div>
+
+        <div class="info-card">
+            <span>Account Holder</span>
+            <strong id="infoName"></strong>
+        </div>
+
+        <footer> <h5>STL, All rights reserved.<br>
+          Powered  by BS&MFI</h5>
+          <div class="footer-links">
+        </div></footer>
     </section>
 
 </div>
-
-
 <script>
-"use strict";
-
-/* =====================================
-   CONFIGURATION
-===================================== */
-
-const NEW_LOAN_INTEREST_RATE = 4.2;
-
-const TAKE_MONEY_FORM =
-"https://forms.gle/ibKEL6H76GKQC3Hu7";
-
-
-/* =====================================
-   USER DATABASE
-===================================== */
-
+document.addEventListener("gesturestart", e => e.preventDefault());
+document.addEventListener("contextmenu", e => e.preventDefault());
 const USERS = [
-
     {
         name: "Kranthi Kumar",
         password: "7387",
 
         loans: [
+
             {
                 amount: 6000,
                 interest: 3,
@@ -569,35 +638,26 @@ const USERS = [
                 interest: 3.5,
                 takenOn: "2026-12-11",
                 interestPaid: 0
-            }
+            },
         ]
     },
-
     {
-        name: "Pavan Bavisetti",
+       name: "Pavan Bavisetti",
         password: "3480",
 
         loans: [
-            {
+
+            {    
                 amount: 50000,
                 interest: 3.5,
                 takenOn: "2026-12-08",
                 interestPaid: 0
-            }
+            },
         ]
-    }
-
+    },
+    
 ];
-
-
 let currentUser = null;
-let issueMode = false;
-
-
-/* =====================================
-   LOGIN
-===================================== */
-
 function loginUser(event) {
 
     event.preventDefault();
@@ -608,7 +668,6 @@ function loginUser(event) {
     const user = USERS.find(
         item => item.password === password
     );
-
     if (!user) {
 
         document.getElementById("error").textContent =
@@ -616,63 +675,35 @@ function loginUser(event) {
 
         return;
     }
-
     currentUser = user;
-
     document.getElementById("login").style.display = "none";
-    document.getElementById("chat").style.display = "flex";
-
-    document.getElementById("accountName").textContent =
+    document.getElementById("dashboard").style.display = "block";
+    document.getElementById("backBtn").style.display = "flex";
+    document.getElementById("logoutBtn").style.display = "block";
+    document.getElementById("userName").textContent =
         user.name;
-
-    document.getElementById("messages").innerHTML = `
-        <div class="date-label">
-            ${new Date().toLocaleDateString("en-IN", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            })}
-        </div>
-    `;
-
-    issueMode = false;
-
-    document.getElementById("chatInput").value = "";
-    document.getElementById("chatInput").placeholder = "Message STL...";
-
-    welcomeMessage();
-
+    document.getElementById("infoName").textContent =
+        user.name;
+    document.getElementById("error").textContent = "";
+    showDashboard();
+    window.scrollTo(0, 0);
 }
-
-
-/* =====================================
-   CALCULATIONS
-===================================== */
-
 function calculate(loan) {
-
     const start = new Date(loan.takenOn + "T00:00:00");
-
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-
     const difference = Math.floor(
         (today - start) / 86400000
     );
-
     const days = Math.max(1, difference + 1);
-
     const calculatedInterest = Math.round(
         loan.amount * loan.interest * days / 3000
     );
-
     const paid = loan.interestPaid || 0;
-
     const remainingInterest = Math.max(
         0,
         calculatedInterest - paid
     );
-
     return {
         days,
         calculatedInterest,
@@ -680,17 +711,13 @@ function calculate(loan) {
         remainingInterest,
         total: loan.amount + remainingInterest
     };
-
 }
-
 
 function money(value) {
 
     return "₹" + Number(value).toLocaleString("en-IN");
 
 }
-
-
 function formatDate(value) {
 
     return new Date(value + "T00:00:00")
@@ -701,499 +728,102 @@ function formatDate(value) {
         });
 
 }
-
-
-/* =====================================
-   CHAT MESSAGES
-===================================== */
-
-function addMessage(content, type = "bot") {
-
-    const messages = document.getElementById("messages");
-
-    const message = document.createElement("div");
-
-    message.className = "message " + type;
-
-    message.innerHTML = content;
-
-    messages.appendChild(message);
-
-    messages.scrollTop = messages.scrollHeight;
-
-    return message;
-
-}
-
-
-function addUserMessage(text) {
-
-    const messages = document.getElementById("messages");
-
-    const message = document.createElement("div");
-
-    message.className = "message user";
-
-    message.textContent = text;
-
-    messages.appendChild(message);
-
-    messages.scrollTop = messages.scrollHeight;
-
-}
-
-
-function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-
-}
-
-
-/* =====================================
-   WELCOME
-===================================== */
-
-function welcomeMessage() {
-
-    addMessage(
-        `Hello, <strong>${escapeHTML(currentUser.name)}</strong>! 👋<br><br>
-        Welcome to STL.<br>
-        Your verified lending account is ready.<br><br>
-        You can ask me about your balance, interest, borrowing records or take money.`
-    );
-
-    setTimeout(() => {
-        showBalance();
-    }, 300);
-
-}
-
-
-/* =====================================
-   ACCOUNT SUMMARY
-===================================== */
-
-function getAccountSummary() {
-
+function showDashboard() {
     let borrowed = 0;
     let interest = 0;
     let paid = 0;
     let total = 0;
-
-    currentUser.loans.forEach(loan => {
-
+    let html = "";
+    currentUser.loans.forEach((loan, index) => {
         const result = calculate(loan);
-
         borrowed += loan.amount;
         interest += result.remainingInterest;
         paid += result.paid;
         total += result.total;
-
+        html += `
+        <div class="loan-card">
+            <div class="loan-heading">
+                Borrowing #${String(index + 1).padStart(2, "0")}
+            </div>
+            <div class="loan-amount">
+                ${money(loan.amount)}
+            </div>
+            <div class="loan-caption">
+                Amount Borrowed
+            </div>
+            <div class="loan-details">
+                <div class="detail">
+                    <span>Taken On</span>
+                    <strong>${formatDate(loan.takenOn)}</strong>
+                </div>
+                <div class="detail">
+                    <span>Interest Rate</span>
+                    <strong>${loan.interest}% / month</strong>
+                </div>
+                <div class="detail">
+                    <span>Days Passed</span>
+                    <strong>${result.days} Days</strong>
+                </div>
+                <div class="detail">
+                    <span>Interest Till Today</span>
+                    <strong>${money(result.calculatedInterest)}</strong>
+                </div>
+                <div class="detail">
+                    <span>Interest Paid</span>
+                    <strong>${money(result.paid)}</strong>
+                </div>
+                <div class="detail">
+                    <span>Remaining Interest</span>
+                    <strong>${money(result.remainingInterest)}</strong>
+                </div>
+            </div>
+            <div class="loan-total">
+                <span>Total to Return</span>
+                <strong>${money(result.total)}</strong>
+            </div>
+        </div>
+        `;
     });
 
-    return {
-        borrowed,
-        interest,
-        paid,
-        total,
-        count: currentUser.loans.length
-    };
-
-}
-
-
-/* =====================================
-   BALANCE
-===================================== */
-
-function showBalance() {
-
-    const data = getAccountSummary();
-
-    addMessage(
-        `<strong>Account Balance</strong>
-        <div class="line"></div>
-        <div class="value">${money(data.total)}</div>
-        <span class="muted">Total Amount to Return</span>
-        <div class="line"></div>
-        <strong>${money(data.borrowed)}</strong>
-        <span class="muted">Total Borrowed</span>
-        <br>
-        <strong>${money(data.interest)}</strong>
-        <span class="muted">Remaining Interest</span>
-        <br>
-        <strong>${money(data.paid)}</strong>
-        <span class="muted">Interest Paid</span>
-        <br>
-        <strong>${data.count}</strong>
-        <span class="muted">Active Borrowings</span>`
-    );
-
-}
-
-
-/* =====================================
-   INTEREST
-===================================== */
-
-function askInterest() {
-
-    let content =
-        `<strong>Interest Information</strong>
-        <div class="line"></div>
-        <strong>New Borrowing Rate</strong>
-        <div class="value">${NEW_LOAN_INTEREST_RATE}%</div>
-        <span class="muted">Per month · For new borrowing</span>`;
-
-    if (currentUser.loans.length) {
-
-        content += `
-            <div class="line"></div>
-            <strong>Your Existing Interest Rates</strong>
+    if (currentUser.loans.length === 0) {
+        html = `
+            <div class="empty">
+                No borrowing records available.
+            </div>
         `;
-
-        currentUser.loans.forEach((loan, index) => {
-
-            content += `
-                <br><br>
-                <strong>Borrowing #${index + 1}</strong><br>
-                ${loan.interest}% / month
-            `;
-
-        });
-
-    } else {
-
-        content += `
-            <div class="line"></div>
-            You currently have no active borrowing records.
-        `;
-
     }
-
-    addMessage(content);
-
+    document.getElementById("loanList").innerHTML = html;
+    document.getElementById("totalBorrowed").textContent =
+        money(borrowed);
+    document.getElementById("totalInterest").textContent =
+        money(interest);
+    document.getElementById("totalPaid").textContent =
+        money(paid);
+    document.getElementById("grandTotal").textContent =
+        money(total);
+    document.getElementById("balance").textContent =
+        money(total);
+    document.getElementById("loanCount").textContent =
+        currentUser.loans.length;
 }
-
-
-/* =====================================
-   LOANS
-===================================== */
-
-function showLoans() {
-
-    if (!currentUser.loans.length) {
-
-        addMessage(
-            "You don't have any active borrowing records."
-        );
-
-        return;
-    }
-
-    addMessage(
-        `<strong>Your Borrowing Records</strong><br>
-        Here are your current borrowing details.`
-    );
-
-    currentUser.loans.forEach((loan, index) => {
-
-        const result = calculate(loan);
-
-        addMessage(
-            `<strong>Borrowing #${String(index + 1).padStart(2, "0")}</strong>
-            <div class="line"></div>
-            <div class="value">${money(loan.amount)}</div>
-            <span class="muted">Amount Borrowed</span>
-            <div class="line"></div>
-            Taken On: <strong>${formatDate(loan.takenOn)}</strong><br>
-            Interest Rate: <strong>${loan.interest}% / month</strong><br>
-            Days Passed: <strong>${result.days}</strong><br>
-            Interest Till Today: <strong>${money(result.calculatedInterest)}</strong><br>
-            Interest Paid: <strong>${money(result.paid)}</strong><br>
-            Remaining Interest: <strong>${money(result.remainingInterest)}</strong>
-            <div class="line"></div>
-            Total to Return: <strong>${money(result.total)}</strong>`
-        );
-
-    });
-
+function goBack() {
+    logout();
 }
-
-
-/* =====================================
-   TAKE MONEY
-===================================== */
-
-function takeMoney() {
-
-    addUserMessage("I want to take money.");
-
-    addMessage(
-        `<strong>Take Money</strong><br><br>
-        Your current new borrowing interest rate is
-        <strong>${NEW_LOAN_INTEREST_RATE}% per month.</strong>
-        <div class="line"></div>
-        Short Term Loans (STL) allows verified account holders
-        to request short-term lending.<br><br>
-        Continue to the application form to submit your request.`
-    );
-
-    addMessage(
-        `<a href="${TAKE_MONEY_FORM}"
-        target="_blank"
-        rel="noopener"
-        style="display:block;background:#0645ed;color:white;text-align:center;padding:12px;border-radius:25px;font-weight:600;">
-        Apply for Money ↗
-        </a>`
-    );
-
-}
-
-
-/* =====================================
-   ISSUE
-===================================== */
-
-function issue() {
-
-    issueMode = true;
-
-    addMessage(
-        `<strong>Report an Issue</strong><br><br>
-        Please describe the issue with your account,
-        borrowing record or interest calculation.<br><br>
-        Type your issue in the message box below.`
-    );
-
-    document.getElementById("chatInput").placeholder =
-        "Describe your issue...";
-
-    document.getElementById("chatInput").focus();
-
-}
-
-
-/* =====================================
-   HELP
-===================================== */
-
-function showHelp() {
-
-    addMessage(
-        `<strong>STL Assistant · Help</strong>
-        <div class="line"></div>
-        You can type any of these options:
-        <br><br>
-        <strong>Interest</strong><br>
-        View new and existing interest rates.
-        <br><br>
-        <strong>Balance</strong><br>
-        View your total amount to return.
-        <br><br>
-        <strong>Loans</strong><br>
-        View borrowing records.
-        <br><br>
-        <strong>Take Money</strong><br>
-        Apply for new borrowing.
-        <br><br>
-        <strong>Issue</strong><br>
-        Describe an account problem.
-        <br><br>
-        <strong>Hello</strong><br>
-        Chat with the STL assistant.`
-    );
-
-}
-
-
-/* =====================================
-   INPUT
-===================================== */
-
-function sendMessage(event) {
-
-    event.preventDefault();
-
-    const input = document.getElementById("chatInput");
-
-    const text = input.value.trim();
-
-    if (!text) return;
-
-    input.value = "";
-
-    addUserMessage(text);
-
-    if (issueMode) {
-
-        issueMode = false;
-
-        input.placeholder = "Message STL...";
-
-        addMessage(
-            `<strong>Issue Details Received</strong><br><br>
-            Your issue has been displayed in this chat.
-            It has not been submitted to BS&MFI.
-            Please use the official support channel to submit it.`
-        );
-
-        return;
-
-    }
-
-    processMessage(text);
-
-}
-
-
-/* =====================================
-   CHATBOT COMMANDS
-===================================== */
-
-function processMessage(text) {
-
-    const message = text.toLowerCase().trim();
-
-    if (
-        message.includes("interest") ||
-        message.includes("rate") ||
-        message.includes("percentage")
-    ) {
-
-        askInterest();
-
-    }
-
-    else if (
-        message.includes("balance") ||
-        message.includes("total") ||
-        message.includes("return") ||
-        message.includes("amount")
-    ) {
-
-        showBalance();
-
-    }
-
-    else if (
-        message.includes("loan") ||
-        message.includes("borrow") ||
-        message.includes("record") ||
-        message.includes("history")
-    ) {
-
-        showLoans();
-
-    }
-
-    else if (
-        message.includes("take money") ||
-        message.includes("need money") ||
-        message.includes("apply") ||
-        message.includes("lend")
-    ) {
-
-        takeMoney();
-
-    }
-
-    else if (
-        message.includes("issue") ||
-        message.includes("problem") ||
-        message.includes("complaint") ||
-        message.includes("support")
-    ) {
-
-        issue();
-
-    }
-
-    else if (
-        message.includes("hello") ||
-        message.includes("hi") ||
-        message.includes("hey")
-    ) {
-
-        addMessage(
-            `Hello, ${escapeHTML(currentUser.name)}! 👋<br>
-            How can I help you today?`
-        );
-
-    }
-
-    else if (message.includes("thank")) {
-
-        addMessage(
-            "You're welcome! I'm here to help you with your STL account."
-        );
-
-    }
-
-    else if (message.includes("help")) {
-
-        showHelp();
-
-    }
-
-    else {
-
-        addMessage(
-            `I'm not sure what you mean.<br><br>
-            Try asking about your <strong>balance</strong>,
-            <strong>interest</strong>, <strong>loans</strong>
-            or <strong>take money</strong>.<br><br>
-            Tap the help icon for available commands.`
-        );
-
-    }
-
-}
-
-
-/* =====================================
-   LOGOUT / BACK
-===================================== */
-
 function logout() {
-
     currentUser = null;
-    issueMode = false;
-
-    document.getElementById("chat").style.display = "none";
+    document.getElementById("dashboard").style.display = "none";
     document.getElementById("login").style.display = "block";
-
+    document.getElementById("backBtn").style.display = "none";
+    document.getElementById("logoutBtn").style.display = "none";
+    document.getElementById("userName").textContent =
+        "Lending Account";
     document.getElementById("password").value = "";
     document.getElementById("error").textContent = "";
-
-    document.getElementById("messages").innerHTML = "";
-
-    document.getElementById("chatInput").value = "";
-    document.getElementById("chatInput").placeholder = "Message STL...";
-
+    document.getElementById("loanList").innerHTML = "";
+    window.scrollTo(0, 0);
 }
-
-
-/* =====================================
-   DISABLE CONTEXT MENU / GESTURES
-===================================== */
-
-document.addEventListener("contextmenu", event => {
-    event.preventDefault();
-});
-
-document.addEventListener("gesturestart", event => {
-    event.preventDefault();
-});
-
+document.getElementById("backBtn").style.display = "none";
+document.getElementById("logoutBtn").style.display = "none";
 </script>
-
 </body>
 </html>
