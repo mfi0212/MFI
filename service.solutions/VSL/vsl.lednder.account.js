@@ -154,7 +154,7 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊�
 
    {
     id: "Phani Yerra",
-    name: "💎 Monk 🧿🐦‍🔥",
+    name: "💎 Phani Yerra 🧿🐦‍🔥",
     password: "9919",
     premium: true,
     showCustomContent: "no",
@@ -166,7 +166,60 @@ customContent: {
 showSpecialNotice: "no",
 specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click the banner below to open and view your offer",
     sites: [
+      
       {
+        text: "STL",
+        href: "https://mfi0212.github.io/MFI/1.5.days"
+      }, {
+        text: "calculator",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/interest.checker"
+      },
+       {
+        text: "lend money",
+        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/lender.lending.clients"
+      },
+       {
+        text: "Tomar Juntos",
+        href: "https://mfi0212.github.io/mfi.f/multi.mem.acc"
+      },
+       {
+        text: "Buy Limit",
+        href: "https://mfi0212.github.io/mfi.f/v/solutions/buy-limit"
+      },
+    ],
+
+    entries: [
+      {
+            amount: 100000,
+            interest: 2,
+            takenDate: "2026-12-01",
+            borrowedBy: "Pawan naidu",
+            interestPaid: 0
+          },
+           {
+            amount: 15000,
+            interest: 2,
+            takenDate: "2026-12-06",
+            borrowedBy: "Swamikapu naidu",
+            interestPaid: 0
+          },
+    ]
+  },
+   {
+    id: "Tony Montana",
+    name: "💎🌍The World Is Yours The World Is YoursThe World Is YoursThe World Is YoursThe World Is YoursThe World Is Yours",
+    password: "Tony12",
+    premium: true,
+     showCustomContent: "yes",
+customContent: {
+  type: "image",
+  value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
+  url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
+},
+showSpecialNotice: "yes",
+specialNoticeText: "Mr.Tony Montana, you are eligible for a special offer 🎊🎉, Click the banner below to open and view your offer",
+    sites: [
+       {
         text: "New Entry",
         href: "https://forms.gle/XntQLZXgpZAD8Quw7"
       },
@@ -206,75 +259,6 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
         href: "https://mfi0212.github.io/mfi.f/v/solutions/buy-limit"
       },
       {
-        text: "SWU Store",
-        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/quantam.store"
-      },
-      
-    ],
-
-    entries: [
-      {
-            amount: 100000,
-            interest: 2,
-            takenDate: "2026-12-01",
-            borrowedBy: "Pawan naidu",
-            interestPaid: 0
-          },
-           {
-            amount: 15000,
-            interest: 2,
-            takenDate: "2026-12-06",
-            borrowedBy: "Swamikapu naidu",
-            interestPaid: 0
-          },
-    ]
-  },
-   {
-    id: "Tony Montana",
-    name: "💎🌍The World Is Yours",
-    password: "Tony12",
-    premium: true,
-     showCustomContent: "yes",
-customContent: {
-  type: "image",
-  value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
-  url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
-},
-showSpecialNotice: "yes",
-specialNoticeText: "Mr.Tony Montana, you are eligible for a special offer 🎊🎉, Click the banner below to open and view your offer",
-    sites: [
-      {
-        text: "New Entry",
-        href: "https://forms.gle/XntQLZXgpZAD8Quw7"
-      },
-      {
-        text: "STL",
-        href: "https://mfi0212.github.io/MFI/1.5.days"
-      }, {
-        text: "calculator",
-        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/interest.checker"
-      },
-       {
-        text: "lend money",
-        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/lender.lending.clients"
-      },
-       {
-        text: "Bont Int",
-        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/bondint"
-      },
-       {
-        text: "Interest Split",
-        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/interest.split"
-      },
-       {
-        text: "VSL INAP",
-        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/vsl.lender.account.in.ap"
-      },
-       {
-        text: "Mini Lends",
-        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/mini.lends"
-      },
-       {
         text: "SWU Store",
         href: "https://mfi0212.github.io/MFI/service.solutions/VSL/quantam.store"
       },
