@@ -82,7 +82,8 @@ button, input {
     height: 44px;
     border: none;
     border-radius: 50%;
-    
+    display: flex;
+    padding: 0;
     color: white;
     font-size: 23px;
     cursor: pointer;background: #ffffff33;
@@ -142,31 +143,7 @@ button, input {
 .login-contrainer {
     margin: 30px 0;
 }
-.rightside-options {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 44px;
-    border: none;
-    border-radius: 99px;
-    color: white;
-    font-size: 23px;
-    cursor: pointer;
-    background: #ffffff33;
-    box-shadow: inset -0.8px 0 0 #0000001c, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001c, inset 0 -0.8px 0 #ffffff1f;
-    backdrop-filter: blur(3px);
-    justify-content: center;
-    align-items: center;
-}
-.rightside-options .icon-btn {
-    background: transparent;
-    box-shadow: none;
-    backdrop-filter: none;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0;
-}
+
 .login h1 {
     font-size: 29px;
     font-weight: 600;
@@ -452,27 +429,29 @@ footer a:hover{
         <button class="icon-btn" id="backBtn"
             onclick="goBack()" aria-label="Back">
             <span>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-0.3L7.63,13.28q-0.27-0.27-0.4-0.61T7.09,12t0.13-0.67t0.4-0.61L15.3,3.05q0.3-0.3 0.71-0.29t0.71,0.31t0.3,0.7t-0.3,0.7L9.18,12Z"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    height="24px" width="24px"
+                    fill="#e3e3e3">
+                    <path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-0.31,0.7T16,21.23t-0.7-.3L7.63,13.28q-.27-.27-.4-.61T7.09,12t.13-.67t.4-.61L15.3,3.05q.3-.3.71-.29t.71.31t.3.7t-.3.7L9.18,12Z"/>
+                </svg>
             </span>
         </button>
 
         <div class="header-title">
             <h1 id="userName">Lending Account</h1>
         </div>
-<button id="logoutBtn" style="opacity: 0;"></button>
-        <div class="rightside-options">
-            <a href="https://forms.gle/ibKEL6H76GKQC3Hu7" onclick="alert('Today interest Rate : 4.2%\n\n Short Term Loans is only service which lend money for short period lends.\n\n you are rediverting to google form.')">
-            <button class="icon-btn" aria-label="Logout">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M11.47,20.28q-0.22-0.22-0.22-0.53v-7h-7q-0.32,0-0.53-0.22T3.5,12t0.22-0.53t0.53-0.22h7v-7q0-0.32 0.22-0.53T12,3.5t0.53,0.22t0.22,0.53v7h7q0.32,0 0.53,0.22T20.5,12t-0.22,0.53t-0.53,0.22h-7v7q0,0.32-0.22,0.53T12,20.5t-0.53-0.22Z"/></svg>
-            </button>
-            </a>
+
+        <button class="icon-btn" id="logoutBtn" style="opacity: 0;"
+            onclick="logout()" aria-label="Logout">
+        </button>
+ <div class="rightside-options">
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form" onclick="alert('You are rediverting to google form.')">
                 <button class="icon-btn" aria-label="Logout">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,16.71q0.34,0 0.58-0.23t0.23-0.57t-0.23-0.57T12,15.1t-0.58,0.23T11.19,15.9t0.23,0.57T12,16.71Zm0.53-3.7q0.22-0.22 0.22-0.53V7.94q0-0.32-0.22-0.53T12,7.19T11.47,7.41T11.25,7.94v4.54q0,0.32 0.22,0.53T12,13.23t0.53-0.22ZM9.21,20.5q-0.37,0-0.7-0.14T7.93,19.97L4.03,16.07q-0.25-0.25-0.39-0.58T3.5,14.79V9.21q0-0.37 0.14-0.7T4.03,7.93L7.93,4.03Q8.18,3.78 8.51,3.64T9.21,3.5h5.58q0.37,0 0.7,0.14t0.58,0.39l3.91,3.91q0.25,0.25 0.39,0.58t0.14,0.7v5.58q0,0.37-0.14,0.7t-0.39,0.58l-3.91,3.91q-0.25,0.25-0.58,0.39t-0.7,0.14H9.21Z"/></svg>
             </button>
             </a>
         </div>
-
     </header>
 
 
@@ -582,12 +561,13 @@ footer a:hover{
     justify-content: center;
     align-items: center;
     gap: 5px;">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M5.31,20.5q-0.76,0-1.28-0.52T3.5,18.69V5.31q0-0.76 0.52-1.28T5.31,3.5H18.69q0.76,0 1.28,0.52T20.5,5.31V6H13.31q-1.49,0-2.4,0.91T10,9.31v5.38q0,1.49 0.91,2.4T13.31,18H20.5v0.69q0,0.76-0.52,1.28T18.69,20.5H5.31Zm8-4q-0.76,0-1.28-0.52T11.5,14.69V9.31q0-0.76 0.52-1.28T13.31,7.5h6.38q0.76,0 1.28,0.52T21.5,9.31v5.38q0,0.76-0.52,1.28T19.69,16.5H13.31Zm3.77-3.42Q17.5,12.65 17.5,12t-0.43-1.08T16,10.5t-1.07,0.42T14.5,12t0.43,1.07T16,13.5t1.07-0.43Z"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6,20q-1.65,0-2.83-1.18T2,16V8Q2,6.35 3.18,5.18T6,4H18q1.65,0 2.83,1.18T22,8v8q0,1.65-1.17,2.82T18,20H6ZM6,8H18q0.55,0 1.05,0.13T20,8.52V8q0-0.82-0.59-1.41T18,6H6Q5.18,6 4.59,6.59Q4,7.18 4,8V8.52q0.45-0.27 0.95-0.4T6,8ZM4.15,11.25l11.13,2.7q0.22,0.05 0.45,0t0.43-0.2l3.47-2.9q-0.27-0.38-0.7-0.61T18,10H6q-0.65,0-1.14,0.34q-0.49,0.34-0.71,0.91Z"/></svg>
                 <strong id="balance">₹0</strong>
             </div>
             <span class="description" style="margin: 0;
     line-height: 0;">Wallet balance</span>
-             </div>
+            <a href="https://forms.gle/ibKEL6H76GKQC3Hu7" onclick="alert('Today interest Rate : 4.2%\n\n Short Term Loans is only service which lend money for short period lends.\n\n you are rediverting to google form.')"><button>Take Money</button></a>
+        </div>
 
 
         <!-- LOANS -->
