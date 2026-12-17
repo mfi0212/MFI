@@ -12,7 +12,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
         customContent: {
           type: "image",
           value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
-          url: "https://mfi0212.github.io/mfi.f/special.offer/custom.my.own.off"
+          url: "https://mfi0212.github.io/mfi.f/special.offer/program.x"
         },
         showSpecialNotice: "yes",
         specialNoticeText: "Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
