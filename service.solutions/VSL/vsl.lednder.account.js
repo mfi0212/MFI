@@ -4,7 +4,7 @@ const BOT_END_DATE   = "2026-12-12T23:59:59+05:30";
 document.addEventListener("contextmenu", event => event.preventDefault());
 const USERS = [
   {
-    id: "psvkry",
+    id: "China Yerra",
     name: "China Yerra",
     password: "17891",
     premium: false,
@@ -154,7 +154,7 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊�
 
    {
     id: "Phani Yerra",
-    name: "💎 Monk 🧿🐦‍🔥",
+    name: "⚡🌪️ Thunderstruck",
     password: "9919",
     premium: true,
     showCustomContent: "no",
@@ -207,7 +207,7 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
   },
    {
     id: "Tony Montana",
-    name: "💎🌍The World Is Yours",
+    name: "💎🌍The World Is Yours ",
     password: "Tony12",
     premium: true,
      showCustomContent: "yes",
