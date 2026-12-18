@@ -3,10 +3,6 @@
 
 document.addEventListener("gesturestart", e => e.preventDefault());
 document.addEventListener("contextmenu", e => e.preventDefault());
-
-
-/* USERS */
-
 const USERS = [
 
     {
@@ -46,7 +42,23 @@ const USERS = [
             }
 
         ]
+    },
+     {
+        name: "No Looking back",
+        password: "929",
+
+        loans: [
+
+            {
+                amount: 50000,
+                interest: 3.5,
+                takenOn: "2026-12-08",
+                interestPaid: 0
+            }
+
+        ]
     }
+
 
 ];
 
