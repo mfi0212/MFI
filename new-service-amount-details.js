@@ -8,13 +8,13 @@ document.addEventListener('contextmenu', e => e.preventDefault());
         customui: "no",
         showBottomNav: "yes",
         bottomNavItems: ["amounts", "borrow", "settings"],
-        showCustomContent: "no",
+        showCustomContent: "yes",
         customContent: {
           type: "image",
           value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
           url: "https://mfi0212.github.io/mfi.f/special.offer/program.x"
         },
-        showSpecialNotice: "no",
+        showSpecialNotice: "yes",
         specialNoticeText: "Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
         loans: [
           { amount: 6000, interest: 2000, borrowed: "22-11-2026", return: "22-12-2026", overdueFee: 50 },
@@ -39,7 +39,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
         displayName: "Tony Montana",
         premiumType: "Premium+",
         fixedInterest: 20,
-        customui: "no",
+        customui: "yes",
         showBottomNav: "yes",
         bottomNavItems: ["amounts", "borrow", "settings", "search"],
         showCustomContent: "yes",
