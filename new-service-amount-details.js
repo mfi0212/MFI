@@ -17,7 +17,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
         showSpecialNotice: "no",
         specialNoticeText: "Mr. Deepak Tallapudi, you are eligible for a special offer 🎉🎈, Click the banner below to open and view your offer",
         loans: [
-          { amount: 6000, interest: 2000, borrowed: "22-11-2026", return: "22-12-2026", overdueFee: 50 },
+          { amount: 8000, interest: 2480, borrowed: "22-11-2026", return: "22-01-2027", overdueFee: 50 },
           { amount: 2000, interest: 600, borrowed: "25-11-2026", return: "25-12-2026", overdueFee: 50 },
           { amount: 3000, interest: 700, borrowed: "26-11-2026", return: "26-12-2026", overdueFee: 50 },
         ],
