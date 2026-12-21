@@ -25,10 +25,6 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
         text: "Bond Int",
         href: "https://mfi0212.github.io/MFI/service.solutions/VSL/bondint"
       },
-       {
-        text: "SWU Store",
-        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/quantam.store"
-      },
     ],
 
     entries: [
@@ -64,10 +60,6 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
        {
         text: "calculator",
         href: "https://mfi0212.github.io/MFI/service.solutions/VSL/interest.checker"
-      },
-       {
-        text: "SWU Store",
-        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/quantam.store"
       },
     ],
 
@@ -108,46 +100,21 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊�
         text: "Buy Limit",
         href: "https://mfi0212.github.io/mfi.f/v/solutions/buy-limit"
       },
-       {
-        text: "SWU Store",
-        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/quantam.store"
-      },
     ],
     entries: [
       {
         borrowedBy: "P.Chandrahass",
-        amount: 40000,
-        interest: 2.3,
-        takenDate: "2026-12-01",
-        interestPaid: 0
-      },
-      {
-        borrowedBy: "P.Chandrahass",
-        amount: 20000,
-        interest: 2.3,
-        takenDate: "2026-12-02",
-        interestPaid: 0
-      },
-      {
-        borrowedBy: "P.Chandrahass",
-        amount: 20000,
-        interest: 2.3,
-        takenDate: "2026-12-03",
-        interestPaid: 0
-      },
-      {
-        borrowedBy: "P.Chandrahass",
-        amount: 20000,
-        interest: 2.3,
-        takenDate: "2026-12-04",
-        interestPaid: 0
-      },
-      {
-        borrowedBy: "P.Chandrahass",
-        amount: 50000,
+        amount: 100000,
         interest: 2.25,
-        takenDate: "2026-12-05",
-        interestPaid: 0
+        takenDate: "2026-12-21",
+        interestPaid: 0,
+      },
+      {
+        borrowedBy: "P.Chandrahass",
+        amount: 100000,
+        interest: 2.3,
+        takenDate: "2026-12-21",
+        interestPaid: 0,
       },
     ]
   },
@@ -257,10 +224,6 @@ specialNoticeText: "Mr.Tony Montana, you are eligible for a special offer 🎊�
        {
         text: "Buy Limit",
         href: "https://mfi0212.github.io/mfi.f/v/solutions/buy-limit"
-      },
-      {
-        text: "SWU Store",
-        href: "https://mfi0212.github.io/MFI/service.solutions/VSL/quantam.store"
       },
     ],
     entries: [
