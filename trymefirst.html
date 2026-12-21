@@ -429,12 +429,6 @@ textarea:focus {
 
 .bottom-nav {
 display: none;
-    position: fixed;
-    z-index: 20;
-    bottom: 14px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(570px, calc(93% - 28px));
     grid-template-columns: repeat(4, 1fr);
     gap: 5px;
     padding: 3px;
@@ -442,6 +436,8 @@ display: none;
     background: #2e2e2ecc;
     box-shadow: inset -0.8px 0 0 #0000001c, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001c, inset 0 -0.8px 0 #ffffff1f;
     backdrop-filter: blur(3px);
+    width: 85%;
+    max-width: 400px;
 }
 
 .nav-item {
@@ -826,8 +822,8 @@ footer a:hover {
 
 
 <!-- FLOATING BOTTOM NAVIGATION -->
-<div style="width: 100%;
-    background: linear-gradient(0deg, #000000e0 70%, transparent);
+<div style="    width: 100%;
+    background: linear-gradient(0deg, #000000e0 50%, transparent);
     position: fixed;
     bottom: 0;
     padding: 20px 0;
