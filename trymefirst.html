@@ -50,23 +50,20 @@ button {
 /* HEADER */
 
 .header {
-    display: flex;
+   display: flex;
     align-items: center;
     justify-content: space-between;
     margin: 0;
     position: sticky;
     top: -5px;
-    background: linear-gradient(180deg, #000000ed 68%, transparent);
+    background: linear-gradient(180deg, #000000e0 65%, transparent);
     padding: 25px 0 0;
     min-height: 70px;
     z-index: 10;
 }
 
 .header-title {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 10px;
+font-size: 10px;
     font-weight: 500;
     text-align: center;
     white-space: nowrap;
@@ -76,20 +73,23 @@ button {
 }
 
 .icon-btn {
-width: 44px;
+    width: 44px;
     height: 44px;
     border: none;
     border-radius: 50%;
     color: white;
     font-size: 23px;
     cursor: pointer;
-    background: #ffffff24;
+    background: #ffffff33;
+    box-shadow:
+        inset -0.8px 0 0 #0000001c,
+        inset 0 0.8px 0 #ffffff1f,
+        inset 0.8px 0 0 #0000001c,
+        inset 0 -0.8px 0 #ffffff1f;
+    backdrop-filter: blur(3px);
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0px -1.15px 0 #2d2d2d;
-    backdrop-filter: blur(33px);
-    border: solid 1px #2d2d2d;
 }
 
 #backBtn {
@@ -404,11 +404,11 @@ textarea {
     resize: vertical;
     background: #111;
     color: white;
-    border: 1px solid #444;
+    border: none;
     border-radius: 18px;
     padding: 15px;
     outline: none;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 textarea:focus {
@@ -416,10 +416,11 @@ textarea:focus {
 }
 
 .copy-status {
-    font-size: 13px;
-    color: #8fa5ff;
+       font-size: 13px;
+    color: red;
     margin-top: 12px;
     min-height: 18px;
+    text-align: center;
 }
 
 /* BOTTOM NAVIGATION */
@@ -430,10 +431,9 @@ display: none;
     gap: 5px;
     padding: 3px;
     border-radius: 999px;
-    background: #202020cf;
-    box-shadow: 0px -1.15px 0 #2d2d2d;
-    backdrop-filter: blur(33px);
-    border: solid 1px #2d2d2d;
+    background: #2e2e2ecc;
+    box-shadow: inset -0.8px 0 0 #0000001c, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000001c, inset 0 -0.8px 0 #ffffff1f;
+    backdrop-filter: blur(3px);
     width: 90%;
     max-width: 400px;
 }
@@ -452,6 +452,7 @@ display: none;
     font-weight: 400;
     transition: .2s ease;
     padding: 8px 0;
+    width: 100%;
 }
 
 .nav-item svg {
@@ -524,24 +525,25 @@ footer a:hover {
     <!-- HEADER -->
 
     <header class="header">
-
-        <button class="icon-btn" id="backBtn"
-            onclick="goBack()" aria-label="Back">
-
-            <svg xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                height="24px" width="24px"
-                fill="#e3e3e3">
-                <path d="M9.18,12l7.53,7.53q0.3,0.3 0.29,0.7t-.31,0.7T16,21.23t-.7-.3L7.63,13.28q-.27-.27-.4-.61T7.09,12t.13-.67t.4-.61L15.3,3.05q.3-.3.71-.29t.71.31t.3.7t-.3.7L9.18,12Z"/>
-            </svg>
-
-        </button>
-
         <div class="header-title">
             <a href="https://mfi0212.github.io/MFI/service.solutions/quantam/home"><h1 id="userName">Lending Account</h1></a>
         </div>
+<div style="display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;">
+    <button class="icon-btn" id="backBtn"
+            onclick="goBack()" aria-label="Back">
 
-        <div style="width:44px"></div>
+           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M5.31,20.5q-0.76,0-1.28-0.52T3.5,18.69V5.31q0-0.76 0.52-1.28T5.31,3.5h5.95q0.32,0 0.53,0.22t0.22,0.53T11.79,4.78T11.26,5H5.31Q5.19,5 5.1,5.1T5,5.31V18.69q0,0.12 0.1,0.21T5.31,19h5.95q0.32,0 0.53,0.22t0.22,0.53t-0.22,0.53T11.26,20.5H5.31Zm12.31-7.75H9.85q-0.32,0-0.53-0.22T9.1,12t0.22-0.53t0.53-0.22h7.77L15.69,9.33q-0.21-0.21-0.21-0.51t0.21-0.53t0.53-0.24t0.54,0.22l3.09,3.09q0.27,0.27 0.27,0.63t-0.27,0.63l-3.09,3.09q-0.22,0.22-0.53,0.22t-0.54-0.24q-0.22-0.23-0.21-0.53t0.22-0.52l1.91-1.91Z"/></svg>
+        </button>
+
+        <button class="icon-btn"
+        data-tab="issue"
+        onclick="switchTab('issue')">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M3.43,20.5q-0.25,0-0.46-0.12T2.65,20.05q-0.12-0.2-0.13-0.44t0.13-0.47L11.21,4.36q0.14-0.23 0.35-0.34T12,3.9t0.44,0.11t0.35,0.34l8.56,14.79q0.14,0.23 0.13,0.46t-0.13,0.44t-0.32,0.33T20.57,20.5H3.43ZM4.45,19h15.1L12,6L4.45,19Zm8.12-1.43q0.23-0.23 0.23-0.57t-0.23-0.57T12,16.19t-0.57,0.23T11.19,17t0.23,0.57T12,17.81t0.57-0.23Zm-0.04-2.6q0.22-0.22 0.22-0.53v-3.5q0-0.32-0.22-0.53T12,10.19t-0.53,0.22t-0.22,0.53v3.5q0,0.32 0.22,0.53T12,15.19t0.53-0.22ZM12,12.5Z"/></svg>
+    </button>
+</div>
 
     </header>
 
@@ -843,9 +845,6 @@ footer a:hover {
 
     </button>
 
-
-    <!-- LOANS -->
-
     <button class="nav-item"
         data-tab="loans"
         onclick="switchTab('loans')">
@@ -857,24 +856,6 @@ footer a:hover {
         Loans
 
     </button>
-
-
-    <!-- ISSUE -->
-
-    <button class="nav-item"
-        data-tab="issue"
-        onclick="switchTab('issue')">
-
-        <svg viewBox="0 0 24 24">
-            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2m1 15h-2v-2h2zm0-4h-2V7h2z"/>
-        </svg>
-
-        Issue
-
-    </button>
-
-
-    <!-- INTEREST -->
 
     <button class="nav-item"
         data-tab="interest"
@@ -992,7 +973,7 @@ function loginUser(event) {
 
     document.getElementById("backBtn").style.display = "flex";
 
-    document.getElementById("bottomNav").style.display = "grid";
+    document.getElementById("bottomNav").style.display = "flex";
 
     document.getElementById("userName").textContent =
         user.name;
