@@ -30,7 +30,7 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
     entries: [
       {
         borrowedBy: "China Yerra",
-        amount: 50780,
+        amount: 20780,
         interest: 2.2,
         takenDate: "2026-11-23",
         interestPaid: 0
