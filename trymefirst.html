@@ -180,7 +180,7 @@ svg{display:block}
 .action-link svg{width:14px;height:14px}
 
 .composer-area{
- padding: 5px;
+ padding: 9px 11px calc(10px + env(safe-area-inset-bottom));
     background: rgba(31, 31, 31, .96);
     border-top: 1px solid var(--stroke);
     backdrop-filter: blur(24px);
@@ -265,10 +265,30 @@ svg{display:block}
   width:100%;height:40px;border:1px solid #444;
   border-radius:10px;background:#222;padding:3px;
 }
-.pattern-options{display:flex;flex-wrap:wrap;gap:7px}
-.pattern-options button.selected{
-  border-color:var(--accent);background:var(--accent);color:white;
+
+.appearance-section{margin:15px 0}
+.appearance-section label{
+  display:block;font-size:12px;color:#ccc;margin-bottom:9px;
 }
+.appearance-section input[type=color]{
+  width:100%;height:40px;border:1px solid #444;
+  border-radius:10px;background:#222;padding:3px;
+}
+.pattern-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+}
+.pattern-choice{
+  background:#202020;border:1px solid #414141;
+  color:#eee;border-radius:12px;padding:7px;
+  text-align:left;overflow:hidden;
+}
+.pattern-choice.selected{border:1px solid var(--accent);background:#292929}
+.pattern-preview{
+  height:54px;border-radius:7px;margin-bottom:7px;
+  background-color:#101010;background-size:cover;
+  background-position:center;border:1px solid #ffffff12;
+}
+.pattern-choice span{font-size:10px;font-weight:600;padding:0 3px}
 .premium-label{
   display:inline-block;font-size:9px;color:#b9d1ff;
   background:rgba(40,124,255,.15);padding:4px 7px;
@@ -295,7 +315,6 @@ svg{display:block}
 </section>
 
 <main id="app" class="hidden">
-
   <header class="header">
     <button class="back-button" onclick="logout()" aria-label="Back">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -313,9 +332,7 @@ svg{display:block}
       <button class="appearance-button" onclick="openAppearance()" aria-label="Appearance">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 1.6-4.4 1.5 1.5 0 0 1 1-2.6H19a2 2 0 0 0 2-2A9 9 0 0 0 12 3Z"/>
-          <circle cx="7.5" cy="10" r="1"/>
-          <circle cx="10" cy="6.5" r="1"/>
-          <circle cx="15" cy="7" r="1"/>
+          <circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.5" r="1"/><circle cx="15" cy="7" r="1"/>
         </svg>
       </button>
       <div class="avatar" id="avatar">
@@ -357,8 +374,7 @@ svg{display:block}
     </div>
     <p class="issue-description">Having a problem with your account or lending record? Report it through the official BS&MFI issue form.</p>
     <a class="panel-action" href="https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form" target="_blank" rel="noopener">
-      Open issue form
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3h7v7M10 14L21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+      Open issue form ↗
     </a>
   </div>
 
@@ -372,23 +388,57 @@ svg{display:block}
 
     <div class="appearance-section">
       <label for="backgroundPicker">Chat background colour</label>
-      <input type="color" id="backgroundPicker" value="#090909"
-        oninput="changeAppearance('background',this.value)">
+      <input type="color" id="backgroundPicker" value="#090909" oninput="changeAppearance('background',this.value)">
     </div>
 
     <div class="appearance-section">
       <label for="accentPicker">Main colour</label>
-      <input type="color" id="accentPicker" value="#287cff"
-        oninput="changeAppearance('accent',this.value)">
+      <input type="color" id="accentPicker" value="#287cff" oninput="changeAppearance('accent',this.value)">
     </div>
 
     <div class="appearance-section">
-      <label>Chat pattern</label>
-      <div class="pattern-options">
-        <button data-pattern="default" onclick="changePattern('default')">Classic</button>
-        <button data-pattern="dots" onclick="changePattern('dots')">Dots</button>
-        <button data-pattern="grid" onclick="changePattern('grid')">Grid</button>
-        <button data-pattern="none" onclick="changePattern('none')">None</button>
+      <label>Chat background pattern</label>
+      <div class="pattern-grid" id="patternGrid">
+
+        <button class="pattern-choice" data-pattern="doodles" onclick="changePattern('doodles')">
+          <div class="pattern-preview" data-preview="doodles"></div>
+          <span>Telegram Doodles</span>
+        </button>
+
+        <button class="pattern-choice" data-pattern="stars" onclick="changePattern('stars')">
+          <div class="pattern-preview" data-preview="stars"></div>
+          <span>Stars</span>
+        </button>
+
+        <button class="pattern-choice" data-pattern="waves" onclick="changePattern('waves')">
+          <div class="pattern-preview" data-preview="waves"></div>
+          <span>Waves</span>
+        </button>
+
+        <button class="pattern-choice" data-pattern="geometric" onclick="changePattern('geometric')">
+          <div class="pattern-preview" data-preview="geometric"></div>
+          <span>Geometric</span>
+        </button>
+
+        <button class="pattern-choice" data-pattern="diagonal" onclick="changePattern('diagonal')">
+          <div class="pattern-preview" data-preview="diagonal"></div>
+          <span>Diagonal</span>
+        </button>
+
+        <button class="pattern-choice" data-pattern="bubbles" onclick="changePattern('bubbles')">
+          <div class="pattern-preview" data-preview="bubbles"></div>
+          <span>Bubbles</span>
+        </button>
+
+        <button class="pattern-choice" data-pattern="minimal" onclick="changePattern('minimal')">
+          <div class="pattern-preview" data-preview="minimal"></div>
+          <span>Minimal</span>
+        </button>
+
+        <button class="pattern-choice" data-pattern="none" onclick="changePattern('none')">
+          <div class="pattern-preview" data-preview="none"></div>
+          <span>No Pattern</span>
+        </button>
       </div>
     </div>
 
@@ -422,13 +472,11 @@ svg{display:block}
         </svg>
       </button>
     </div>
+    <div class="footer-label">BS&MFI · VSL</div>
   </footer>
 </main>
 
 <script>
-/* ACCOUNT DATA
-   Change premium to true for accounts with Premium access.
-*/
 const USERS=[
   {
     id:"kranthi",name:"Kranthi Kumar",password:"7387",premium:true,
@@ -497,7 +545,6 @@ function timeNow(){
   return new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:false});
 }
 
-/* LOGIN */
 function login(){
   const password=document.getElementById("passwordInput").value.trim();
   const user=USERS.find(u=>u.password===password);
@@ -510,9 +557,9 @@ function login(){
   document.getElementById("app").classList.remove("hidden");
   document.getElementById("accountName").textContent=user.name;
   document.getElementById("avatar").innerHTML=`<img src="${PROFILE_IMAGE}" alt="Profile picture">`;
-
   loadAppearance();
   messageList.innerHTML="";
+
   addBot(`
     Hello ${escapeHTML(user.name)}!<br><br>
     Welcome to VSL. I can help you check your loans, interest and applications.
@@ -546,7 +593,6 @@ function logout(){
   closePanels();
 }
 
-/* CHAT */
 function addUser(text){
   const row=document.createElement("div");
   row.className="message-row user";
@@ -568,7 +614,6 @@ function showTyping(){
 }
 function removeTyping(){document.getElementById("typing")?.remove()}
 
-/* LOAN RESPONSES */
 function replyLoans(){
   if(!currentUser.loans.length)return "You have no active loan records.";
   let html="<strong>Your loan details</strong>";
@@ -634,7 +679,6 @@ function replyIssue(){
     <a class="action-link" href="${ISSUE_FORM}" target="_blank" rel="noopener">Open issue form ↗</a>`;
 }
 
-/* MESSAGE UNDERSTANDING */
 function getReply(message){
   const t=message.toLowerCase().trim();
 
@@ -670,8 +714,7 @@ function getReply(message){
 
   if(t.includes("thank"))return "You're welcome! Let me know if you need anything else.";
 
-  return `I couldn't understand that message.<br><br>
-    Try asking me about your loans, interest, total amount or application.`;
+  return `I couldn't understand that message.<br><br>Try asking me about your loans, interest, total amount or application.`;
 }
 
 function sendText(text){
@@ -692,7 +735,6 @@ document.getElementById("passwordInput").addEventListener("keydown",e=>{
   if(e.key==="Enter")login();
 });
 
-/* PANELS */
 function togglePanel(id){
   const panel=document.getElementById(id);
   const wasOpen=!panel.classList.contains("hidden");
@@ -710,9 +752,84 @@ function appearanceKey(){
   return "vslAppearance_"+currentUser.id;
 }
 function getAppearance(){
-  try{
-    return JSON.parse(localStorage.getItem(appearanceKey())||"{}");
-  }catch(e){return {}}
+  try{return JSON.parse(localStorage.getItem(appearanceKey())||"{}")}
+  catch(e){return {}}
+}
+
+const patternDesigns={
+  doodles:{
+    size:"220px 220px",
+    image:`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+      <g fill="none" stroke="#b9a58d" stroke-width="1.4" opacity=".24">
+        <path d="M35 23c12-12 25 4 13 15L35 50 22 38C10 27 23 11 35 23z"/>
+        <path d="M135 25l8 16 18 3-13 13 3 18-16-9-16 9 3-18-13-13 18-3z"/>
+        <circle cx="90" cy="85" r="15"/><path d="M90 70v30M75 85h30"/>
+        <path d="M25 135c15-15 30 15 45 0s30-15 45 0 30 15 45 0"/>
+        <path d="M170 120c-15-16-35 5-15 22l15 14 15-14c20-17 0-38-15-22z"/>
+        <path d="M55 180l10-15 10 15 15-5-5 15 5 15-15-5-10 5 5-15z"/>
+        <circle cx="180" cy="195" r="8"/><circle cx="145" cy="95" r="5"/>
+      </g></svg>`
+  },
+  stars:{
+    size:"190px 190px",
+    image:`<svg xmlns="http://www.w3.org/2000/svg" width="190" height="190" viewBox="0 0 190 190">
+      <g fill="none" stroke="#d8c8ff" stroke-width="1.3" opacity=".27">
+        <path d="M30 15l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/>
+        <path d="M135 35l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+        <path d="M85 100l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/>
+        <path d="M160 145l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+        <circle cx="28" cy="125" r="3"/><circle cx="110" cy="30" r="3"/>
+        <circle cx="45" cy="175" r="2"/><circle cx="170" cy="85" r="3"/>
+      </g></svg>`
+  },
+  waves:{
+    size:"220px 150px",
+    image:`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="150" viewBox="0 0 220 150">
+      <g fill="none" stroke="#80c7ff" stroke-width="1.4" opacity=".23">
+        <path d="M-20 25Q20-5 60 25T140 25T220 25T300 25"/>
+        <path d="M-20 45Q20 15 60 45T140 45T220 45T300 45"/>
+        <path d="M-20 85Q20 55 60 85T140 85T220 85T300 85"/>
+        <path d="M-20 105Q20 75 60 105T140 105T220 105T300 105"/>
+        <path d="M-20 135Q20 105 60 135T140 135T220 135T300 135"/>
+      </g></svg>`
+  },
+  geometric:{
+    size:"150px 150px",
+    image:`<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
+      <g fill="none" stroke="#9bb5ff" stroke-width="1.2" opacity=".24">
+        <path d="M0 0h75v75H0zM75 75h75v75H75z"/>
+        <path d="M0 0l75 75M75 0L0 75M75 75l75 75M150 75L75 150"/>
+        <circle cx="75" cy="75" r="24"/><path d="M75 45v60M45 75h60"/>
+      </g></svg>`
+  },
+  diagonal:{
+    size:"32px 32px",
+    image:`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+      <path d="M-8 8L8-8M0 32L32 0M24 40L40 24" stroke="#b5c4d8" stroke-width="1.2" opacity=".17" fill="none"/>
+    </svg>`
+  },
+  bubbles:{
+    size:"180px 180px",
+    image:`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+      <g fill="none" stroke="#8dcac0" stroke-width="1.4" opacity=".24">
+        <circle cx="30" cy="30" r="16"/><circle cx="115" cy="28" r="8"/>
+        <circle cx="150" cy="100" r="20"/><circle cx="65" cy="125" r="11"/>
+        <circle cx="115" cy="160" r="5"/><circle cx="15" cy="165" r="5"/>
+        <circle cx="90" cy="75" r="4"/><circle cx="35" cy="85" r="7"/>
+      </g></svg>`
+  },
+  minimal:{
+    size:"100px 100px",
+    image:`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+      <circle cx="12" cy="12" r="1.5" fill="#ffffff" opacity=".17"/>
+      <circle cx="62" cy="62" r="1.5" fill="#ffffff" opacity=".17"/>
+    </svg>`
+  },
+  none:{size:"auto",image:""}
+};
+
+function makePatternUrl(svg){
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 function openAppearance(){
   if(!currentUser)return;
@@ -728,13 +845,13 @@ function loadAppearance(){
   const saved=getAppearance();
   const background=saved.background||"#090909";
   const accent=saved.accent||"#287cff";
-  const pattern=saved.pattern||"default";
+  const pattern=saved.pattern||"doodles";
 
   document.documentElement.style.setProperty("--background",background);
   document.documentElement.style.setProperty("--accent",accent);
-
   document.getElementById("backgroundPicker").value=background;
   document.getElementById("accentPicker").value=accent;
+
   applyPattern(pattern);
   updatePatternButtons(pattern);
 }
@@ -765,18 +882,22 @@ function changePattern(pattern){
 }
 function applyPattern(pattern){
   const chat=document.getElementById("messages");
-  const patterns={
-    default:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%23352d27' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Cpath d='M100 20l10 20 20 3-15 14 4 20-19-10-18 10 4-20-15-14 20-3z'/%3E%3C/g%3E%3C/svg%3E")`,
-    dots:"radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px)",
-    grid:"linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px)",
-    none:"none"
-  };
-  chat.style.backgroundImage=patterns[pattern]||patterns.default;
-  chat.style.backgroundSize=pattern==="dots"?"22px 22px":pattern==="grid"?"25px 25px":"180px 180px";
+  const design=patternDesigns[pattern]||patternDesigns.doodles;
+
+  chat.style.backgroundImage=design.image?makePatternUrl(design.image):"none";
+  chat.style.backgroundSize=design.size;
+  chat.style.backgroundRepeat="repeat";
 }
 function updatePatternButtons(selected){
   document.querySelectorAll("[data-pattern]").forEach(button=>{
     button.classList.toggle("selected",button.dataset.pattern===selected);
+  });
+  document.querySelectorAll("[data-preview]").forEach(preview=>{
+    const name=preview.dataset.preview;
+    const design=patternDesigns[name];
+    preview.style.backgroundImage=design.image?makePatternUrl(design.image):"none";
+    preview.style.backgroundSize=design.size;
+    preview.style.backgroundRepeat="repeat";
   });
 }
 function resetAppearance(){
@@ -784,6 +905,8 @@ function resetAppearance(){
   localStorage.removeItem(appearanceKey());
   loadAppearance();
 }
+
+updatePatternButtons("doodles");
 </script>
 </body>
 </html>
