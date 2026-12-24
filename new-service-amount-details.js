@@ -11,7 +11,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
         showCustomContent: "yes",
         customContent: {
           type: "image",
-          value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
+          value: "https://mfi0212.github.io/mfi.f/you.receive.gift.png",
           url: "https://mfi0212.github.io/mfi.f/mygifts"
         },
         showSpecialNotice: "yes",
@@ -45,7 +45,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
         showCustomContent: "yes",
         customContent: {
           type: "image",
-          value: "https://mfi0212.github.io/mfi.f/you.receive.gift.png",
+          value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
           url: "https://mfi0212.github.io/mfi.f/special.offer/program.x"
         },
         showSpecialNotice: "yes",
