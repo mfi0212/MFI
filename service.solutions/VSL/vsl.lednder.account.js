@@ -79,13 +79,13 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
     name: "💎 P.Chandrahass",
     password: "Bhu@124",
     premium: true,
- showCustomContent: "yes",
+ showCustomContent: "no",
 customContent: {
   type: "image",
   value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
   url: "https://mfi0212.github.io/mfi.f/special.offer/program.x"
 },
-showSpecialNotice: "yes",
+showSpecialNotice: "no",
 specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊🎉, Click the banner below to open and view your offer",
     sites: [
        {
