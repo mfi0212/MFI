@@ -12,7 +12,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
         customContent: {
           type: "image",
           value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
-          url: "https://mfi0212.github.io/mfi.f/special.offer/program.x"
+          url: "https://mfi0212.github.io/mfi.f/mygifts"
         },
         showSpecialNotice: "Yes",
         specialNoticeText: "Mr.Deepak Tallapudi, you may received a gift from your friend 🫂🎁, Click the banner below to open and view your Gift.",
