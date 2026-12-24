@@ -1,1 +1,698 @@
-no test...
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111111">
+<title>VSL | BS&MFI</title>
+<link rel="icon" href="https://mfi0212.github.io/MFI/mfi.aura.logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#287cff;
+  --background:#090909;
+  --header:rgba(30,30,30,.94);
+  --panel:rgba(35,35,35,.96);
+  --incoming:#292929;
+  --outgoing:#174f96;
+  --text:#f7f7f7;
+  --muted:#929292;
+  --stroke:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;background:#000;color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;
+  height:100dvh;overflow:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+svg{display:block}
+.hidden{display:none!important}
+
+/* LOGIN */
+#loginScreen{
+  height:100dvh;display:flex;align-items:center;
+  justify-content:center;padding:24px;background:#090909;
+}
+.login-card{width:100%;max-width:370px;text-align:center}
+.login-logo{width:78px;height:78px;object-fit:contain;margin-bottom:22px}
+.login-card h1{font-size:25px;letter-spacing:-.8px;margin:0 0 9px}
+.login-card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 28px}
+.login-card input{
+  width:100%;padding:16px;border-radius:15px;
+  background:#171717;border:1px solid #333;
+  color:white;text-align:center;outline:none;
+  letter-spacing:3px;font-size:17px;
+}
+.login-card input:focus{border-color:var(--accent)}
+.login-card button{
+  width:100%;padding:16px;border:0;border-radius:15px;
+  background:var(--accent);color:white;font-weight:650;margin-top:12px;
+}
+#error{font-size:12px;color:#ff6868;margin-top:12px;min-height:16px}
+
+/* APP */
+#app{
+  height:100dvh;width:100%;max-width:760px;
+  margin:auto;display:flex;flex-direction:column;
+  position:relative;overflow:hidden;background:var(--background);
+}
+
+/* TOP HEADER */
+.header{
+  height: 55px;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    padding: 5px 0px 0px;
+    background: var(--header);
+    border-bottom: 1px solid var(--stroke);
+    backdrop-filter: blur(24px);
+    z-index: 4;
+}
+.back-button{
+  display:flex;align-items:center;gap:3px;
+  border:0;background:none;color:#e45b91;
+  font-size:15px;font-weight:500;padding:8px 0;
+  width:max-content;
+}
+.back-button svg{width:22px;height:22px;stroke-width:2.5}
+.profile-center{text-align:center;min-width:0}
+.profile-center strong{
+  display:block;font-size:16px;font-weight:650;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.profile-center span{
+  display:flex;justify-content:center;align-items:center;
+  gap:5px;color:#e45b91;font-size:12px;margin-top:4px;
+}
+.online-dot{width:6px;height:6px;border-radius:50%;background:#31c878}
+.avatar-wrap{display:flex;justify-content:flex-end}
+.avatar{
+  width:44px;height:44px;border-radius:50%;
+  overflow:hidden;background:#202d4b;
+  border:1px solid rgba(255,255,255,.18);
+  display:grid;place-items:center;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar svg{width:22px;height:22px;color:#b9c8ef}
+
+/* CHAT AREA */
+#messages{
+  flex:1;overflow-y:auto;overscroll-behavior:contain;
+  padding:20px 14px 24px;
+  background-color:#090909;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23352d27' stroke-width='1' opacity='.48'%3E%3Cpath d='M25 20l7 12 14 3-10 10 2 14-13-7-13 7 3-14L5 35l14-3zM127 25c14-14 29 5 15 17l-15 14-15-14c-14-12 1-31 15-17zM94 103l8 18 20 3-14 13 3 20-17-10-17 10 3-20-14-13 20-3zM22 132c-9-9-23 5-12 15l12 11 12-11c11-10-3-24-12-15zM148 115c0-11 17-11 17 0s-17 11-17 0zM148 148l8 7-8 7-8-7z'/%3E%3Ccircle cx='66' cy='63' r='12'/%3E%3Ccircle cx='170' cy='73' r='5'/%3E%3Cpath d='M53 160q15-22 30 0m-9-9v18M99 29q12 12 0 24-12-12 0-24zM7 87l13 8-13 8z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:180px 180px;
+  scroll-behavior:smooth;
+}
+.date-label{
+  width:max-content;margin:2px auto 24px;
+  padding:6px 12px;border-radius:20px;
+  background:rgba(70,70,70,.55);
+  color:#e1e1e1;font-size:11px;font-weight:600;
+  backdrop-filter:blur(10px);
+}
+.message-row{display:flex;margin:8px 0;align-items:flex-end}
+.message-row.user{justify-content:flex-end}
+.message-row.bot{justify-content:flex-start}
+.bubble{
+  max-width:min(85%,490px);
+  padding:10px 12px 8px;
+  border-radius:17px;font-size:13.5px;
+  line-height:1.55;overflow-wrap:anywhere;
+  box-shadow:0 1px 2px rgba(0,0,0,.12);
+}
+.bot .bubble{
+  background:var(--incoming);
+  border-bottom-left-radius:5px;color:#f5f5f5;
+}
+.user .bubble{
+  background:var(--outgoing);
+  border-bottom-right-radius:5px;color:#fff;
+}
+.bubble p{margin:0 0 8px}
+.bubble p:last-child{margin-bottom:0}
+.message-time{
+  display:inline-block;font-size:9px;
+  color:#aaa;margin-left:8px;white-space:nowrap;
+}
+.user .message-time{color:#c3d8f5}
+.typing{
+  display:flex;gap:4px;padding:13px 16px;
+  background:var(--incoming);border-radius:17px;
+  border-bottom-left-radius:5px;width:max-content;
+}
+.typing i{
+  width:5px;height:5px;border-radius:50%;
+  background:#aaa;animation:typing 1s infinite;
+}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{50%{opacity:.3;transform:translateY(-4px)}}
+
+/* QUICK ACTIONS */
+.quick-options{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;margin-top:12px;max-width:420px;
+}
+.quick-options button{
+  display:flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.055);
+  color:#f2f2f2;border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:11px 10px;
+  font-size:11px;font-weight:600;text-align:left;
+}
+.quick-options button:active{background:rgba(255,255,255,.12)}
+.quick-options svg{width:17px;height:17px;color:#8eb6ff;flex-shrink:0}
+.suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.suggestion{
+  border:1px solid #484848;background:#353535;
+  color:white;border-radius:20px;padding:8px 11px;
+  font-size:11px;
+}
+
+/* RESPONSE CARDS */
+.loan-card,.summary-card{
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:11px;margin-top:9px;
+}
+.card-heading{font-weight:650;font-size:12px;margin-bottom:7px}
+.data-line{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:6px 0;border-bottom:1px solid rgba(255,255,255,.09);
+  font-size:11px;
+}
+.data-line:last-child{border:0}
+.data-line span{color:#c1c1c1}
+.data-line b{text-align:right}
+.small-note{font-size:10px;color:#bbb;line-height:1.5;margin-top:9px!important}
+.action-link{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--accent);color:white;
+  padding:10px 13px;border-radius:10px;
+  text-decoration:none;font-size:11px;font-weight:650;margin-top:8px;
+}
+.action-link svg{width:14px;height:14px}
+
+/* BOTTOM COMPOSER */
+.composer-area{
+  padding:9px 11px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(31,31,31,.96);
+  border-top:1px solid var(--stroke);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  z-index:5;
+}
+.composer{
+    display: flex;
+    align-items: center;
+    gap: 0px;
+}
+.tool-button{
+  flex:0 0 34px;width:34px;height:38px;
+  display:grid;place-items:center;
+  background:transparent;border:0;color:#aeb0b4;
+  padding:0;border-radius:50%;
+  transition:background .15s,color .15s;
+}
+.tool-button:active{background:#3b3b3b;color:white}
+.tool-button svg{width:23px;height:23px;stroke-width:1.8}
+.input-shell{
+  flex: 1;
+    min-width: 0;
+    min-height: 35px;
+    background: #090909;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 25px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+}
+#messageInput{
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: white;
+    font-size: 15px;
+    padding: 0;
+}
+#messageInput::placeholder{color:#858585}
+.send-button{
+  flex:0 0 39px;width:39px;height:39px;
+  border:0;border-radius:50%;
+  background:var(--accent);color:white;
+  display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(40,124,255,.25);
+}
+.send-button:active{transform:scale(.94)}
+.send-button svg{width:19px;height:19px;stroke-width:2.1}
+.footer-label{text-align:center;font-size:9px;color:#777;margin-top:7px}
+
+/* FLOATING HELP / ISSUE PANELS */
+.action-panel{
+  position:absolute;bottom:83px;left:11px;right:11px;
+  background:rgba(37,37,37,.97);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:17px;padding:15px;z-index:8;
+  box-shadow:0 10px 40px #0009;
+  backdrop-filter:blur(20px);
+  animation:panelIn .18s ease-out;
+}
+@keyframes panelIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;font-weight:700;color:#aaa;
+  letter-spacing:.5px;margin-bottom:12px;
+}
+.panel-close{
+  background:none;border:0;color:#aaa;
+  width:25px;height:25px;display:grid;place-items:center;
+}
+.panel-close svg{width:17px;height:17px}
+.help-list{display:flex;flex-wrap:wrap;gap:7px}
+.help-list button{
+  border:1px solid #454545;background:#303030;
+  color:#eee;border-radius:20px;padding:9px 12px;font-size:11px;
+}
+.issue-description{font-size:12px;color:#aaa;line-height:1.6;margin:0 0 12px}
+.panel-action{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;background:var(--accent);
+  color:white;border-radius:11px;padding:12px;
+  font-size:12px;font-weight:650;
+}
+.panel-action svg{width:15px;height:15px}
+
+@media(min-width:650px){
+  body{background:#111}
+  #app{border-left:1px solid #292929;border-right:1px solid #292929}
+}
+</style>
+</head>
+
+<body>
+
+<section id="loginScreen">
+  <div class="login-card">
+    <img class="login-logo" src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png" alt="VSL">
+    <h1>Welcome to VSL</h1>
+    <p>Sign in with your verified BS&MFI account password to view your lending records.</p>
+    <input id="passwordInput" type="password" placeholder="Enter password" autocomplete="current-password">
+    <button onclick="login()">Continue</button>
+    <div id="error"></div>
+  </div>
+</section>
+
+<main id="app" class="hidden">
+
+  <header class="header">
+    <button class="back-button" onclick="logout()" aria-label="Back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+      Back
+    </button>
+
+    <div class="profile-center">
+      <strong id="accountName">Account holder</strong>
+      <span><i class="online-dot"></i> online</span>
+    </div>
+
+    <div class="avatar-wrap">
+      <div class="avatar" id="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <section id="messages">
+    <div class="date-label">Today</div>
+    <div id="messageList"></div>
+  </section>
+
+  <div id="helpPanel" class="action-panel hidden">
+    <div class="panel-head">
+      <span>HELP · QUICK MESSAGES</span>
+      <button class="panel-close" onclick="closePanels()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="help-list">
+      <button onclick="ask('Show my loans')">My Loans</button>
+      <button onclick="ask('Show my interest')">Interest</button>
+      <button onclick="ask('What is my total amount?')">Total Amount</button>
+      <button onclick="ask('Show my interest rate')">Interest Rate</button>
+      <button onclick="ask('I want to apply')">Apply</button>
+      <button onclick="ask('Show my account details')">My Account</button>
+    </div>
+  </div>
+
+  <div id="issuePanel" class="action-panel hidden">
+    <div class="panel-head">
+      <span>REPORT AN ISSUE</span>
+      <button class="panel-close" onclick="closePanels()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p class="issue-description">Having a problem with your account or lending record? Report it through the official BS&MFI issue form.</p>
+    <a class="panel-action" href="https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M14 3h7v7M10 14L21 3"/>
+        <path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/>
+      </svg>
+      Open issue form
+    </a>
+  </div>
+
+  <footer class="composer-area">
+    <div class="composer">
+
+      <button class="tool-button" onclick="togglePanel('helpPanel')" aria-label="Help">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3"/>
+          <path d="M12 17h.01"/>
+        </svg>
+      </button>
+
+      <div class="input-shell">
+        <input id="messageInput" type="text" placeholder="Message" autocomplete="off">
+      </div>
+
+      <button class="tool-button" onclick="togglePanel('issuePanel')" aria-label="Issue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+          <path d="M12 8v5M12 16h.01"/>
+        </svg>
+      </button>
+
+      <button class="send-button" onclick="sendMessage()" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13"/>
+          <path d="M22 2l-7 20-4-9-9-4z"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+/* ACCOUNT DATA */
+const USERS=[
+  {
+    id:"kranthi",name:"Kranthi Kumar",password:"7387",
+    loans:[
+      {amount:6000,interest:3,takenDate:"2026-12-04",interestPaid:0},
+      {amount:8000,interest:3.5,takenDate:"2026-12-11",interestPaid:0}
+    ]
+  },
+  {
+    id:"pavan",name:"Pavan Bavisetti",password:"3480",
+    loans:[
+      {amount:50000,interest:3.5,takenDate:"2026-12-08",interestPaid:0}
+    ]
+  },
+  {
+    id:"noback",name:"No Looking back⚡🦁",password:"929",
+    loans:[
+      {amount:1016,interest:3.5,takenDate:"2026-12-08",interestPaid:0},
+      {amount:1016,interest:3.5,takenDate:"2026-12-08",interestPaid:0}
+    ]
+  }
+];
+
+const APPLY_FORM="https://forms.gle/ibkEL6H76GKQC3Hu7";
+const ISSUE_FORM="https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form";
+const PROFILE_IMAGE="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png";
+
+let currentUser=null;
+const messageList=document.getElementById("messageList");
+const messages=document.getElementById("messages");
+const input=document.getElementById("messageInput");
+
+/* UTILITIES */
+function money(n){
+  return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
+}
+function getDays(date){
+  const start=new Date(date+"T00:00:00");
+  const today=new Date();
+  today.setHours(0,0,0,0);
+  return Math.max(1,Math.floor((today-start)/86400000)+1);
+}
+function getLoanDetails(loan){
+  const days=getDays(loan.takenDate);
+  const calculated=Math.round(loan.amount*loan.interest*days/3000);
+  const paid=loan.interestPaid||0;
+  const remaining=Math.max(0,calculated-paid);
+  return {days,calculated,paid,remaining,total:loan.amount+remaining};
+}
+function getSummary(){
+  let principal=0,interest=0,total=0;
+  currentUser.loans.forEach(loan=>{
+    const d=getLoanDetails(loan);
+    principal+=loan.amount;interest+=d.remaining;total+=d.total;
+  });
+  return {principal,interest,total};
+}
+function scrollBottom(){
+  requestAnimationFrame(()=>messages.scrollTop=messages.scrollHeight);
+}
+function timeNow(){
+  return new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:false});
+}
+
+/* LOGIN */
+function login(){
+  const password=document.getElementById("passwordInput").value.trim();
+  const user=USERS.find(u=>u.password===password);
+  if(!user){
+    document.getElementById("error").textContent="Invalid password. Please try again.";
+    return;
+  }
+  currentUser=user;
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("accountName").textContent=user.name;
+
+  document.getElementById("avatar").innerHTML=
+    `<img src="${PROFILE_IMAGE}" alt="Profile picture">`;
+
+  messageList.innerHTML="";
+  addBot(`
+    Hello ${escapeHTML(user.name)}!<br><br>
+    Welcome to VSL. I can help you check your loans, interest and applications.<br><br>
+    What would you like to know?
+    <div class="quick-options">
+      <button onclick="ask('Show my loans')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+        My Loans
+      </button>
+      <button onclick="ask('Show my interest')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+        Interest
+      </button>
+      <button onclick="ask('I want to apply')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+        Apply
+      </button>
+      <button onclick="togglePanel('helpPanel')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.3 1.8c-1.2 1-1.8 1.3-1.8 3M12 17h.01"/></svg>
+        Help
+      </button>
+    </div>
+  `);
+}
+function logout(){
+  currentUser=null;
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+  document.getElementById("passwordInput").value="";
+  document.getElementById("error").textContent="";
+  closePanels();
+}
+
+/* CHAT MESSAGES */
+function addUser(text){
+  const row=document.createElement("div");
+  row.className="message-row user";
+  row.innerHTML=`<div class="bubble"><span>${escapeHTML(text)}</span><span class="message-time">${timeNow()}</span></div>`;
+  messageList.appendChild(row);
+  scrollBottom();
+}
+function addBot(html){
+  const row=document.createElement("div");
+  row.className="message-row bot";
+  row.innerHTML=`<div class="bubble">${html}<span class="message-time">${timeNow()}</span></div>`;
+  messageList.appendChild(row);
+  scrollBottom();
+}
+function showTyping(){
+  removeTyping();
+  const row=document.createElement("div");
+  row.className="message-row bot";row.id="typing";
+  row.innerHTML='<div class="typing"><i></i><i></i><i></i></div>';
+  messageList.appendChild(row);scrollBottom();
+}
+function removeTyping(){document.getElementById("typing")?.remove()}
+
+/* LOAN REPLIES */
+function replyLoans(){
+  if(!currentUser.loans.length)return "You have no active loan records.";
+  let html="<strong>Your loan details</strong>";
+  currentUser.loans.forEach((loan,i)=>{
+    const d=getLoanDetails(loan);
+    html+=`
+      <div class="loan-card">
+        <div class="card-heading">Loan ${i+1} · ${money(loan.amount)}</div>
+        <div class="data-line"><span>Interest rate</span><b>${loan.interest}% / month</b></div>
+        <div class="data-line"><span>Date borrowed</span><b>${loan.takenDate}</b></div>
+        <div class="data-line"><span>Days passed</span><b>${d.days} days</b></div>
+        <div class="data-line"><span>Remaining interest</span><b>${money(d.remaining)}</b></div>
+        <div class="data-line"><span>Total amount</span><b>${money(d.total)}</b></div>
+      </div>`;
+  });
+  const s=getSummary();
+  html+=`
+    <div class="summary-card">
+      <div class="data-line"><span>Total principal</span><b>${money(s.principal)}</b></div>
+      <div class="data-line"><span>Total interest</span><b>${money(s.interest)}</b></div>
+      <div class="data-line"><span>Outstanding total</span><b>${money(s.total)}</b></div>
+    </div>`;
+  return html;
+}
+function replyInterest(){
+  if(!currentUser.loans.length)return "There are no active loan records.";
+  let html="<strong>Your interest details</strong>";
+  currentUser.loans.forEach((loan,i)=>{
+    const d=getLoanDetails(loan);
+    html+=`
+      <div class="loan-card">
+        <div class="card-heading">Loan ${i+1} · ${loan.interest}% per month</div>
+        <div class="data-line"><span>Principal</span><b>${money(loan.amount)}</b></div>
+        <div class="data-line"><span>Days counted</span><b>${d.days}</b></div>
+        <div class="data-line"><span>Calculated interest</span><b>${money(d.calculated)}</b></div>
+        <div class="data-line"><span>Interest paid</span><b>${money(d.paid)}</b></div>
+        <div class="data-line"><span>Remaining interest</span><b>${money(d.remaining)}</b></div>
+      </div>`;
+  });
+  const s=getSummary();
+  html+=`<div class="summary-card"><div class="data-line"><span>Total remaining interest</span><b>${money(s.interest)}</b></div></div>
+  <p class="small-note">Interest is calculated using the VSL account calculation formula.</p>`;
+  return html;
+}
+function replyTotal(){
+  const s=getSummary();
+  return `<strong>Your account summary</strong>
+    <div class="summary-card">
+      <div class="data-line"><span>Active loans</span><b>${currentUser.loans.length}</b></div>
+      <div class="data-line"><span>Principal amount</span><b>${money(s.principal)}</b></div>
+      <div class="data-line"><span>Remaining interest</span><b>${money(s.interest)}</b></div>
+      <div class="data-line"><span>Total outstanding</span><b>${money(s.total)}</b></div>
+    </div>`;
+}
+
+/* APPLY AND ISSUE */
+function replyApply(){
+  return `<strong>Apply for a loan</strong>
+    <p>Use the application form below to submit your request.</p>
+    <a class="action-link" href="${APPLY_FORM}" target="_blank" rel="noopener">
+      Open application form
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M10 14L21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+    </a>
+    <p class="small-note">Your application will be reviewed by BS&MFI. Submission does not guarantee approval.</p>`;
+}
+function replyIssue(){
+  return `<strong>Report an issue</strong>
+    <p>You can report incorrect loan details, account problems or other concerns using the official form.</p>
+    <a class="action-link" href="${ISSUE_FORM}" target="_blank" rel="noopener">Open issue form ↗</a>`;
+}
+
+/* BOT RESPONSE MATCHING */
+function getReply(message){
+  const t=message.toLowerCase().trim();
+
+  if(/^(hi|hello|hey|hii)\b/.test(t))
+    return `Hello ${escapeHTML(currentUser.name)}! How can I help you?`;
+
+  if(t.includes("help")||t.includes("options")||t.includes("what can you do"))
+    return `You can ask me about your loans, interest, total amount or applications.`;
+
+  if(t.includes("apply")||t.includes("application")||t.includes("take money")||t.includes("new loan"))
+    return replyApply();
+
+  if(t.includes("issue")||t.includes("problem")||t.includes("complaint")||t.includes("wrong")||t.includes("report")||t.includes("mistake"))
+    return replyIssue();
+
+  if(t.includes("interest")||t.includes("rate")||t.includes("percentage")||t.includes("paid"))
+    return replyInterest();
+
+  if(t.includes("loan")||t.includes("borrow")||t.includes("record")||t.includes("principal"))
+    return replyLoans();
+
+  if(t.includes("total")||t.includes("outstanding")||t.includes("balance")||t.includes("how much")||t.includes("amount"))
+    return replyTotal();
+
+  if(t.includes("account")||t.includes("my name")||t.includes("who am i"))
+    return `<strong>Your account details</strong>
+      <div class="summary-card">
+        <div class="data-line"><span>Account holder</span><b>${escapeHTML(currentUser.name)}</b></div>
+        <div class="data-line"><span>Status</span><b>Verified</b></div>
+        <div class="data-line"><span>Active loans</span><b>${currentUser.loans.length}</b></div>
+      </div>`;
+
+  if(t.includes("thank"))return "You're welcome! Let me know if you need anything else.";
+
+  return `I couldn't understand that message.<br><br>
+    Try asking me about your loans, interest, total amount or application.`;
+}
+
+/* SEND */
+function sendText(text){
+  if(!currentUser||!text.trim())return;
+  addUser(text);showTyping();
+  setTimeout(()=>{removeTyping();addBot(getReply(text))},600);
+}
+function ask(text){closePanels();input.value="";sendText(text)}
+function sendMessage(){
+  const text=input.value.trim();
+  if(!text)return;
+  input.value="";closePanels();sendText(text);
+}
+input.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();sendMessage()}
+});
+document.getElementById("passwordInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")login();
+});
+
+/* PANELS */
+function togglePanel(id){
+  const panel=document.getElementById(id);
+  const wasOpen=!panel.classList.contains("hidden");
+  closePanels();
+  if(!wasOpen)panel.classList.remove("hidden");
+}
+function closePanels(){
+  document.getElementById("helpPanel").classList.add("hidden");
+  document.getElementById("issuePanel").classList.add("hidden");
+}
+</script>
+</body>
+</html>
