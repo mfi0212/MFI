@@ -18,7 +18,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
         specialNoticeText: "Mr.Deepak Tallapudi, you may received a gift from your friend 🫂🎁, Click the banner below to open and view your Gift.",
         loans: [
           { amount: 8000, interest: 2480, borrowed: "22-11-2026", return: "22-01-2027", overdueFee: 50 },
-          { amount: 15000, interest: 2700, borrowed: "24-12-2026", return: "24-01-2026", overdueFee: 50 },
+          { amount: 15000, interest: 2700, borrowed: "24-12-2026", return: "24-01-2027", overdueFee: 50 },
         ],
         access: {
           "Delay It": true,
