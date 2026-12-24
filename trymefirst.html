@@ -417,12 +417,12 @@ svg{display:block}
 /* COMPOSER */
 
 .composer-area{
-  padding:9px 11px calc(10px + env(safe-area-inset-bottom));
-  background:var(--composer);
-  border-top:1px solid var(--stroke);
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px);
-  z-index:5;
+ padding: 9px 11px calc(10px + env(safe-area-inset-bottom));
+    background: var(--composer);
+    border-top: 1px solid var(--stroke);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    z-index: 50;
 }
 
 .composer{
@@ -508,7 +508,7 @@ svg{display:block}
 /* PANELS */
 
 .action-panel{
-  position: absolute;
+position: absolute;
     bottom: 65px;
     left: 10px;
     right: 10px;
@@ -524,6 +524,7 @@ svg{display:block}
     max-height: 50%;
     overflow-y: auto;
     scrollbar-width: none;
+    box-shadow: 0 0 0 1000em #00000078;
 }
 
 @keyframes panelIn{
