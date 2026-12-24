@@ -8,13 +8,13 @@ document.addEventListener('contextmenu', e => e.preventDefault());
         customui: "no",
         showBottomNav: "yes",
         bottomNavItems: ["amounts", "borrow", "settings"],
-        showCustomContent: "Yes",
+        showCustomContent: "yes",
         customContent: {
           type: "image",
           value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
           url: "https://mfi0212.github.io/mfi.f/mygifts"
         },
-        showSpecialNotice: "Yes",
+        showSpecialNotice: "yes",
         specialNoticeText: "Mr.Deepak Tallapudi, you may received a gift from your friend 🫂🎁, Click the banner below to open and view your Gift.",
         loans: [
           { amount: 8000, interest: 2480, borrowed: "22-11-2026", return: "22-01-2027", overdueFee: 50 },
