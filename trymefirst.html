@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -202,6 +201,7 @@ svg{display:block}
   display:grid;
   place-items:center;
   flex-shrink:0;
+  cursor:pointer;
 }
 
 .avatar img{
@@ -963,11 +963,9 @@ svg{display:block}
         </svg>
       </button>
 
-      <div class="avatar" id="avatar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
-        </svg>
+      <!-- Clickable profile picture -->
+      <div class="avatar" id="avatar" onclick="openProfile()" title="Profile picture">
+        <img src="https://mfi0212.github.io/MFI/mfi.aura.logo.png" alt="Profile">
       </div>
     </div>
   </header>
@@ -1292,7 +1290,7 @@ svg{display:block}
 
     <div class="profile-upload-card">
       <div class="profile-preview" id="profilePreview">
-        <img id="profilePreviewImage" src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png" alt="Profile">
+        <img id="profilePreviewImage" src="https://mfi0212.github.io/MFI/mfi.aura.logo.png" alt="Profile">
       </div>
       <div class="profile-upload-info">
         <b id="profileAccountName">Account holder</b>
@@ -1382,7 +1380,7 @@ const USERS=[
 
 const APPLY_FORM="https://forms.gle/ibkEL6H76GKQC3Hu7";
 const ISSUE_FORM="https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form";
-const PROFILE_IMAGE="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png";
+const PROFILE_IMAGE="https://mfi0212.github.io/MFI/mfi.aura.logo.png";
 
 let currentUser=null;
 
@@ -1901,16 +1899,12 @@ function loadProfilePicture(){
   const avatar=document.getElementById("avatar");
   const preview=document.getElementById("profilePreviewImage");
 
-  if(saved&&isPremium()){
+  if(saved && isPremium()){
     avatar.innerHTML=`<img src="${saved}" alt="Profile picture">`;
     preview.src=saved;
   }else{
-    avatar.innerHTML=`
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <circle cx="12" cy="8" r="4"/>
-        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
-      </svg>
-    `;
+    // Default logo for non-premium (and for premium users who haven't uploaded yet)
+    avatar.innerHTML=`<img src="${PROFILE_IMAGE}" alt="Profile picture">`;
     preview.src=PROFILE_IMAGE;
   }
 }
@@ -2156,9 +2150,6 @@ function applyPattern(pattern,image=""){
     imageLayer=selected.image;
     size=selected.size;
   }
-
-  /* The background is applied to the pseudo-element.
-     Size and repeat are therefore set on the same layer. */
 
   chat.style.setProperty("--chat-image",imageLayer);
   chat.style.setProperty("--pattern-size",size);
