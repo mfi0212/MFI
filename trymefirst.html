@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +8,7 @@
 <title>VSL | BS&MFI</title>
 <link rel="icon" href="https://mfi0212.github.io/MFI/mfi.aura.logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --accent:#287cff;
@@ -22,313 +24,808 @@
   --chat-pattern-opacity:.45;
   --chat-brightness:1;
   --chat-blur:0px;
+  --chat-pattern-size:180px 180px;
 }
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
 body{
-  margin:0;background:#000;color:var(--text);
+  margin:0;
+  background:#000;
+  color:var(--text);
   font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;
-  height:100dvh;overflow:hidden;
+  height:100dvh;
+  overflow:hidden;
 }
+
 button,input{font:inherit}
 button{cursor:pointer}
 svg{display:block}
 .hidden{display:none!important}
 
 #loginScreen{
-  height:100dvh;display:flex;align-items:center;
-  justify-content:center;padding:24px;background:#090909;
+  height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:#090909;
 }
-.login-card{width:100%;max-width:370px;text-align:center}
-.login-logo{width: 85px;
-    height: 85px;
-    object-fit: contain;
-    margin-bottom: 22px;
-    background: var(--accent);
-    border-radius: 50%;}
-.login-card h1{font-size:25px;letter-spacing:-.8px;margin:0 0 9px}
-.login-card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 28px}
+
+.login-card{
+  width:100%;
+  max-width:370px;
+  text-align:center;
+}
+
+.login-logo{
+  width:85px;
+  height:85px;
+  object-fit:contain;
+  margin-bottom:22px;
+  background:var(--accent);
+  border-radius:50%;
+}
+
+.login-card h1{
+  font-size:25px;
+  letter-spacing:-.8px;
+  margin:0 0 9px;
+}
+
+.login-card p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+  margin:0 0 28px;
+}
+
 .login-card input{
- width: 100%;
-    padding: 16px;
-    border-radius: 15px;
-    background: #171717;
-    border: 1px solid #333;
-    color: white;
-    text-align: center;
-    outline: none;
-    font-size: 17px;
+  width:100%;
+  padding:16px;
+  border-radius:15px;
+  background:#171717;
+  border:1px solid #333;
+  color:white;
+  text-align:center;
+  outline:none;
+  font-size:17px;
 }
+
 .login-card input:focus{border-color:var(--accent)}
+
 .login-card button{
-  width:100%;padding:16px;border:0;border-radius:15px;
-  background:var(--accent);color:white;font-weight:650;margin-top:12px;
+  width:100%;
+  padding:16px;
+  border:0;
+  border-radius:15px;
+  background:var(--accent);
+  color:white;
+  font-weight:650;
+  margin-top:12px;
 }
-#error{font-size:12px;color:#ff6868;margin-top:12px;min-height:16px}
+
+#error{
+  font-size:12px;
+  color:#ff6868;
+  margin-top:12px;
+  min-height:16px;
+}
 
 #app{
-  height:100dvh;width:100%;max-width:760px;
-  margin:auto;display:flex;flex-direction:column;
-  position:relative;overflow:hidden;background:var(--background);
+  height:100dvh;
+  width:100%;
+  max-width:760px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+  background:var(--background);
 }
+
 .header{
-  height: 55px;
-    display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    align-items: center;
-    padding: 0 5px;
-    background: var(--header);
-    border-bottom: 1px solid var(--stroke);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    z-index: 4;
+  height:55px;
+  flex-shrink:0;
+  display:grid;
+  grid-template-columns:1fr 2fr 1fr;
+  align-items:center;
+  padding:0 5px;
+  background:var(--header);
+  border-bottom:1px solid var(--stroke);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  z-index:4;
 }
+
 .back-button{
-  display:flex;align-items:center;gap:3px;
-  border:0;background:none;color:var(--accent);
-  font-size:15px;font-weight:500;padding:8px 0;width:max-content;
+  display:flex;
+  align-items:center;
+  gap:3px;
+  border:0;
+  background:none;
+  color:var(--accent);
+  font-size:15px;
+  font-weight:500;
+  padding:8px 0;
+  width:max-content;
 }
+
 .back-button svg{width:22px;height:22px;stroke-width:2.5}
+
 .profile-center{text-align:center;min-width:0}
+
 .profile-center strong{
-  display:block;font-size:16px;font-weight:650;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:block;
+  font-size:16px;
+  font-weight:650;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
+
 .profile-center span{
-  display:flex;justify-content:center;align-items:center;
-  gap:5px;color:var(--accent);font-size:12px;margin-top:4px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  color:var(--accent);
+  font-size:12px;
+  margin-top:4px;
 }
-.online-dot{width:6px;height:6px;border-radius:50%;background:#31c878}
-.header-right{display:flex;align-items:center;justify-content:flex-end;gap:9px}
+
+.online-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#31c878;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:7px;
+}
+
 .avatar{
-  width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--accent);
-    display: grid;
-    place-items: center;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--accent);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
 }
+
 .avatar img{width:100%;height:100%;object-fit:cover}
+
 .avatar svg{width:22px;height:22px;color:#b9c8ef}
-.appearance-button{
-  width:32px;height:32px;border:0;background:transparent;
-  color:#aaa;display:grid;place-items:center;border-radius:50%;
+
+.icon-button{
+  width:32px;
+  height:32px;
+  border:0;
+  background:transparent;
+  color:#aaa;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
 }
-.appearance-button svg{width:21px;height:21px}
+
+.icon-button svg{width:21px;height:21px}
 
 #messages{
-  flex:1;overflow-y:auto;overscroll-behavior:contain;
-  padding:20px 14px 24px;position:relative;isolation:isolate;
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:20px 14px 24px;
+  position:relative;
+  isolation:isolate;
   background-color:var(--background);
   scroll-behavior:smooth;
 }
+
+/* FIXED REPEATING CHAT BACKGROUND */
+
 #messages::before{
-  content:"";position:fixed;pointer-events:none;
-  inset:76px 0 80px;z-index:-1;
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset:0;
+  z-index:-1;
   background-image:var(--chat-image);
-  background-position:center;
-  background-size:cover;
+  background-position:0 0;
+  background-size:var(--chat-pattern-size);
   background-repeat:repeat;
   opacity:var(--chat-pattern-opacity);
   filter:brightness(var(--chat-brightness)) blur(var(--chat-blur));
 }
+
 .date-label{
-  width:max-content;margin:2px auto 24px;padding:6px 12px;
-  border-radius:20px;background:rgba(70,70,70,.65);
-  color:#e1e1e1;font-size:11px;font-weight:600;
+  width:max-content;
+  margin:2px auto 24px;
+  padding:6px 12px;
+  border-radius:20px;
+  background:rgba(70,70,70,.65);
+  color:#e1e1e1;
+  font-size:11px;
+  font-weight:600;
   backdrop-filter:blur(10px);
 }
-.message-row{display:flex;margin:8px 0;align-items:flex-end}
+
+.message-row{
+  display:flex;
+  margin:8px 0;
+  align-items:flex-end;
+}
+
 .message-row.user{justify-content:flex-end}
 .message-row.bot{justify-content:flex-start}
+
 .bubble{
-  max-width:min(85%,490px);padding:10px 12px 8px;
-  border-radius:17px;font-size:13.5px;line-height:1.55;
-  overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(0,0,0,.12);
+  max-width:min(85%,490px);
+  padding:10px 12px 8px;
+  border-radius:17px;
+  font-size:13.5px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+  box-shadow:0 1px 2px rgba(0,0,0,.12);
   backdrop-filter:blur(8px);
 }
-.bot .bubble{background:var(--incoming);border-bottom-left-radius:5px;color:#f5f5f5}
-.user .bubble{background:var(--outgoing);border-bottom-right-radius:5px;color:#fff}
+
+.bot .bubble{
+  background:var(--incoming);
+  border-bottom-left-radius:5px;
+  color:#f5f5f5;
+}
+
+.user .bubble{
+  background:var(--outgoing);
+  border-bottom-right-radius:5px;
+  color:#fff;
+}
+
 .bubble p{margin:0 0 8px}
 .bubble p:last-child{margin-bottom:0}
-.message-time{display:inline-block;font-size:9px;color:#aaa;margin-left:8px;white-space:nowrap}
-.user .message-time{color:#c3d8f5}
-.typing{
-  display:flex;gap:4px;padding:13px 16px;background:var(--incoming);
-  border-radius:17px;border-bottom-left-radius:5px;width:max-content;
+
+.message-time{
+  display:inline-block;
+  font-size:9px;
+  color:#aaa;
+  margin-left:8px;
+  white-space:nowrap;
 }
-.typing i{width:5px;height:5px;border-radius:50%;background:#aaa;animation:typing 1s infinite}
+
+.user .message-time{color:#c3d8f5}
+
+.typing{
+  display:flex;
+  gap:4px;
+  padding:13px 16px;
+  background:var(--incoming);
+  border-radius:17px;
+  border-bottom-left-radius:5px;
+  width:max-content;
+}
+
+.typing i{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#aaa;
+  animation:typing 1s infinite;
+}
+
 .typing i:nth-child(2){animation-delay:.15s}
 .typing i:nth-child(3){animation-delay:.3s}
-@keyframes typing{50%{opacity:.3;transform:translateY(-4px)}}
+
+@keyframes typing{
+  50%{opacity:.3;transform:translateY(-4px)}
+}
 
 .quick-options{
- display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-    margin-top: 12px;
-    max-width: 420px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px;
+  margin-top:12px;
+  max-width:420px;
 }
+
 .quick-options button{
-  display: flex;
-    align-items: center;
-    gap: 9px;
-    background: var(--accent);
-    color: #f2f2f2;
-    border: none;
-    padding: 11px 10px;
-    font-size: 11px;
-    font-weight: 600;
-    text-align: left;
-    border-radius: 10px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  background:var(--accent);
+  color:#f2f2f2;
+  border:0;
+  padding:11px 10px;
+  font-size:11px;
+  font-weight:600;
+  text-align:left;
+  border-radius:10px;
 }
-.quick-options svg{width:17px;height:17px;color:#8eb6ff;flex-shrink:0}
+
+.quick-options svg{
+  width:17px;
+  height:17px;
+  flex-shrink:0;
+}
+
 .loan-card,.summary-card{
-  background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);
-  border-radius:12px;padding:11px;margin-top:9px;
+  background:rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;
+  padding:11px;
+  margin-top:9px;
 }
-.card-heading{font-weight:650;font-size:12px;margin-bottom:7px}
+
+.card-heading{
+  font-weight:650;
+  font-size:12px;
+  margin-bottom:7px;
+}
+
 .data-line{
-  display:flex;justify-content:space-between;gap:12px;
-  padding:6px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:11px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  font-size:11px;
 }
+
 .data-line:last-child{border:0}
 .data-line span{color:#c1c1c1}
 .data-line b{text-align:right}
-.small-note{font-size:10px;color:#bbb;line-height:1.5;margin-top:9px!important}
-.action-link{
-  display:inline-flex;align-items:center;gap:7px;
-  background:var(--accent);color:white;padding:10px 13px;
-  border-radius:10px;text-decoration:none;font-size:11px;font-weight:650;margin-top:8px;
+
+.small-note{
+  font-size:10px;
+  color:#bbb;
+  line-height:1.5;
+  margin-top:9px!important;
 }
+
+.action-link{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:var(--accent);
+  color:white;
+  padding:10px 13px;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:650;
+  margin-top:8px;
+}
+
+/* COMPOSER */
 
 .composer-area{
+  flex-shrink:0;
   padding:9px 11px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(31,31,31,.96);border-top:1px solid var(--stroke);
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:5;
+  background:rgba(31,31,31,.96);
+  border-top:1px solid var(--stroke);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  z-index:5;
 }
-.composer{display: flex;
-    align-items: center;}
+
+.composer{
+  display:flex;
+  align-items:center;
+}
+
 .tool-button{
-  flex:0 0 34px;width:34px;height:38px;
-  display:grid;place-items:center;background:transparent;
-  border:0;color:#aeb0b4;padding:0;border-radius:50%;
+  flex:0 0 34px;
+  width:34px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  background:transparent;
+  border:0;
+  color:#aeb0b4;
+  padding:0;
+  border-radius:50%;
 }
+
 .tool-button:active{background:#3b3b3b;color:white}
 .tool-button svg{width:23px;height:23px;stroke-width:1.8}
+
 .input-shell{
-  flex:1;min-width:0;min-height:35px;background:#090909;
+  flex:1;
+  min-width:0;
+  min-height:35px;
+  background:#090909;
   border:1px solid rgba(255,255,255,.07);
-  border-radius:25px;padding:0 15px;display:flex;align-items:center;
+  border-radius:25px;
+  padding:0 15px;
+  display:flex;
+  align-items:center;
 }
+
 #messageInput{
-  width:100%;min-width:0;background:transparent;border:0;
-  outline:0;color:white;font-size:14px;padding:0;
+  width:100%;
+  min-width:0;
+  background:transparent;
+  border:0;
+  outline:0;
+  color:white;
+  font-size:14px;
+  padding:0;
 }
+
 #messageInput::placeholder{color:#858585}
+
 .send-button{
-  width: 35px;
-    height: 35px;
-    border: 0;
-    border-radius: 50%;
-    background: var(--accent);
-    color: white;
-    display: grid;
-    place-items: center;
+  width:35px;
+  height:35px;
+  border:0;
+  border-radius:50%;
+  background:var(--accent);
+  color:white;
+  display:grid;
+  place-items:center;
 }
-.send-button svg{width: 17px;
-    height: 17px;
-    stroke-width: 2.1;}
-.footer-label{text-align:center;font-size:9px;color:#777;margin-top:7px}
+
+.send-button svg{width:17px;height:17px;stroke-width:2.1}
+
+.footer-label{
+  text-align:center;
+  font-size:9px;
+  color:#777;
+  margin-top:7px;
+}
+
+/* PANELS */
 
 .action-panel{
-  position:absolute;bottom:83px;left:11px;right:11px;
-  background:rgba(37,37,37,.98);border:1px solid rgba(255,255,255,.12);
-  border-radius:17px;padding:15px;z-index:8;
-  box-shadow:0 10px 40px #0009;backdrop-filter:blur(20px);
-  animation:panelIn .18s ease-out;max-height:78%;overflow-y:auto;
+  position:absolute;
+  bottom:83px;
+  left:11px;
+  right:11px;
+  background:rgba(37,37,37,.98);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:17px;
+  padding:15px;
+  z-index:8;
+  box-shadow:0 10px 40px #0009;
+  backdrop-filter:blur(20px);
+  animation:panelIn .18s ease-out;
+  max-height:78%;
+  overflow-y:auto;
 }
-@keyframes panelIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+@keyframes panelIn{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
 .panel-head{
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:11px;font-weight:700;color:#aaa;letter-spacing:.5px;margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11px;
+  font-weight:700;
+  color:#aaa;
+  letter-spacing:.5px;
+  margin-bottom:12px;
 }
+
 .panel-close{
-  background:none;border:0;color:#aaa;width:25px;height:25px;
-  display:grid;place-items:center;
+  background:none;
+  border:0;
+  color:#aaa;
+  width:25px;
+  height:25px;
+  display:grid;
+  place-items:center;
 }
+
 .panel-close svg{width:17px;height:17px}
+
 .help-list{display:flex;flex-wrap:wrap;gap:7px}
+
 .help-list button,.pattern-button{
-  border:1px solid #454545;background:#303030;color:#eee;
-  border-radius:20px;padding:9px 12px;font-size:11px;
+  border:1px solid #454545;
+  background:#303030;
+  color:#eee;
+  border-radius:20px;
+  padding:9px 12px;
+  font-size:11px;
 }
-.issue-description{font-size:12px;color:#aaa;line-height:1.6;margin:0 0 12px}
+
+.issue-description{
+  font-size:12px;
+  color:#aaa;
+  line-height:1.6;
+  margin:0 0 12px;
+}
+
 .panel-action{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  text-decoration:none;background:var(--accent);color:white;
-  border:0;border-radius:11px;padding:12px;font-size:12px;font-weight:650;width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-decoration:none;
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:11px;
+  padding:12px;
+  font-size:12px;
+  font-weight:650;
+  width:100%;
 }
+
+/* PREMIUM */
+
 .premium-label{
-  display:inline-block;font-size:9px;color:#b9d1ff;
-  background:rgba(40,124,255,.15);padding:4px 7px;border-radius:6px;margin-left:5px;
+  display:inline-block;
+  font-size:9px;
+  color:#b9d1ff;
+  background:rgba(40,124,255,.15);
+  padding:4px 7px;
+  border-radius:6px;
+  margin-left:5px;
 }
+
+.premium-intro{
+  padding:15px;
+  border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(135deg,rgba(40,124,255,.18),rgba(40,124,255,.035));
+  border-radius:14px;
+  margin-bottom:13px;
+}
+
+.premium-intro h2{
+  font-size:19px;
+  margin:0 0 7px;
+}
+
+.premium-intro p{
+  font-size:11px;
+  color:#aaa;
+  line-height:1.6;
+  margin:0;
+}
+
+.benefit-list{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+
+.benefit{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 3px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.benefit:last-child{border:0}
+
+.benefit-icon{
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  background:rgba(40,124,255,.13);
+  color:#8bb6ff;
+  border-radius:11px;
+  flex-shrink:0;
+}
+
+.benefit-icon svg{width:19px;height:19px}
+
+.benefit-text{flex:1;min-width:0}
+
+.benefit-text b{
+  display:block;
+  font-size:12px;
+  margin-bottom:4px;
+}
+
+.benefit-text span{
+  display:block;
+  font-size:10px;
+  color:#999;
+  line-height:1.5;
+}
+
+.plan-status{
+  margin-top:13px;
+  padding:11px;
+  background:rgba(255,255,255,.045);
+  border-radius:11px;
+  font-size:11px;
+  color:#bbb;
+  line-height:1.6;
+}
+
+/* APPEARANCE */
+
 .appearance-section{margin:17px 0}
+
 .appearance-section label{
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:12px;color:#ddd;margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  color:#ddd;
+  margin-bottom:10px;
 }
+
 .appearance-section input[type=color]{
-  width:100%;height:39px;border:1px solid #444;
-  border-radius:10px;background:#222;padding:3px;
+  width:100%;
+  height:39px;
+  border:1px solid #444;
+  border-radius:10px;
+  background:#222;
+  padding:3px;
 }
+
+.theme-options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.theme-option{
+  border:1px solid #444;
+  background:#202020;
+  color:#ddd;
+  border-radius:11px;
+  padding:12px;
+  font-size:11px;
+}
+
+.theme-option.selected{
+  border-color:var(--accent);
+  color:#fff;
+}
+
 .pattern-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
 }
+
 .pattern-button{
-  border-radius:11px;padding:0;overflow:hidden;
-  display:flex;flex-direction:column;gap:0;
-  border:1px solid #484848;background:#202020;
+  border-radius:11px;
+  padding:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  border:1px solid #484848;
+  background:#202020;
 }
+
 .pattern-preview{
-  width:100%;height:54px;background-color:#111;
-  background-position:center;background-size:cover;
+  width:100%;
+  height:54px;
+  background-color:#111;
+  background-position:0 0;
+  background-repeat:repeat;
+  background-size:45px 45px;
 }
-.pattern-name{padding:8px 3px;font-size:10px}
-.pattern-button.selected{border:1px solid var(--accent);box-shadow:0 0 0 1px var(--accent)}
+
+.pattern-name{
+  padding:8px 3px;
+  font-size:10px;
+}
+
+.pattern-button.selected{
+  border:1px solid var(--accent);
+  box-shadow:0 0 0 1px var(--accent);
+}
+
 .pattern-button.selected .pattern-name{color:#8eb6ff}
+
 .upload-area{
-  border:1px dashed #555;border-radius:13px;padding:15px;
-  display:flex;align-items:center;gap:12px;
+  border:1px dashed #555;
+  border-radius:13px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  gap:12px;
   background:rgba(255,255,255,.035);
 }
+
 .upload-icon{
-  width:40px;height:40px;border-radius:12px;
-  background:rgba(40,124,255,.15);color:#8eb6ff;
-  display:grid;place-items:center;flex-shrink:0;
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  background:rgba(40,124,255,.15);
+  color:#8eb6ff;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
 }
+
 .upload-icon svg{width:21px;height:21px}
+
 .upload-info{flex:1;min-width:0}
+
 .upload-info b{font-size:11px;display:block}
 .upload-info span{font-size:9px;color:#999;display:block;margin-top:4px}
+
 .upload-area button{
-  border:0;background:var(--accent);color:white;
-  border-radius:9px;padding:9px 11px;font-size:10px;font-weight:650;
+  border:0;
+  background:var(--accent);
+  color:white;
+  border-radius:9px;
+  padding:9px 11px;
+  font-size:10px;
+  font-weight:650;
 }
-#backgroundFile{display:none}
+
+#backgroundFile,#profileFile{display:none}
+
 .background-preview{
-  display:none;width:100%;height:105px;object-fit:cover;
-  border-radius:11px;margin-top:9px;border:1px solid #444;
+  display:none;
+  width:100%;
+  height:105px;
+  object-fit:cover;
+  border-radius:11px;
+  margin-top:9px;
+  border:1px solid #444;
 }
-.range-row{display:flex;align-items:center;gap:12px;margin:12px 0}
-.range-row label{font-size:11px;color:#aaa;flex:1}
-.range-row input{flex:1;accent-color:var(--accent);min-width:0}
-.range-value{font-size:10px;color:#ddd;width:35px;text-align:right}
+
+.range-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:12px 0;
+}
+
+.range-row input{
+  flex:1;
+  accent-color:var(--accent);
+  min-width:0;
+}
+
 .reset-button{
-  width:100%;background:transparent;color:#ff8585;
+  width:100%;
+  background:transparent;
+  color:#ff8585;
   border:1px solid rgba(255,100,100,.25);
-  border-radius:11px;padding:12px;font-size:11px;margin-top:8px;
+  border-radius:11px;
+  padding:12px;
+  font-size:11px;
+  margin-top:8px;
 }
+
+.profile-upload{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:10px;
+}
+
+.profile-preview{
+  width:48px;
+  height:48px;
+  object-fit:cover;
+  border-radius:50%;
+  background:#333;
+}
+
+.profile-upload button{
+  flex:1;
+  padding:11px;
+  border:1px solid #444;
+  background:#303030;
+  color:white;
+  border-radius:10px;
+  font-size:11px;
+}
+
 @media(min-width:650px){
   body{background:#111}
   #app{border-left:1px solid #292929;border-right:1px solid #292929}
@@ -350,227 +847,410 @@ svg{display:block}
 </section>
 
 <main id="app" class="hidden">
-  <header class="header">
-    <button class="back-button" onclick="logout()" aria-label="Back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M15 18l-6-6 6-6"/>
+
+<header class="header">
+  <button class="back-button" onclick="logout()" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+    Back
+  </button>
+
+  <div class="profile-center">
+    <strong id="accountName">Account holder</strong>
+    <span><i class="online-dot"></i> online</span>
+  </div>
+
+  <div class="header-right">
+    <button class="icon-button" onclick="openPremium()" aria-label="Premium">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 8l5 4 5-8 5 8 5-4-2 12H4L2 8z"/>
+        <path d="M4 17h16"/>
       </svg>
-      Back
     </button>
 
-    <div class="profile-center">
-      <strong id="accountName">Account holder</strong>
-      <span><i class="online-dot"></i> online</span>
+    <button class="icon-button" id="appearanceButton" onclick="openAppearance()" aria-label="Appearance">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 1.6-4.4 1.5 1.5 0 0 1 1-2.6H19a2 2 0 0 0 2-2A9 9 0 0 0 12 3Z"/>
+        <circle cx="7.5" cy="10" r="1"/>
+        <circle cx="10" cy="6.5" r="1"/>
+        <circle cx="15" cy="7" r="1"/>
+      </svg>
+    </button>
+
+    <div class="avatar" id="avatar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="messages">
+  <div class="date-label">Today</div>
+  <div id="messageList"></div>
+</section>
+
+<!-- HELP -->
+
+<div id="helpPanel" class="action-panel hidden">
+  <div class="panel-head">
+    <span>HELP · QUICK MESSAGES</span>
+    <button class="panel-close" onclick="closePanels()" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="help-list">
+    <button onclick="ask('Show my loans')">My Loans</button>
+    <button onclick="ask('Show my interest')">Interest</button>
+    <button onclick="ask('What is my total amount?')">Total Amount</button>
+    <button onclick="ask('Show my interest rate')">Interest Rate</button>
+    <button onclick="ask('I want to apply')">Apply</button>
+    <button onclick="ask('Show my account details')">My Account</button>
+    <button onclick="ask('Show Premium benefits')">Premium</button>
+  </div>
+</div>
+
+<!-- ISSUE -->
+
+<div id="issuePanel" class="action-panel hidden">
+  <div class="panel-head">
+    <span>REPORT AN ISSUE</span>
+    <button class="panel-close" onclick="closePanels()" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <p class="issue-description">Having a problem with your account or lending record? Report it through the official BS&MFI issue form.</p>
+
+  <a class="panel-action" href="https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form" target="_blank" rel="noopener">
+    Open issue form ↗
+  </a>
+</div>
+
+<!-- PREMIUM BENEFITS -->
+
+<div id="premiumPanel" class="action-panel hidden">
+  <div class="panel-head">
+    <span>MEMBERSHIP</span>
+    <button class="panel-close" onclick="closePanels()" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="premium-intro">
+    <h2>Premium+</h2>
+    <p>More borrowing flexibility and a personalised VSL experience.</p>
+  </div>
+
+  <div class="benefit-list">
+
+    <div class="benefit">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v10M9 9h5a2 2 0 0 1 0 4H9"/>
+        </svg>
+      </div>
+      <div class="benefit-text">
+        <b>Borrow above ₹50,000</b>
+        <span>Higher borrowing eligibility, subject to approval.</span>
+      </div>
     </div>
 
-    <div class="header-right">
-      <button class="appearance-button" onclick="openAppearance()" aria-label="Appearance">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <div class="benefit">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+      </div>
+      <div class="benefit-text">
+        <b>Borrow for more than 4 months</b>
+        <span>Access longer borrowing durations.</span>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="M21 15l-5-5L5 21"/>
+        </svg>
+      </div>
+      <div class="benefit-text">
+        <b>Custom wallpapers</b>
+        <span>Upload your own chat background and choose patterns.</span>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 1.6-4.4 1.5 1.5 0 0 1 1-2.6H19a2 2 0 0 0 2-2A9 9 0 0 0 12 3Z"/>
-          <circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.5" r="1"/><circle cx="15" cy="7" r="1"/>
-        </svg>
-      </button>
-      <div class="avatar" id="avatar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
         </svg>
       </div>
+      <div class="benefit-text">
+        <b>Custom themes</b>
+        <span>Choose between light and dark themes.</span>
+      </div>
     </div>
-  </header>
 
-  <section id="messages">
-    <div class="date-label">Today</div>
-    <div id="messageList"></div>
-  </section>
-
-  <div id="helpPanel" class="action-panel hidden">
-    <div class="panel-head">
-      <span>HELP · QUICK MESSAGES</span>
-      <button class="panel-close" onclick="closePanels()" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
+    <div class="benefit">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 3v18M3 12h18"/>
+          <circle cx="12" cy="12" r="9"/>
+        </svg>
+      </div>
+      <div class="benefit-text">
+        <b>Main colour customisation</b>
+        <span>Choose your preferred VSL accent colour.</span>
+      </div>
     </div>
-    <div class="help-list">
-      <button onclick="ask('Show my loans')">My Loans</button>
-      <button onclick="ask('Show my interest')">Interest</button>
-      <button onclick="ask('What is my total amount?')">Total Amount</button>
-      <button onclick="ask('Show my interest rate')">Interest Rate</button>
-      <button onclick="ask('I want to apply')">Apply</button>
-      <button onclick="ask('Show my account details')">My Account</button>
+
+    <div class="benefit">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3v18a9 9 0 0 0 0-18Z"/>
+        </svg>
+      </div>
+      <div class="benefit-text">
+        <b>Light / Dark mode</b>
+        <span>Personalise the entire chat appearance.</span>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+        </svg>
+      </div>
+      <div class="benefit-text">
+        <b>Profile picture</b>
+        <span>Upload a personal profile picture. Available to active Premium members too.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="plan-status" id="premiumStatus">
+    Your membership: Standard
+  </div>
+</div>
+
+<!-- APPEARANCE -->
+
+<div id="appearancePanel" class="action-panel hidden">
+
+  <div class="panel-head">
+    <span>CHAT APPEARANCE <span class="premium-label">PREMIUM+</span></span>
+    <button class="panel-close" onclick="closePanels()" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="appearance-section">
+    <label>Theme</label>
+    <div class="theme-options">
+      <button class="theme-option" id="darkTheme" onclick="changeTheme('dark')">☾ Dark</button>
+      <button class="theme-option" id="lightTheme" onclick="changeTheme('light')">☀ Light</button>
     </div>
   </div>
 
-  <div id="issuePanel" class="action-panel hidden">
-    <div class="panel-head">
-      <span>REPORT AN ISSUE</span>
-      <button class="panel-close" onclick="closePanels()" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <p class="issue-description">Having a problem with your account or lending record? Report it through the official BS&MFI issue form.</p>
-    <a class="panel-action" href="https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form" target="_blank" rel="noopener">Open issue form ↗</a>
+  <div class="appearance-section">
+    <label>Chat background colour</label>
+    <input type="color" id="backgroundPicker" value="#090909" oninput="changeAppearance('background',this.value)">
   </div>
 
-  <div id="appearancePanel" class="action-panel hidden">
-    <div class="panel-head">
-      <span>CHAT APPEARANCE <span class="premium-label">PREMIUM</span></span>
-      <button class="panel-close" onclick="closePanels()" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div class="appearance-section">
-      <label>Chat background colour</label>
-      <input type="color" id="backgroundPicker" value="#090909" oninput="changeAppearance('background',this.value)">
-    </div>
-
-    <div class="appearance-section">
-      <label>Main colour</label>
-      <input type="color" id="accentPicker" value="#287cff" oninput="changeAppearance('accent',this.value)">
-    </div>
-
-    <div class="appearance-section">
-      <label>Chat wallpaper</label>
-      <div class="upload-area">
-        <div class="upload-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="3"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <path d="M21 15l-5-5L5 21"/>
-          </svg>
-        </div>
-        <div class="upload-info">
-          <b>Upload your own background</b>
-          <span>JPG, PNG or WEBP · Max 5 MB</span>
-        </div>
-        <button onclick="document.getElementById('backgroundFile').click()">Choose</button>
-      </div>
-      <input id="backgroundFile" type="file" accept="image/png,image/jpeg,image/webp">
-      <img id="backgroundPreview" class="background-preview" alt="Background preview">
-      <button id="removeBackground" class="reset-button hidden" onclick="removeCustomBackground()">Remove uploaded background</button>
-    </div>
-
-    <div class="appearance-section">
-      <label>Chat patterns</label>
-      <div class="pattern-grid" id="patternGrid">
-
-        <button class="pattern-button" data-pattern="doodles" onclick="changePattern('doodles')">
-          <div class="pattern-preview" style="background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Cg fill=%22none%22 stroke=%22%238b806d%22 opacity=%22.8%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2210%22/%3E%3Cpath d=%22M60 10l8 15 17 3-13 12 3 17-15-8-15 8 3-17-13-12 17-3zM10 75q15-20 30 0t30 0%22/%3E%3C/g%3E%3C/svg%3E')"></div>
-          <span class="pattern-name">Doodles</span>
-        </button>
-
-        <button class="pattern-button" data-pattern="waves" onclick="changePattern('waves')">
-          <div class="pattern-preview" style="background-image:repeating-radial-gradient(ellipse at 0 100%,transparent 0 12px,#6a86a2 13px 14px,transparent 15px 25px)"></div>
-          <span class="pattern-name">Waves</span>
-        </button>
-
-        <button class="pattern-button" data-pattern="stars" onclick="changePattern('stars')">
-          <div class="pattern-preview" style="background-image:radial-gradient(circle at 20% 20%,#d7c28a 1px,transparent 2px),radial-gradient(circle at 70% 60%,#d7c28a 1px,transparent 2px),radial-gradient(circle at 45% 80%,#d7c28a 1px,transparent 2px);background-size:35px 35px"></div>
-          <span class="pattern-name">Stars</span>
-        </button>
-
-        <button class="pattern-button" data-pattern="geometry" onclick="changePattern('geometry')">
-          <div class="pattern-preview" style="background-image:linear-gradient(30deg,transparent 48%,#657b9b 49%,#657b9b 51%,transparent 52%),linear-gradient(150deg,transparent 48%,#657b9b 49%,#657b9b 51%,transparent 52%);background-size:28px 28px"></div>
-          <span class="pattern-name">Geometry</span>
-        </button>
-
-        <button class="pattern-button" data-pattern="bubbles" onclick="changePattern('bubbles')">
-          <div class="pattern-preview" style="background-image:radial-gradient(circle at 20% 30%,transparent 7px,#8b9ba7 8px,transparent 9px),radial-gradient(circle at 70% 70%,transparent 10px,#8b9ba7 11px,transparent 12px);background-size:45px 45px"></div>
-          <span class="pattern-name">Bubbles</span>
-        </button>
-
-        <button class="pattern-button" data-pattern="crosshatch" onclick="changePattern('crosshatch')">
-          <div class="pattern-preview" style="background-image:repeating-linear-gradient(45deg,transparent 0 8px,#777 9px,transparent 10px),repeating-linear-gradient(-45deg,transparent 0 8px,#777 9px,transparent 10px)"></div>
-          <span class="pattern-name">Crosshatch</span>
-        </button>
-
-        <button class="pattern-button" data-pattern="leaves" onclick="changePattern('leaves')">
-          <div class="pattern-preview" style="background-image:radial-gradient(ellipse at 30% 30%,transparent 0 6px,#729078 7px,transparent 8px),radial-gradient(ellipse at 70% 70%,transparent 0 8px,#729078 9px,transparent 10px);background-size:45px 45px"></div>
-          <span class="pattern-name">Nature</span>
-        </button>
-
-        <button class="pattern-button" data-pattern="circuits" onclick="changePattern('circuits')">
-          <div class="pattern-preview" style="background-image:linear-gradient(90deg,transparent 48%,#6586a0 49%,#6586a0 51%,transparent 52%),linear-gradient(0deg,transparent 48%,#6586a0 49%,#6586a0 51%,transparent 52%);background-size:30px 30px"></div>
-          <span class="pattern-name">Circuit</span>
-        </button>
-
-        <button class="pattern-button" data-pattern="none" onclick="changePattern('none')">
-          <div class="pattern-preview"></div>
-          <span class="pattern-name">No pattern</span>
-        </button>
-
-      </div>
-    </div>
-
-    <div class="appearance-section">
-      <label>Pattern visibility <span id="opacityValue">45%</span></label>
-      <div class="range-row">
-        <input type="range" id="opacitySlider" min="0" max="100" value="45" oninput="changeOpacity(this.value)">
-      </div>
-    </div>
-
-    <div class="appearance-section">
-      <label>Background brightness <span id="brightnessValue">100%</span></label>
-      <div class="range-row">
-        <input type="range" id="brightnessSlider" min="30" max="150" value="100" oninput="changeBrightness(this.value)">
-      </div>
-    </div>
-
-    <div class="appearance-section">
-      <label>Background blur <span id="blurValue">0px</span></label>
-      <div class="range-row">
-        <input type="range" id="blurSlider" min="0" max="8" value="0" oninput="changeBlur(this.value)">
-      </div>
-    </div>
-
-    <button class="reset-button" onclick="resetAppearance()">Reset all appearance settings</button>
+  <div class="appearance-section">
+    <label>Main colour</label>
+    <input type="color" id="accentPicker" value="#287cff" oninput="changeAppearance('accent',this.value)">
   </div>
 
-  <footer class="composer-area">
-    <div class="composer">
-      <button class="tool-button" onclick="togglePanel('helpPanel')" aria-label="Help">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3"/><path d="M12 17h.01"/>
+  <div class="appearance-section">
+    <label>Chat wallpaper</label>
+    <div class="upload-area">
+      <div class="upload-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="M21 15l-5-5L5 21"/>
         </svg>
-      </button>
-
-      <div class="input-shell">
-        <input id="messageInput" type="text" placeholder="Message" autocomplete="off">
       </div>
-
-      <button class="tool-button" onclick="togglePanel('issuePanel')" aria-label="Issue">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="M12 8v5M12 16h.01"/>
-        </svg>
-      </button>
-
-      <button class="send-button" onclick="sendMessage()" aria-label="Send">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>
-        </svg>
-      </button>
+      <div class="upload-info">
+        <b>Upload your own background</b>
+        <span>JPG, PNG or WEBP · Max 5 MB</span>
+      </div>
+      <button onclick="document.getElementById('backgroundFile').click()">Choose</button>
     </div>
-  </footer>
+
+    <input id="backgroundFile" type="file" accept="image/png,image/jpeg,image/webp">
+    <img id="backgroundPreview" class="background-preview" alt="Background preview">
+    <button id="removeBackground" class="reset-button hidden" onclick="removeCustomBackground()">Remove uploaded background</button>
+  </div>
+
+  <div class="appearance-section">
+    <label>Chat patterns</label>
+
+    <div class="pattern-grid">
+
+      <button class="pattern-button" data-pattern="doodles" onclick="changePattern('doodles')">
+        <div class="pattern-preview" style="background-image:radial-gradient(circle,transparent 8px,#8b806d 9px,transparent 10px),linear-gradient(45deg,transparent 45%,#8b806d 46%,transparent 48%)"></div>
+        <span class="pattern-name">Doodles</span>
+      </button>
+
+      <button class="pattern-button" data-pattern="waves" onclick="changePattern('waves')">
+        <div class="pattern-preview" style="background-image:repeating-radial-gradient(ellipse at 0 100%,transparent 0 12px,#6a86a2 13px 14px,transparent 15px 25px)"></div>
+        <span class="pattern-name">Waves</span>
+      </button>
+
+      <button class="pattern-button" data-pattern="stars" onclick="changePattern('stars')">
+        <div class="pattern-preview" style="background-image:radial-gradient(circle at 20% 20%,#d7c28a 1px,transparent 2px),radial-gradient(circle at 70% 60%,#d7c28a 1px,transparent 2px)"></div>
+        <span class="pattern-name">Stars</span>
+      </button>
+
+      <button class="pattern-button" data-pattern="geometry" onclick="changePattern('geometry')">
+        <div class="pattern-preview" style="background-image:linear-gradient(30deg,transparent 48%,#657b9b 49%,#657b9b 51%,transparent 52%),linear-gradient(150deg,transparent 48%,#657b9b 49%,#657b9b 51%,transparent 52%)"></div>
+        <span class="pattern-name">Geometry</span>
+      </button>
+
+      <button class="pattern-button" data-pattern="bubbles" onclick="changePattern('bubbles')">
+        <div class="pattern-preview" style="background-image:radial-gradient(circle at 20% 30%,transparent 7px,#8b9ba7 8px,transparent 9px),radial-gradient(circle at 70% 70%,transparent 10px,#8b9ba7 11px,transparent 12px)"></div>
+        <span class="pattern-name">Bubbles</span>
+      </button>
+
+      <button class="pattern-button" data-pattern="crosshatch" onclick="changePattern('crosshatch')">
+        <div class="pattern-preview" style="background-image:repeating-linear-gradient(45deg,transparent 0 8px,#777 9px,transparent 10px),repeating-linear-gradient(-45deg,transparent 0 8px,#777 9px,transparent 10px)"></div>
+        <span class="pattern-name">Crosshatch</span>
+      </button>
+
+      <button class="pattern-button" data-pattern="leaves" onclick="changePattern('leaves')">
+        <div class="pattern-preview" style="background-image:radial-gradient(ellipse at 30% 30%,transparent 0 6px,#729078 7px,transparent 8px),radial-gradient(ellipse at 70% 70%,transparent 0 8px,#729078 9px,transparent 10px)"></div>
+        <span class="pattern-name">Nature</span>
+      </button>
+
+      <button class="pattern-button" data-pattern="circuits" onclick="changePattern('circuits')">
+        <div class="pattern-preview" style="background-image:linear-gradient(90deg,transparent 48%,#6586a0 49%,#6586a0 51%,transparent 52%),linear-gradient(0deg,transparent 48%,#6586a0 49%,#6586a0 51%,transparent 52%)"></div>
+        <span class="pattern-name">Circuit</span>
+      </button>
+
+      <button class="pattern-button" data-pattern="none" onclick="changePattern('none')">
+        <div class="pattern-preview"></div>
+        <span class="pattern-name">No pattern</span>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="appearance-section">
+    <label>Pattern visibility <span id="opacityValue">45%</span></label>
+    <div class="range-row">
+      <input type="range" id="opacitySlider" min="0" max="100" value="45" oninput="changeOpacity(this.value)">
+    </div>
+  </div>
+
+  <div class="appearance-section">
+    <label>Background brightness <span id="brightnessValue">100%</span></label>
+    <div class="range-row">
+      <input type="range" id="brightnessSlider" min="30" max="150" value="100" oninput="changeBrightness(this.value)">
+    </div>
+  </div>
+
+  <div class="appearance-section">
+    <label>Background blur <span id="blurValue">0px</span></label>
+    <div class="range-row">
+      <input type="range" id="blurSlider" min="0" max="8" value="0" oninput="changeBlur(this.value)">
+    </div>
+  </div>
+
+  <button class="reset-button" onclick="resetAppearance()">Reset all appearance settings</button>
+</div>
+
+<!-- COMPOSER -->
+
+<footer class="composer-area">
+  <div class="composer">
+
+    <button class="tool-button" onclick="togglePanel('helpPanel')" aria-label="Help">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3"/>
+        <path d="M12 17h.01"/>
+      </svg>
+    </button>
+
+    <div class="input-shell">
+      <input id="messageInput" type="text" placeholder="Message" autocomplete="off">
+    </div>
+
+    <button class="tool-button" onclick="togglePanel('issuePanel')" aria-label="Issue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+        <path d="M12 8v5M12 16h.01"/>
+      </svg>
+    </button>
+
+    <button class="send-button" onclick="sendMessage()" aria-label="Send">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 2L11 13"/>
+        <path d="M22 2l-7 20-4-9-9-4z"/>
+      </svg>
+    </button>
+
+  </div>
+</footer>
+
 </main>
 
 <script>
-/* ACCOUNT DATA */
+
+/* =====================================
+   ACCOUNT DATA
+===================================== */
+
 const USERS=[
   {
-    id:"kranthi",name:"Kranthi Kumar",password:"7387",premium:true,
+    id:"kranthi",
+    name:"Kranthi Kumar",
+    password:"7387",
+    premium:true,
+    premiumPlus: true,
     loans:[
       {amount:6000,interest:3,takenDate:"2026-12-04",interestPaid:0},
       {amount:8000,interest:3.5,takenDate:"2026-12-11",interestPaid:0}
     ]
   },
   {
-    id:"pavan",name:"Pavan Bavisetti",password:"3480",premium:false,
+    id:"pavan",
+    name:"Pavan Bavisetti",
+    password:"3480",
+    premium:false,
+    premiumPlus:false,
     loans:[
       {amount:50000,interest:3.5,takenDate:"2026-12-08",interestPaid:0}
     ]
   },
   {
-    id:"noback",name:"No Looking back⚡🦁",password:"929",premium:false,
+    id:"noback",
+    name:"No Looking back⚡🦁",
+    password:"929",
+    premium:false,
+    premiumPlus:false,
     loans:[
       {amount:1016,interest:3.5,takenDate:"2026-12-08",interestPaid:0},
       {amount:1016,interest:3.5,takenDate:"2026-12-08",interestPaid:0}
@@ -579,319 +1259,935 @@ const USERS=[
 ];
 
 const APPLY_FORM="https://forms.gle/ibkEL6H76GKQC3Hu7";
+
 const ISSUE_FORM="https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form";
+
 const PROFILE_IMAGE="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png";
 
+const DEFAULT_ACCENT="#287cff";
+const DEFAULT_BACKGROUND="#090909";
+
 let currentUser=null;
+
 const messageList=document.getElementById("messageList");
 const messages=document.getElementById("messages");
 const input=document.getElementById("messageInput");
 
-const patterns={
-  doodles:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%23b1a28b' stroke-width='1' opacity='.8'%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Cpath d='M100 20l10 20 20 3-15 14 4 20-19-10-18 10 4-20-15-14 20-3zM30 120q15-20 30 0t30 0'/%3E%3Cpath d='M130 110c-15-15-30 5-15 18l15 14 15-14c15-13 0-33-15-18z'/%3E%3C/g%3E%3C/svg%3E")`,
-  waves:"repeating-radial-gradient(ellipse at 0 100%,transparent 0 12px,rgba(130,165,205,.3) 13px 14px,transparent 15px 25px)",
-  stars:"radial-gradient(circle at 20% 20%,rgba(215,194,138,.65) 1px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(215,194,138,.65) 1px,transparent 2px),radial-gradient(circle at 45% 80%,rgba(215,194,138,.65) 1px,transparent 2px)",
-  geometry:"linear-gradient(30deg,transparent 48%,rgba(101,123,155,.35) 49%,rgba(101,123,155,.35) 51%,transparent 52%),linear-gradient(150deg,transparent 48%,rgba(101,123,155,.35) 49%,rgba(101,123,155,.35) 51%,transparent 52%)",
-  bubbles:"radial-gradient(circle at 20% 30%,transparent 7px,rgba(139,155,167,.35) 8px,transparent 9px),radial-gradient(circle at 70% 70%,transparent 10px,rgba(139,155,167,.35) 11px,transparent 12px)",
-  crosshatch:"repeating-linear-gradient(45deg,transparent 0 12px,rgba(150,150,150,.2) 13px,transparent 14px),repeating-linear-gradient(-45deg,transparent 0 12px,rgba(150,150,150,.2) 13px,transparent 14px)",
-  leaves:"radial-gradient(ellipse at 30% 30%,transparent 0 6px,rgba(114,144,120,.4) 7px,transparent 8px),radial-gradient(ellipse at 70% 70%,transparent 0 8px,rgba(114,144,120,.4) 9px,transparent 10px)",
-  circuits:"linear-gradient(90deg,transparent 48%,rgba(101,134,160,.3) 49%,rgba(101,134,160,.3) 51%,transparent 52%),linear-gradient(0deg,transparent 48%,rgba(101,134,160,.3) 49%,rgba(101,134,160,.3) 51%,transparent 52%)",
-  none:"none"
+/* =====================================
+   THEMES
+===================================== */
+
+const themes={
+  dark:{
+    background:"#090909",
+    header:"rgba(30,30,30,.94)",
+    incoming:"#292929",
+    outgoing:"#174f96",
+    text:"#f7f7f7",
+    panel:"rgba(35,35,35,.97)",
+    composer:"rgba(31,31,31,.96)",
+    input:"#090909"
+  },
+  light:{
+    background:"#f1f3f7",
+    header:"rgba(255,255,255,.94)",
+    incoming:"#ffffff",
+    outgoing:"#287cff",
+    text:"#171717",
+    panel:"rgba(255,255,255,.98)",
+    composer:"rgba(255,255,255,.96)",
+    input:"#f0f0f0"
+  }
 };
+
+function applyTheme(theme){
+  const t=themes[theme]||themes.dark;
+  const root=document.documentElement;
+
+  Object.entries(t).forEach(([key,value])=>{
+    root.style.setProperty("--"+key,value);
+  });
+
+  document.body.style.color=t.text;
+
+  document.querySelector(".composer-area").style.background=t.composer;
+  document.querySelector(".input-shell").style.background=t.input;
+
+  document.querySelectorAll(".action-panel").forEach(panel=>{
+    panel.style.background=t.panel;
+  });
+
+  document.querySelectorAll(".bot .bubble").forEach(b=>{
+    b.style.color=theme==="light"?"#171717":"#f5f5f5";
+  });
+
+  document.getElementById("darkTheme").classList.toggle("selected",theme==="dark");
+  document.getElementById("lightTheme").classList.toggle("selected",theme==="light");
+}
+
+/* =====================================
+   CHAT PATTERNS
+===================================== */
+
+const patterns={
+  doodles:{
+    image:"radial-gradient(circle at 20px 20px,transparent 8px,rgba(177,162,139,.8) 9px,transparent 10px),linear-gradient(45deg,transparent 45%,rgba(177,162,139,.65) 46%,transparent 48%),radial-gradient(circle at 70px 65px,transparent 12px,rgba(177,162,139,.65) 13px,transparent 14px)",
+    size:"90px 90px"
+  },
+
+  waves:{
+    image:"repeating-radial-gradient(ellipse at 0 100%,transparent 0 12px,rgba(130,165,205,.3) 13px 14px,transparent 15px 25px)",
+    size:"90px 90px"
+  },
+
+  stars:{
+    image:"radial-gradient(circle at 20% 20%,rgba(215,194,138,.65) 1px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(215,194,138,.65) 1px,transparent 2px),radial-gradient(circle at 45% 80%,rgba(215,194,138,.65) 1px,transparent 2px)",
+    size:"45px 45px"
+  },
+
+  geometry:{
+    image:"linear-gradient(30deg,transparent 48%,rgba(101,123,155,.35) 49%,rgba(101,123,155,.35) 51%,transparent 52%),linear-gradient(150deg,transparent 48%,rgba(101,123,155,.35) 49%,rgba(101,123,155,.35) 51%,transparent 52%)",
+    size:"28px 28px"
+  },
+
+  bubbles:{
+    image:"radial-gradient(circle at 20% 30%,transparent 7px,rgba(139,155,167,.35) 8px,transparent 9px),radial-gradient(circle at 70% 70%,transparent 10px,rgba(139,155,167,.35) 11px,transparent 12px)",
+    size:"45px 45px"
+  },
+
+  crosshatch:{
+    image:"repeating-linear-gradient(45deg,transparent 0 12px,rgba(150,150,150,.2) 13px,transparent 14px),repeating-linear-gradient(-45deg,transparent 0 12px,rgba(150,150,150,.2) 13px,transparent 14px)",
+    size:"28px 28px"
+  },
+
+  leaves:{
+    image:"radial-gradient(ellipse at 30% 30%,transparent 0 6px,rgba(114,144,120,.4) 7px,transparent 8px),radial-gradient(ellipse at 70% 70%,transparent 0 8px,rgba(114,144,120,.4) 9px,transparent 10px)",
+    size:"45px 45px"
+  },
+
+  circuits:{
+    image:"linear-gradient(90deg,transparent 48%,rgba(101,134,160,.3) 49%,rgba(101,134,160,.3) 51%,transparent 52%),linear-gradient(0deg,transparent 48%,rgba(101,134,160,.3) 49%,rgba(101,134,160,.3) 51%,transparent 52%)",
+    size:"30px 30px"
+  },
+
+  none:{
+    image:"none",
+    size:"auto"
+  }
+};
+
+/* =====================================
+   GENERAL FUNCTIONS
+===================================== */
 
 function money(n){
   return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
 }
+
 function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[c]));
 }
+
 function getDays(date){
   const start=new Date(date+"T00:00:00");
-  const today=new Date();today.setHours(0,0,0,0);
+  const today=new Date();
+  today.setHours(0,0,0,0);
   return Math.max(1,Math.floor((today-start)/86400000)+1);
 }
+
 function getLoanDetails(loan){
   const days=getDays(loan.takenDate);
   const calculated=Math.round(loan.amount*loan.interest*days/3000);
   const paid=loan.interestPaid||0;
   const remaining=Math.max(0,calculated-paid);
-  return {days,calculated,paid,remaining,total:loan.amount+remaining};
-}
-function getSummary(){
-  let principal=0,interest=0,total=0;
-  currentUser.loans.forEach(loan=>{
-    const d=getLoanDetails(loan);
-    principal+=loan.amount;interest+=d.remaining;total+=d.total;
-  });
-  return {principal,interest,total};
-}
-function scrollBottom(){
-  requestAnimationFrame(()=>messages.scrollTop=messages.scrollHeight);
-}
-function timeNow(){
-  return new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:false});
+
+  return {
+    days,
+    calculated,
+    paid,
+    remaining,
+    total:loan.amount+remaining
+  };
 }
 
-/* LOGIN */
+function getSummary(){
+  let principal=0,interest=0,total=0;
+
+  currentUser.loans.forEach(loan=>{
+    const d=getLoanDetails(loan);
+    principal+=loan.amount;
+    interest+=d.remaining;
+    total+=d.total;
+  });
+
+  return {principal,interest,total};
+}
+
+function scrollBottom(){
+  requestAnimationFrame(()=>{
+    messages.scrollTop=messages.scrollHeight;
+  });
+}
+
+function timeNow(){
+  return new Date().toLocaleTimeString("en-IN",{
+    hour:"2-digit",
+    minute:"2-digit",
+    hour12:false
+  });
+}
+
+function isPremium(){
+  return currentUser?.premium===true || currentUser?.premium==="yes";
+}
+
+function isPremiumPlus(){
+  return currentUser?.premiumPlus===true || currentUser?.premiumPlus==="yes";
+}
+
+/* =====================================
+   LOGIN
+===================================== */
+
 function login(){
   const password=document.getElementById("passwordInput").value.trim();
   const user=USERS.find(u=>u.password===password);
+
   if(!user){
     document.getElementById("error").textContent="Invalid password. Please try again.";
     return;
   }
+
   currentUser=user;
+
   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
   document.getElementById("accountName").textContent=user.name;
-  document.getElementById("avatar").innerHTML=`<img src="${PROFILE_IMAGE}" alt="Profile picture">`;
+
+  loadProfilePicture();
   loadAppearance();
+
   messageList.innerHTML="";
-  addBot(`Hello ${escapeHTML(user.name)}!<br><br>Welcome to VSL. I can help you check your loans, interest and applications.<br><br>What would you like to know?
+
+  addBot(`
+    Hello ${escapeHTML(user.name)}!
+    <br><br>
+    Welcome to VSL. I can help you check your loans, interest and applications.
+
     <div class="quick-options">
-      <button onclick="ask('Show my loans')">▤ &nbsp; My Loans</button>
-      <button onclick="ask('Show my interest')">％ &nbsp; Interest</button>
-      <button onclick="ask('I want to apply')">＋ &nbsp; Apply</button>
-      <button onclick="togglePanel('helpPanel')">ⓘ &nbsp; Help</button>
-    </div>`);
+
+      <button onclick="ask('Show my loans')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="3" width="16" height="18" rx="2"/>
+          <path d="M8 8h8M8 12h8M8 16h5"/>
+        </svg>
+        My Loans
+      </button>
+
+      <button onclick="ask('Show my interest')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 5L5 19M7 5h.01M17 19h.01"/>
+          <circle cx="7" cy="5" r="2"/>
+          <circle cx="17" cy="19" r="2"/>
+        </svg>
+        Interest
+      </button>
+
+      <button onclick="ask('I want to apply')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        Apply
+      </button>
+
+      <button onclick="openPremium()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 8l5 4 5-8 5 8 5-4-2 12H4L2 8z"/>
+        </svg>
+        Premium+
+      </button>
+
+    </div>
+  `);
 }
+
 function logout(){
   currentUser=null;
+
   document.getElementById("app").classList.add("hidden");
   document.getElementById("loginScreen").classList.remove("hidden");
   document.getElementById("passwordInput").value="";
   document.getElementById("error").textContent="";
+
   closePanels();
 }
 
-/* CHAT */
+/* =====================================
+   CHAT
+===================================== */
+
 function addUser(text){
   const row=document.createElement("div");
   row.className="message-row user";
-  row.innerHTML=`<div class="bubble"><span>${escapeHTML(text)}</span><span class="message-time">${timeNow()}</span></div>`;
-  messageList.appendChild(row);scrollBottom();
+
+  row.innerHTML=`
+    <div class="bubble">
+      <span>${escapeHTML(text)}</span>
+      <span class="message-time">${timeNow()}</span>
+    </div>
+  `;
+
+  messageList.appendChild(row);
+  scrollBottom();
 }
+
 function addBot(html){
   const row=document.createElement("div");
   row.className="message-row bot";
-  row.innerHTML=`<div class="bubble">${html}<span class="message-time">${timeNow()}</span></div>`;
-  messageList.appendChild(row);scrollBottom();
+
+  row.innerHTML=`
+    <div class="bubble">
+      ${html}
+      <span class="message-time">${timeNow()}</span>
+    </div>
+  `;
+
+  messageList.appendChild(row);
+  scrollBottom();
 }
+
 function showTyping(){
   removeTyping();
+
   const row=document.createElement("div");
-  row.className="message-row bot";row.id="typing";
-  row.innerHTML='<div class="typing"><i></i><i></i><i></i></div>';
-  messageList.appendChild(row);scrollBottom();
+  row.className="message-row bot";
+  row.id="typing";
+
+  row.innerHTML=`
+    <div class="typing">
+      <i></i><i></i><i></i>
+    </div>
+  `;
+
+  messageList.appendChild(row);
+  scrollBottom();
 }
-function removeTyping(){document.getElementById("typing")?.remove()}
+
+function removeTyping(){
+  document.getElementById("typing")?.remove();
+}
+
+/* =====================================
+   LOAN RESPONSES
+===================================== */
 
 function replyLoans(){
-  if(!currentUser.loans.length)return "You have no active loan records.";
+  if(!currentUser.loans.length){
+    return "You have no active loan records.";
+  }
+
   let html="<strong>Your loan details</strong>";
+
   currentUser.loans.forEach((loan,i)=>{
     const d=getLoanDetails(loan);
-    html+=`<div class="loan-card">
-      <div class="card-heading">Loan ${i+1} · ${money(loan.amount)}</div>
-      <div class="data-line"><span>Interest rate</span><b>${loan.interest}% / month</b></div>
-      <div class="data-line"><span>Date borrowed</span><b>${loan.takenDate}</b></div>
-      <div class="data-line"><span>Days passed</span><b>${d.days} days</b></div>
-      <div class="data-line"><span>Remaining interest</span><b>${money(d.remaining)}</b></div>
-      <div class="data-line"><span>Total amount</span><b>${money(d.total)}</b></div>
-    </div>`;
+
+    html+=`
+      <div class="loan-card">
+        <div class="card-heading">Loan ${i+1} · ${money(loan.amount)}</div>
+
+        <div class="data-line">
+          <span>Interest rate</span>
+          <b>${loan.interest}% / month</b>
+        </div>
+
+        <div class="data-line">
+          <span>Date borrowed</span>
+          <b>${loan.takenDate}</b>
+        </div>
+
+        <div class="data-line">
+          <span>Days passed</span>
+          <b>${d.days} days</b>
+        </div>
+
+        <div class="data-line">
+          <span>Remaining interest</span>
+          <b>${money(d.remaining)}</b>
+        </div>
+
+        <div class="data-line">
+          <span>Total amount</span>
+          <b>${money(d.total)}</b>
+        </div>
+      </div>
+    `;
   });
+
   const s=getSummary();
-  html+=`<div class="summary-card">
-    <div class="data-line"><span>Total principal</span><b>${money(s.principal)}</b></div>
-    <div class="data-line"><span>Total interest</span><b>${money(s.interest)}</b></div>
-    <div class="data-line"><span>Outstanding total</span><b>${money(s.total)}</b></div>
-  </div>`;
+
+  html+=`
+    <div class="summary-card">
+      <div class="data-line">
+        <span>Total principal</span>
+        <b>${money(s.principal)}</b>
+      </div>
+      <div class="data-line">
+        <span>Total interest</span>
+        <b>${money(s.interest)}</b>
+      </div>
+      <div class="data-line">
+        <span>Outstanding total</span>
+        <b>${money(s.total)}</b>
+      </div>
+    </div>
+  `;
+
   return html;
 }
+
 function replyInterest(){
-  if(!currentUser.loans.length)return "There are no active loan records.";
+  if(!currentUser.loans.length){
+    return "There are no active loan records.";
+  }
+
   let html="<strong>Your interest details</strong>";
+
   currentUser.loans.forEach((loan,i)=>{
     const d=getLoanDetails(loan);
-    html+=`<div class="loan-card">
-      <div class="card-heading">Loan ${i+1} · ${loan.interest}% per month</div>
-      <div class="data-line"><span>Principal</span><b>${money(loan.amount)}</b></div>
-      <div class="data-line"><span>Days counted</span><b>${d.days}</b></div>
-      <div class="data-line"><span>Calculated interest</span><b>${money(d.calculated)}</b></div>
-      <div class="data-line"><span>Interest paid</span><b>${money(d.paid)}</b></div>
-      <div class="data-line"><span>Remaining interest</span><b>${money(d.remaining)}</b></div>
-    </div>`;
+
+    html+=`
+      <div class="loan-card">
+        <div class="card-heading">Loan ${i+1} · ${loan.interest}% per month</div>
+
+        <div class="data-line">
+          <span>Principal</span>
+          <b>${money(loan.amount)}</b>
+        </div>
+
+        <div class="data-line">
+          <span>Days counted</span>
+          <b>${d.days}</b>
+        </div>
+
+        <div class="data-line">
+          <span>Calculated interest</span>
+          <b>${money(d.calculated)}</b>
+        </div>
+
+        <div class="data-line">
+          <span>Interest paid</span>
+          <b>${money(d.paid)}</b>
+        </div>
+
+        <div class="data-line">
+          <span>Remaining interest</span>
+          <b>${money(d.remaining)}</b>
+        </div>
+      </div>
+    `;
   });
-  return html+`<p class="small-note">Interest is calculated using the VSL account calculation formula.</p>`;
+
+  return html+`
+    <p class="small-note">
+      Interest is calculated using the VSL account calculation formula.
+    </p>
+  `;
 }
+
 function replyTotal(){
   const s=getSummary();
-  return `<strong>Your account summary</strong><div class="summary-card">
-    <div class="data-line"><span>Active loans</span><b>${currentUser.loans.length}</b></div>
-    <div class="data-line"><span>Principal amount</span><b>${money(s.principal)}</b></div>
-    <div class="data-line"><span>Remaining interest</span><b>${money(s.interest)}</b></div>
-    <div class="data-line"><span>Total outstanding</span><b>${money(s.total)}</b></div>
-  </div>`;
+
+  return `
+    <strong>Your account summary</strong>
+    <div class="summary-card">
+
+      <div class="data-line">
+        <span>Active loans</span>
+        <b>${currentUser.loans.length}</b>
+      </div>
+
+      <div class="data-line">
+        <span>Principal amount</span>
+        <b>${money(s.principal)}</b>
+      </div>
+
+      <div class="data-line">
+        <span>Remaining interest</span>
+        <b>${money(s.interest)}</b>
+      </div>
+
+      <div class="data-line">
+        <span>Total outstanding</span>
+        <b>${money(s.total)}</b>
+      </div>
+
+    </div>
+  `;
 }
+
 function replyApply(){
-  return `<strong>Apply for a loan</strong><p>Use the application form below to submit your request.</p>
-    <a class="action-link" href="${APPLY_FORM}" target="_blank" rel="noopener">Open application form ↗</a>
-    <p class="small-note">Your application will be reviewed by BS&MFI. Submission does not guarantee approval.</p>`;
+  const limit=isPremiumPlus()?"Above ₹50,000":"Up to ₹50,000";
+  const duration=isPremiumPlus()?"More than 4 months":"Up to 4 months";
+
+  return `
+    <strong>Apply for a loan</strong>
+
+    <p>Submit your application using the form below.</p>
+
+    <div class="summary-card">
+      <div class="data-line">
+        <span>Membership</span>
+        <b>${isPremiumPlus()?"Premium+":isPremium()?"Premium":"Standard"}</b>
+      </div>
+
+      <div class="data-line">
+        <span>Borrowing eligibility</span>
+        <b>${limit}</b>
+      </div>
+
+      <div class="data-line">
+        <span>Duration eligibility</span>
+        <b>${duration}</b>
+      </div>
+    </div>
+
+    <a class="action-link" href="${APPLY_FORM}" target="_blank" rel="noopener">
+      Open application form ↗
+    </a>
+
+    <p class="small-note">
+      Applications are subject to BS&MFI review and approval.
+      Membership benefits do not guarantee loan approval.
+    </p>
+  `;
 }
+
 function replyIssue(){
-  return `<strong>Report an issue</strong><p>You can report incorrect loan details, account problems or other concerns using the official form.</p>
-    <a class="action-link" href="${ISSUE_FORM}" target="_blank" rel="noopener">Open issue form ↗</a>`;
+  return `
+    <strong>Report an issue</strong>
+
+    <p>You can report incorrect loan details, account problems or other concerns using the official form.</p>
+
+    <a class="action-link" href="${ISSUE_FORM}" target="_blank" rel="noopener">
+      Open issue form ↗
+    </a>
+  `;
 }
+
+function replyAccount(){
+  return `
+    <strong>Your account details</strong>
+
+    <div class="summary-card">
+
+      <div class="data-line">
+        <span>Account holder</span>
+        <b>${escapeHTML(currentUser.name)}</b>
+      </div>
+
+      <div class="data-line">
+        <span>Status</span>
+        <b>Verified</b>
+      </div>
+
+      <div class="data-line">
+        <span>Active loans</span>
+        <b>${currentUser.loans.length}</b>
+      </div>
+
+      <div class="data-line">
+        <span>Membership</span>
+        <b>${isPremiumPlus()?"Premium+":isPremium()?"Premium":"Standard"}</b>
+      </div>
+
+    </div>
+  `;
+}
+
+/* =====================================
+   MESSAGE ROUTING
+===================================== */
+
 function getReply(message){
   const t=message.toLowerCase().trim();
-  if(/^(hi|hello|hey|hii)\b/.test(t))return `Hello ${escapeHTML(currentUser.name)}! How can I help you?`;
-  if(t.includes("help")||t.includes("options")||t.includes("what can you do"))return "You can ask me about your loans, interest, total amount or applications.";
-  if(t.includes("apply")||t.includes("application")||t.includes("take money")||t.includes("new loan"))return replyApply();
-  if(t.includes("issue")||t.includes("problem")||t.includes("complaint")||t.includes("wrong")||t.includes("report")||t.includes("mistake"))return replyIssue();
-  if(t.includes("interest")||t.includes("rate")||t.includes("percentage")||t.includes("paid"))return replyInterest();
-  if(t.includes("loan")||t.includes("borrow")||t.includes("record")||t.includes("principal"))return replyLoans();
-  if(t.includes("total")||t.includes("outstanding")||t.includes("balance")||t.includes("how much")||t.includes("amount"))return replyTotal();
-  if(t.includes("account")||t.includes("my name")||t.includes("who am i"))return `<strong>Your account details</strong><div class="summary-card">
-    <div class="data-line"><span>Account holder</span><b>${escapeHTML(currentUser.name)}</b></div>
-    <div class="data-line"><span>Status</span><b>Verified</b></div>
-    <div class="data-line"><span>Active loans</span><b>${currentUser.loans.length}</b></div>
-    <div class="data-line"><span>Membership</span><b>${currentUser.premium?"Premium":"Standard"}</b></div></div>`;
-  if(t.includes("thank"))return "You're welcome! Let me know if you need anything else.";
-  return "I couldn't understand that message.<br><br>Try asking me about your loans, interest, total amount or application.";
+
+  if(/^(hi|hello|hey|hii)\b/.test(t)){
+    return `Hello ${escapeHTML(currentUser.name)}! How can I help you?`;
+  }
+
+  if(t.includes("premium")||t.includes("membership")){
+    openPremium();
+    return "Here are the VSL Premium+ membership benefits.";
+  }
+
+  if(t.includes("help")||t.includes("options")||t.includes("what can you do")){
+    return "You can ask me about your loans, interest, total amount or applications.";
+  }
+
+  if(t.includes("apply")||t.includes("application")||t.includes("take money")||t.includes("new loan")){
+    return replyApply();
+  }
+
+  if(t.includes("issue")||t.includes("problem")||t.includes("complaint")||t.includes("wrong")||t.includes("report")||t.includes("mistake")){
+    return replyIssue();
+  }
+
+  if(t.includes("interest")||t.includes("rate")||t.includes("percentage")||t.includes("paid")){
+    return replyInterest();
+  }
+
+  if(t.includes("loan")||t.includes("borrow")||t.includes("record")||t.includes("principal")){
+    return replyLoans();
+  }
+
+  if(t.includes("total")||t.includes("outstanding")||t.includes("balance")||t.includes("how much")||t.includes("amount")){
+    return replyTotal();
+  }
+
+  if(t.includes("account")||t.includes("my name")||t.includes("who am i")){
+    return replyAccount();
+  }
+
+  if(t.includes("thank")){
+    return "You're welcome! Let me know if you need anything else.";
+  }
+
+  return `
+    I couldn't understand that message.
+    <br><br>
+    Try asking me about your loans, interest, total amount or application.
+  `;
 }
+
 function sendText(text){
   if(!currentUser||!text.trim())return;
-  addUser(text);showTyping();
-  setTimeout(()=>{removeTyping();addBot(getReply(text))},600);
+
+  addUser(text);
+  showTyping();
+
+  setTimeout(()=>{
+    removeTyping();
+    addBot(getReply(text));
+  },600);
 }
-function ask(text){closePanels();input.value="";sendText(text)}
+
+function ask(text){
+  closePanels();
+  input.value="";
+  sendText(text);
+}
+
 function sendMessage(){
   const text=input.value.trim();
+
   if(!text)return;
-  input.value="";closePanels();sendText(text);
+
+  input.value="";
+  closePanels();
+  sendText(text);
 }
+
 input.addEventListener("keydown",e=>{
-  if(e.key==="Enter"){e.preventDefault();sendMessage()}
+  if(e.key==="Enter"){
+    e.preventDefault();
+    sendMessage();
+  }
 });
+
 document.getElementById("passwordInput").addEventListener("keydown",e=>{
   if(e.key==="Enter")login();
 });
 
-/* PANELS */
+/* =====================================
+   PANELS
+===================================== */
+
 function togglePanel(id){
   const panel=document.getElementById(id);
   const wasOpen=!panel.classList.contains("hidden");
+
   closePanels();
+
   if(!wasOpen)panel.classList.remove("hidden");
 }
+
 function closePanels(){
-  ["helpPanel","issuePanel","appearancePanel"].forEach(id=>{
+  [
+    "helpPanel",
+    "issuePanel",
+    "appearancePanel",
+    "premiumPanel"
+  ].forEach(id=>{
     document.getElementById(id).classList.add("hidden");
   });
 }
 
-/* APPEARANCE SETTINGS */
-function appearanceKey(){return "vslAppearance_"+currentUser.id}
+/* =====================================
+   PREMIUM PANEL
+===================================== */
+
+function openPremium(){
+  if(!currentUser)return;
+
+  closePanels();
+
+  const status=document.getElementById("premiumStatus");
+
+  if(isPremiumPlus()){
+    status.textContent="Your membership: Premium+ · All Premium+ benefits active.";
+  }else if(isPremium()){
+    status.textContent="Your membership: Premium · Profile picture upload available. Upgrade to Premium+ for additional benefits.";
+  }else{
+    status.textContent="Your membership: Standard · Upgrade to Premium+ to access the benefits listed above.";
+  }
+
+  document.getElementById("premiumPanel").classList.remove("hidden");
+}
+
+/* =====================================
+   APPEARANCE SETTINGS
+===================================== */
+
+function appearanceKey(){
+  return "vslAppearance_"+currentUser.id;
+}
+
+function profileKey(){
+  return "vslProfile_"+currentUser.id;
+}
+
 function getAppearance(){
-  try{return JSON.parse(localStorage.getItem(appearanceKey())||"{}")}
-  catch(e){return {}}
+  try{
+    return JSON.parse(localStorage.getItem(appearanceKey())||"{}");
+  }catch(e){
+    return {};
+  }
 }
+
 function saveAppearance(data){
-  localStorage.setItem(appearanceKey(),JSON.stringify(data));
+  try{
+    localStorage.setItem(appearanceKey(),JSON.stringify(data));
+  }catch(e){
+    alert("Unable to save settings. Your browser storage may be full.");
+  }
 }
+
 function openAppearance(){
   if(!currentUser)return;
-  if(!currentUser.premium){
-    addBot("Chat appearance customisation is available for Premium accounts.");
+
+  if(!isPremiumPlus()){
+    addBot("Chat appearance customisation is available for Premium+ accounts. Open Premium to view the benefits.");
     return;
   }
+
   togglePanel("appearancePanel");
   loadAppearance();
 }
+
 function loadAppearance(){
   if(!currentUser)return;
+
   const s=getAppearance();
-  document.documentElement.style.setProperty("--background",s.background||"#090909");
-  document.documentElement.style.setProperty("--accent",s.accent||"#287cff");
-  document.getElementById("backgroundPicker").value=s.background||"#090909";
-  document.getElementById("accentPicker").value=s.accent||"#287cff";
+
+  const theme=s.theme||"dark";
+
+  document.documentElement.style.setProperty(
+    "--background",
+    s.background||themes[theme].background
+  );
+
+  document.documentElement.style.setProperty(
+    "--accent",
+    s.accent||DEFAULT_ACCENT
+  );
+
+  document.getElementById("backgroundPicker").value=s.background||themes[theme].background;
+  document.getElementById("accentPicker").value=s.accent||DEFAULT_ACCENT;
+
   document.getElementById("opacitySlider").value=s.opacity??45;
   document.getElementById("brightnessSlider").value=s.brightness??100;
   document.getElementById("blurSlider").value=s.blur??0;
+
   document.getElementById("opacityValue").textContent=(s.opacity??45)+"%";
   document.getElementById("brightnessValue").textContent=(s.brightness??100)+"%";
   document.getElementById("blurValue").textContent=(s.blur??0)+"px";
+
+  applyTheme(theme);
   applyPattern(s.pattern||"doodles",s.image||"");
   updatePatternButtons(s.pattern||"doodles");
   showBackgroundPreview(s.image||"");
 }
+
 function changeAppearance(type,value){
-  if(!currentUser?.premium)return;
+  if(!isPremiumPlus())return;
+
   const s=getAppearance();
+
   if(type==="background"){
     s.background=value;
     document.documentElement.style.setProperty("--background",value);
   }
+
   if(type==="accent"){
     s.accent=value;
     document.documentElement.style.setProperty("--accent",value);
   }
+
   saveAppearance(s);
 }
-function changePattern(pattern){
-  if(!currentUser?.premium)return;
+
+function changeTheme(theme){
+  if(!isPremiumPlus())return;
+
   const s=getAppearance();
-  s.pattern=pattern;
-  applyPattern(pattern,s.image||"");
+
+  s.theme=theme;
+
+  applyTheme(theme);
+
+  if(!s.background){
+    document.documentElement.style.setProperty(
+      "--background",
+      themes[theme].background
+    );
+
+    document.getElementById("backgroundPicker").value=themes[theme].background;
+  }
+
   saveAppearance(s);
-  updatePatternButtons(pattern);
 }
+
+/* =====================================
+   REPEATING PATTERN FIX
+===================================== */
+
+function changePattern(pattern){
+  if(!isPremiumPlus())return;
+
+  const s=getAppearance();
+
+  s.pattern=pattern;
+  delete s.image;
+
+  saveAppearance(s);
+
+  applyPattern(pattern,"");
+  updatePatternButtons(pattern);
+  showBackgroundPreview("");
+}
+
 function applyPattern(pattern,image=""){
   const s=getAppearance();
+
   const chat=document.getElementById("messages");
-  const imageLayer=image?`url("${image}")`:patterns[pattern]||patterns.doodles;
-  chat.style.setProperty("--chat-image",imageLayer);
-  chat.style.setProperty("--chat-pattern-opacity",String((s.opacity??45)/100));
-  chat.style.setProperty("--chat-brightness",String((s.brightness??100)/100));
-  chat.style.setProperty("--chat-blur",(s.blur??0)+"px");
-  chat.style.backgroundSize= image?"cover":
-    (pattern==="stars"||pattern==="bubbles"||pattern==="leaves"?"45px 45px":
-    pattern==="geometry"||pattern==="circuits"?"28px 28px":
-    pattern==="crosshatch"?"auto":"180px 180px");
+  const patternData=patterns[pattern]||patterns.doodles;
+
+  /*
+    Pattern and wallpaper use separate sizing rules.
+    Patterns repeat across the complete chat area.
+    Uploaded wallpapers use cover and do not repeat.
+  */
+
+  if(image){
+    chat.style.setProperty("--chat-image",`url("${image}")`);
+    chat.style.setProperty("--chat-pattern-size","cover");
+  }else{
+    chat.style.setProperty("--chat-image",patternData.image);
+    chat.style.setProperty("--chat-pattern-size",patternData.size);
+  }
+
+  chat.style.setProperty(
+    "--chat-pattern-opacity",
+    String((s.opacity??45)/100)
+  );
+
+  chat.style.setProperty(
+    "--chat-brightness",
+    String((s.brightness??100)/100)
+  );
+
+  chat.style.setProperty(
+    "--chat-blur",
+    (s.blur??0)+"px"
+  );
 }
+
 function updatePatternButtons(selected){
-  document.querySelectorAll("[data-pattern]").forEach(b=>{
-    b.classList.toggle("selected",b.dataset.pattern===selected);
+  document.querySelectorAll("[data-pattern]").forEach(button=>{
+    button.classList.toggle(
+      "selected",
+      button.dataset.pattern===selected
+    );
   });
 }
+
 function changeOpacity(value){
-  const s=getAppearance();s.opacity=Number(value);saveAppearance(s);
+  if(!isPremiumPlus())return;
+
+  const s=getAppearance();
+
+  s.opacity=Number(value);
+
+  saveAppearance(s);
+
   document.getElementById("opacityValue").textContent=value+"%";
-  applyPattern(s.pattern||"doodles",s.image||"");
-}
-function changeBrightness(value){
-  const s=getAppearance();s.brightness=Number(value);saveAppearance(s);
-  document.getElementById("brightnessValue").textContent=value+"%";
-  applyPattern(s.pattern||"doodles",s.image||"");
-}
-function changeBlur(value){
-  const s=getAppearance();s.blur=Number(value);saveAppearance(s);
-  document.getElementById("blurValue").textContent=value+"px";
+
   applyPattern(s.pattern||"doodles",s.image||"");
 }
 
-/* UPLOAD CUSTOM BACKGROUND */
+function changeBrightness(value){
+  if(!isPremiumPlus())return;
+
+  const s=getAppearance();
+
+  s.brightness=Number(value);
+
+  saveAppearance(s);
+
+  document.getElementById("brightnessValue").textContent=value+"%";
+
+  applyPattern(s.pattern||"doodles",s.image||"");
+}
+
+function changeBlur(value){
+  if(!isPremiumPlus())return;
+
+  const s=getAppearance();
+
+  s.blur=Number(value);
+
+  saveAppearance(s);
+
+  document.getElementById("blurValue").textContent=value+"px";
+
+  applyPattern(s.pattern||"doodles",s.image||"");
+}
+
+/* =====================================
+   CUSTOM WALLPAPER UPLOAD
+===================================== */
+
 document.getElementById("backgroundFile").addEventListener("change",function(e){
-  if(!currentUser?.premium)return;
+  if(!isPremiumPlus())return;
+
   const file=e.target.files[0];
+
   if(!file)return;
 
   const allowed=["image/jpeg","image/png","image/webp"];
+
   if(!allowed.includes(file.type)){
     alert("Please upload a JPG, PNG or WEBP image.");
     this.value="";
     return;
   }
+
   if(file.size>5*1024*1024){
     alert("Please choose an image smaller than 5 MB.");
     this.value="";
@@ -899,21 +2195,29 @@ document.getElementById("backgroundFile").addEventListener("change",function(e){
   }
 
   const reader=new FileReader();
+
   reader.onload=()=>{
     const s=getAppearance();
+
     s.image=reader.result;
     s.pattern="none";
+
     saveAppearance(s);
+
     applyPattern("none",s.image);
     updatePatternButtons("none");
     showBackgroundPreview(s.image);
   };
+
   reader.readAsDataURL(file);
+
   this.value="";
 });
+
 function showBackgroundPreview(image){
   const preview=document.getElementById("backgroundPreview");
   const remove=document.getElementById("removeBackground");
+
   if(image){
     preview.src=image;
     preview.style.display="block";
@@ -924,18 +2228,133 @@ function showBackgroundPreview(image){
     remove.classList.add("hidden");
   }
 }
+
 function removeCustomBackground(){
+  if(!isPremiumPlus())return;
+
   const s=getAppearance();
+
   delete s.image;
+
+  s.pattern=s.pattern||"doodles";
+
   saveAppearance(s);
-  applyPattern(s.pattern||"doodles","");
+
+  applyPattern(s.pattern,"");
   showBackgroundPreview("");
 }
+
 function resetAppearance(){
-  if(!currentUser?.premium)return;
+  if(!isPremiumPlus())return;
+
   localStorage.removeItem(appearanceKey());
+
   loadAppearance();
 }
+
+/* =====================================
+   PROFILE PICTURE
+===================================== */
+
+function loadProfilePicture(){
+  if(!currentUser)return;
+
+  const avatar=document.getElementById("avatar");
+
+  const saved=localStorage.getItem(profileKey());
+
+  if(saved){
+    avatar.innerHTML=`<img src="${saved}" alt="Profile picture">`;
+  }else{
+    avatar.innerHTML=`
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+      </svg>
+    `;
+  }
+}
+
+function openProfileUpload(){
+  if(!isPremium())return;
+
+  document.getElementById("profileFile").click();
+}
+
+document.getElementById("profileFile").addEventListener("change",function(e){
+  if(!isPremium())return;
+
+  const file=e.target.files[0];
+
+  if(!file)return;
+
+  const allowed=["image/jpeg","image/png","image/webp"];
+
+  if(!allowed.includes(file.type)){
+    alert("Please upload a JPG, PNG or WEBP image.");
+    this.value="";
+    return;
+  }
+
+  if(file.size>5*1024*1024){
+    alert("Please choose an image smaller than 5 MB.");
+    this.value="";
+    return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+    try{
+      localStorage.setItem(profileKey(),reader.result);
+      loadProfilePicture();
+      alert("Profile picture updated.");
+    }catch(e){
+      alert("Unable to save this image. Try a smaller picture.");
+    }
+  };
+
+  reader.readAsDataURL(file);
+
+  this.value="";
+});
+
+/* =====================================
+   PROFILE UPLOAD BUTTON
+===================================== */
+
+function addProfileUploadOption(){
+  if(!isPremium())return;
+
+  const avatar=document.getElementById("avatar");
+
+  const existing=document.getElementById("profileUploadOption");
+
+  if(existing)return;
+
+  const button=document.createElement("button");
+
+  button.id="profileUploadOption";
+  button.className="hidden";
+  button.type="button";
+  button.onclick=openProfileUpload;
+
+  document.getElementById("app").appendChild(button);
+}
+
+/* =====================================
+   INITIALISATION
+===================================== */
+
+const profileInput=document.createElement("input");
+
+profileInput.type="file";
+profileInput.id="profileFile";
+profileInput.accept="image/png,image/jpeg,image/webp";
+
+document.body.appendChild(profileInput);
+
 </script>
+
 </body>
 </html>
