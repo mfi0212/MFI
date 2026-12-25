@@ -446,19 +446,14 @@ display: flex;
 /* COMPOSER */
 
 .composer-area{
-    padding: 0;
     z-index: 50;
-    background: transparent;
-    backdrop-filter: blur(5px);
-    border-radius: 99px;
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
-    bottom: 10px;
-    width: 96%;
-    left: 50%;
-    transform: translate(-50%, 0);
+    width: 100%;
+    padding: 5px;
+    background: rgb(139 139 139 / 11%);
+    backdrop-filter: blur(6px);
 }
 
 .composer{
@@ -499,11 +494,12 @@ flex: 1;
     min-width: 0;
     height: 35px;
     background: var(--incoming);
-    border: 1px solid rgba(255, 255, 255, .07);
     border-radius: 25px;
     padding: 0 3px 0 15px;
     display: flex;
     align-items: center;
+    border-top: solid 0.5px #8282824f;
+    border-bottom: solid 0.5px #8282824f;
 }
 
 #messageInput{
