@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#090909">
-<title>VSL | BS&MFI</title>
+<title>STL | BS&MFI</title>
 <link rel="icon" href="https://mfi0212.github.io/MFI/mfi.aura.logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -142,14 +142,20 @@ svg{display:block}
 }
 
 .header{
-       min-height: 50px;
+        min-height: 50px;
     display: flex;
     align-items: center;
-    padding: 15px 5px 10px;
+    padding: 5px;
     background: var(--header);
     backdrop-filter: blur(24px);
     z-index: 4;
     justify-content: space-between;
+    border-radius: 999px;
+    position: relative;
+    top: 10px;
+    width: 96%;
+    left: 50%;
+    transform: translate(-50%, 0);
 }
 
 .back-button{
@@ -979,7 +985,7 @@ display: flex;
 
 <section id="loginScreen">
   <div class="login-card">
-    <img class="login-logo" src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png" alt="VSL">
+    <img class="login-logo" src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png" alt="STL">
     <h1>Welcome to STL</h1>
     <p>Powered by BS&MFI</p>
     <input id="passwordInput" type="text" placeholder="Enter password" autocomplete="current-password">
@@ -1080,7 +1086,7 @@ display: flex;
         </svg>
       </div>
       <h2>Premium+</h2>
-      <p>More borrowing flexibility and a personalised VSL experience.</p>
+      <p>More borrowing flexibility and a personalised STL experience.</p>
     </div>
 
     <div class="benefit-list">
@@ -1321,7 +1327,7 @@ display: flex;
     </div>
 
     <p class="issue-description">
-      Personalise your VSL account with your own profile picture. Available to active Premium members.
+      Personalise your STL account with your own profile picture. Available to active Premium members.
     </p>
 
     <div class="profile-upload-card">
@@ -1587,7 +1593,7 @@ function login(){
   addBot(`
     Hello ${escapeHTML(user.name)}!
     <br><br>
-    Welcome to VSL. I can help you check your loans, interest and applications.
+    Welcome to STL. I can help you check your loans, interest and applications.
     <div class="quick-options">
       <button onclick="ask('Show my loans')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
@@ -1741,7 +1747,7 @@ function replyInterest(){
     `;
   });
 
-  return html+'<p class="small-note">Interest is calculated using the VSL account calculation formula.</p>';
+  return html+'<p class="small-note">Interest is calculated using the STL account calculation formula.</p>';
 }
 
 function replyTotal(){
@@ -1810,7 +1816,7 @@ function replyAccount(){
 function replyPremium(){
   openPremium();
   return `
-    <strong>VSL Premium+</strong>
+    <strong>STL Premium+</strong>
     <p>Explore the Premium+ membership benefits in the membership panel.</p>
   `;
 }
