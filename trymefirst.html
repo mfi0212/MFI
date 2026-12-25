@@ -23,7 +23,7 @@
   --background:#090909;
   --header:rgba(30,30,30,.94);
   --panel:rgba(35,35,35,.97);
-  --incoming:#292929;
+  --incoming:#81818112;
   --outgoing:#174f96;
   --text:#f7f7f7;
   --muted:#929292;
@@ -141,19 +141,19 @@ svg{display:block}
   background:var(--background);
 }
 
-.header{
-min-height: 50px;
+.header {
+    min-height: 50px;
     display: flex;
     align-items: center;
     padding: 5px;
-    background: var(--header);
-    backdrop-filter: blur(10px);
+    background: rgb(139 139 139 / 11%);
+    backdrop-filter: blur(5px);
     z-index: 4;
     justify-content: space-between;
     border-radius: 0;
     position: relative;
-    top: 10px;
-    width: 96%;
+    top: -0;
+    width: 100%;
     left: 50%;
     transform: translate(-50%, 0);
 }
@@ -448,11 +448,9 @@ display: flex;
 .composer-area{
     padding: 0;
     z-index: 50;
-    background: var(--incoming);
+    background: transparent;
     backdrop-filter: blur(5px);
     border-radius: 99px;
-        border-top: solid 0.5px #8282824f;
-    border-bottom: solid 0.5px #8282824f;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -470,8 +468,8 @@ display: flex;
 }
 
 .tool-button{
- width: 38px;
-    height: 38px;
+    width: 35px;
+    height: 35px;
     display: flex;
     border: 0;
     color: #aeb0b4;
@@ -497,10 +495,10 @@ display: flex;
 }
 
 .input-shell{
- flex: 1;
+flex: 1;
     min-width: 0;
-    min-height: 35px;
-    background: var(--input-bg);
+    height: 35px;
+    background: var(--incoming);
     border: 1px solid rgba(255, 255, 255, .07);
     border-radius: 25px;
     padding: 0 3px 0 15px;
@@ -2094,7 +2092,7 @@ function applyDefaultAppearance(){
   root.style.setProperty("--header","transparent");
   root.style.setProperty("--panel","rgba(35,35,35,.97)");
   root.style.setProperty("--incoming","rgb(31 31 31 / 76%)");
-  root.style.setProperty("--outgoing","#174f96");
+  root.style.setProperty("--outgoing","#81818112");
   root.style.setProperty("--text","#f7f7f7");
   root.style.setProperty("--muted","#929292");
   root.style.setProperty("--composer","rgba(31,31,31,.96)");
@@ -2147,7 +2145,7 @@ function applyThemeStyles(theme,customBackground,accent){
     light?"rgba(255,255,255,.98)":"rgba(35,35,35,.97)");
 
   root.style.setProperty("--incoming",
-    light?"#e8eaf0":"#292929");
+    light?"#e8eaf0":"#81818112");
 
   root.style.setProperty("--outgoing",
     light?"#287cff":"#174f96");
