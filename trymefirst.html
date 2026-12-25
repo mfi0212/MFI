@@ -142,15 +142,15 @@ svg{display:block}
 }
 
 .header{
-        min-height: 50px;
+min-height: 50px;
     display: flex;
     align-items: center;
     padding: 5px;
     background: var(--header);
-    backdrop-filter: blur(24px);
+    backdrop-filter: blur(10px);
     z-index: 4;
     justify-content: space-between;
-    border-radius: 999px;
+    border-radius: 0;
     position: relative;
     top: 10px;
     width: 96%;
@@ -171,8 +171,8 @@ display: flex;
     background: var(--incoming);
     backdrop-filter: blur(5px);
     border-radius: 99px;
-    border-left: solid 0.5px #8282824f;
-    border-right: solid 0.5px #8282824f;
+        border-top: solid 0.5px #8282824f;
+    border-bottom: solid 0.5px #8282824f;
     height: 35px;
 }
 
@@ -183,8 +183,8 @@ display: flex;
     background: var(--incoming);
     backdrop-filter: blur(5px);
     border-radius: 99px;
-    border-left: solid 0.5px #8282824f;
-    border-right: solid 0.5px #8282824f;
+        border-top: solid 0.5px #8282824f;
+    border-bottom: solid 0.5px #8282824f;
     padding: 0 15px;
     height: 35px;}
 
@@ -230,8 +230,8 @@ display: flex;
     cursor: pointer;
     text-align: center;
     background: var(--incoming);
-    border-left: solid 0.5px #8282824f;
-    border-right: solid 0.5px #8282824f;
+        border-top: solid 0.5px #8282824f;
+    border-bottom: solid 0.5px #8282824f;
 }
 
 .avatar img{
@@ -451,8 +451,8 @@ display: flex;
     background: var(--incoming);
     backdrop-filter: blur(5px);
     border-radius: 99px;
-    border-left: solid 0.5px #8282824f;
-    border-right: solid 0.5px #8282824f;
+        border-top: solid 0.5px #8282824f;
+    border-bottom: solid 0.5px #8282824f;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -470,16 +470,19 @@ display: flex;
 }
 
 .tool-button{
-  flex:0 0 34px;
-  width:34px;
-  height:38px;
-  display:grid;
-  place-items:center;
-  background:transparent;
-  border:0;
-  color:#aeb0b4;
-  padding:0;
-  border-radius:50%;
+ width: 38px;
+    height: 38px;
+    display: flex;
+    border: 0;
+    color: #aeb0b4;
+    padding: 0;
+    background: var(--incoming);
+    backdrop-filter: blur(5px);
+    border-radius: 99px;
+    border-top: solid 0.5px #8282824f;
+    border-bottom: solid 0.5px #8282824f;
+    align-items: center;
+    justify-content: center;
 }
 
 .tool-button:active{
@@ -550,19 +553,20 @@ position: absolute;
     bottom: 65px;
     left: 10px;
     right: 10px;
-    background: var(--panel);
-    border: 1px solid var(--stroke);
-    border-radius: 20px;
+    background: var(--incoming);
+    border: none;
+    border-radius: 25px;
     padding: 10px;
     z-index: 8;
     color: var(--text);
-    box-shadow: 0 10px 40px #0009;
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(3px);
     animation: panelIn .18s ease-out;
     max-height: 50%;
     overflow-y: auto;
     scrollbar-width: none;
     box-shadow: 0 0 0 1000em #00000078;
+    border-top: solid 0.5px #8282824f;
+    border-bottom: solid 0.5px #8282824f;
 }
 
 @keyframes panelIn{
@@ -608,12 +612,16 @@ position: absolute;
 }
 
 .help-list button,.pattern-button{
-  border:1px solid #454545;
-  background:#303030;
-  color:#eee;
-  border-radius:20px;
-  padding:9px 12px;
-  font-size:11px;
+  background: #82828242;
+    color: #eee;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 13px;
+    border: none;
+    border-top: solid 0.5px #8282824f;
+    border-bottom: solid 0.5px #8282824f;
+    border-left: solid 2px var(--accent);
+    backdrop-filter: blur(5px);
 }
 
 .issue-description{
@@ -2083,14 +2091,14 @@ function applyDefaultAppearance(){
 
   root.style.setProperty("--accent","#287cff");
   root.style.setProperty("--background","#090909");
-  root.style.setProperty("--header","rgba(30,30,30,.94)");
+  root.style.setProperty("--header","transparent");
   root.style.setProperty("--panel","rgba(35,35,35,.97)");
-  root.style.setProperty("--incoming","#292929");
+  root.style.setProperty("--incoming","rgb(31 31 31 / 76%)");
   root.style.setProperty("--outgoing","#174f96");
   root.style.setProperty("--text","#f7f7f7");
   root.style.setProperty("--muted","#929292");
   root.style.setProperty("--composer","rgba(31,31,31,.96)");
-  root.style.setProperty("--input-bg","#090909");
+  root.style.setProperty("--input-bg","rgb(31 31 31 / 76%)");
 
   applyPattern("none","");
   showBackgroundPreview("");
