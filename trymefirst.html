@@ -170,7 +170,7 @@ svg{display:block}
 
 .back-button svg{stroke-width:1}
 
-.profile-center{    text-align: center;
+.profile-center{ 
     text-align: center;
     min-width: 0;
     padding: 0 20px;
@@ -179,7 +179,12 @@ svg{display:block}
     border: 1px solid rgba(255, 255, 255, .13);
     box-shadow: 0 12px 36px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .09);
     backdrop-filter: blur(5px);
-    border-radius: 999px;}
+    border-radius: 999px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
 
 .profile-center strong{
   display:block;
@@ -196,7 +201,6 @@ svg{display:block}
     align-items: center;
     gap: 5px;
     font-size: 12px;
-    margin-top: 4px;
     color: var(--accent);
 }
 button.issue-option {
