@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#090909">
-<title>STL | BS&MFI</title>
+<title>VSL | BS&MFI</title>
 <link rel="icon" href="https://mfi0212.github.io/MFI/mfi.aura.logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -23,7 +23,7 @@
   --background:#090909;
   --header:rgba(30,30,30,.94);
   --panel:rgba(35,35,35,.97);
-  --incoming:#81818133;
+  --incoming:#292929;
   --outgoing:#174f96;
   --text:#f7f7f7;
   --muted:#929292;
@@ -141,52 +141,34 @@ svg{display:block}
   background:var(--background);
 }
 
-.header {
-min-height: 50px;
-    display: flex;
+.header{
+     min-height: 50px;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
     align-items: center;
-    padding: 10px 10px 0;
-    background: linear-gradient(180deg, black 65%, transparent);
+    padding: 5px 5px 0;
+    background: var(--header);
+    backdrop-filter: blur(24px);
     z-index: 4;
-    justify-content: space-between;
-    border-radius: 0;
-    position: relative;
-    top: -0;
-    width: 100%;
-    left: 50%;
-    transform: translate(-50%, 0);
-    margin-bottom: -15px;
+    border-bottom: solid 0.5px #8282822e;
 }
 
 .back-button{
-display: flex;
-    align-items: center;
-    gap: 0;
-    border: 0;
-    color: var(--accent);
-    font-size: 15px;
-    font-weight: 500;
-    padding: 8px;
-    width: max-content;
-    background: var(--incoming);
-    backdrop-filter: blur(5px);
-    border-radius: 99px;
-        border-top: solid 0.5px #8282824f;
-    border-bottom: solid 0.5px #8282824f;
-    height: 35px;
+  display:flex;
+  align-items:center;
+  gap:3px;
+  border:0;
+  background:none;
+  color:var(--accent);
+  font-size:15px;
+  font-weight:500;
+  padding:8px 0;
+  width:max-content;
 }
 
 .back-button svg{width:22px;height:22px;stroke-width:2.5}
 
-.profile-center{text-align: center;
-    width: fit-content;
-    background: var(--incoming);
-    backdrop-filter: blur(5px);
-    border-radius: 99px;
-        border-top: solid 0.5px #8282824f;
-    border-bottom: solid 0.5px #8282824f;
-    padding: 0 15px;
-    height: 35px;}
+.profile-center{text-align:center;min-width:0}
 
 .profile-center strong{
   display:block;
@@ -203,9 +185,23 @@ display: flex;
     align-items: center;
     gap: 5px;
     font-size: 12px;
+    margin-top: 4px;
     color: var(--accent);
 }
-
+button.issue-option {
+    background: transparent;
+    color: var(--accent);
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px;
+}
+button.issue-option svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.8;
+}
 .online-dot{
   width:6px;
   height:6px;
@@ -221,17 +217,15 @@ display: flex;
 }
 
 .avatar{
-  width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    text-align: center;
-    background: var(--incoming);
-        border-top: solid 0.5px #8282824f;
-    border-bottom: solid 0.5px #8282824f;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--accent);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  cursor:pointer;
 }
 
 .avatar img{
@@ -286,15 +280,18 @@ display: flex;
 }
 
 .date-label{
-  width:max-content;
-  margin:2px auto 24px;
-  padding:6px 12px;
-  border-radius:20px;
-  background:rgba(70,70,70,.65);
-  color:#e1e1e1;
-  font-size:11px;
-  font-weight:600;
-  backdrop-filter:blur(10px);
+width: max-content;
+    margin: 0px auto 15px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(70, 70, 70, .65);
+    color: #e1e1e1;
+    font-size: 11px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0px;
+    z-index: 1000;
 }
 
 .message-row{
@@ -320,7 +317,6 @@ display: flex;
 .bot .bubble{
   background:var(--incoming);
   border-bottom-left-radius:5px;
-  color:#f5f5f5;
 }
 
 .user .bubble {
@@ -328,7 +324,13 @@ display: flex;
     border-bottom-right-radius: 5px;
     color: #fff;
 }
-
+.user .bubble .message-time {
+    text-decoration: none;
+}
+.user .bubble span {
+   text-decoration: 1.5px underline;
+    text-underline-position: from-font;
+}
 .bubble p{margin:0 0 8px;display: none;}
 .bubble p:last-child{margin-bottom:0}
 
@@ -379,15 +381,14 @@ display: flex;
  display: flex;
     align-items: center;
     gap: 10px;
-    background: #82828261;
     color: #fff;
     border: 0;
-    padding: 8px;
+    padding: 10px;
     font-size: 14px;
     font-weight: 400;
     border-radius: 5px;
-    text-align: center;
-    justify-content: center;
+    border-left: solid 3px var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .quick-options svg{
@@ -397,23 +398,22 @@ display: flex;
 }
 
 .loan-card,.summary-card{
-     background: rgba(0, 0, 0, .25);
-    border: 1px solid rgba(255, 255, 255, .1);
-    border-radius: 12px;
+       background: rgb(0 0 0 / 38%);
+    border-radius: 10px;
     padding: 10px;
     margin-top: 10px;
 }
 .card-heading{
-  font-weight:650;
-  font-size:12px;
-  margin-bottom:7px;
+  font-weight: 650;
+    font-size: 16px;
+    margin-bottom: 7px;
 }
 
 .data-line{
-  display: flex;
+ display: flex;
     justify-content: space-between;
     gap: 35px;
-    padding: 10px;
+    padding: 5px;
     border-bottom: 1px solid rgba(255, 255, 255, .09);
     font-size: 14px;
   }
@@ -446,14 +446,10 @@ display: flex;
 /* COMPOSER */
 
 .composer-area{
+       padding: 5px 5px 15px 5px;
+    background: var(--composer);
+    backdrop-filter: blur(24px);
     z-index: 50;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding: 5px;
-    background: linear-gradient(0deg, black 75%, transparent);
-    margin-top: -15px;
 }
 
 .composer{
@@ -463,19 +459,16 @@ display: flex;
 }
 
 .tool-button{
-    width: 35px;
-    height: 35px;
-    display: flex;
-    border: 0;
-    color: #aeb0b4;
-    padding: 0;
-    background: var(--incoming);
-    backdrop-filter: blur(5px);
-    border-radius: 99px;
-    border-top: solid 0.5px #8282824f;
-    border-bottom: solid 0.5px #8282824f;
-    align-items: center;
-    justify-content: center;
+  flex:0 0 34px;
+  width:34px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  background:transparent;
+  border:0;
+  color:#aeb0b4;
+  padding:0;
+  border-radius:50%;
 }
 
 .tool-button:active{
@@ -490,16 +483,15 @@ display: flex;
 }
 
 .input-shell{
-flex: 1;
+ flex: 1;
     min-width: 0;
-    height: 35px;
-    background: var(--incoming);
+    min-height: 35px;
+    background: var(--input-bg);
+    border: 1px solid rgba(255, 255, 255, .07);
     border-radius: 25px;
     padding: 0 3px 0 15px;
     display: flex;
     align-items: center;
-    border-top: solid 0.5px #8282824f;
-    border-bottom: solid 0.5px #8282824f;
 }
 
 #messageInput{
@@ -547,20 +539,19 @@ position: absolute;
     bottom: 65px;
     left: 10px;
     right: 10px;
-    background: var(--incoming);
-    border: none;
-    border-radius: 25px;
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: 20px;
     padding: 10px;
     z-index: 8;
     color: var(--text);
-    backdrop-filter: blur(3px);
+    box-shadow: 0 10px 40px #0009;
+    backdrop-filter: blur(20px);
     animation: panelIn .18s ease-out;
     max-height: 50%;
     overflow-y: auto;
     scrollbar-width: none;
     box-shadow: 0 0 0 1000em #00000078;
-    border-top: solid 0.5px #8282824f;
-    border-bottom: solid 0.5px #8282824f;
 }
 
 @keyframes panelIn{
@@ -606,16 +597,12 @@ position: absolute;
 }
 
 .help-list button,.pattern-button{
-  background: #82828242;
-    color: #eee;
-    border-radius: 6px;
-    padding: 10px;
-    font-size: 13px;
-    border: none;
-    border-top: solid 0.5px #8282824f;
-    border-bottom: solid 0.5px #8282824f;
-    border-left: solid 2px var(--accent);
-    backdrop-filter: blur(5px);
+  border:1px solid #454545;
+  background:#303030;
+  color:#eee;
+  border-radius:20px;
+  padding:9px 12px;
+  font-size:11px;
 }
 
 .issue-description{
@@ -987,7 +974,7 @@ display: flex;
 
 <section id="loginScreen">
   <div class="login-card">
-    <img class="login-logo" src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png" alt="STL">
+    <img class="login-logo" src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png" alt="VSL">
     <h1>Welcome to STL</h1>
     <p>Powered by BS&MFI</p>
     <input id="passwordInput" type="text" placeholder="Enter password" autocomplete="current-password">
@@ -1018,7 +1005,19 @@ display: flex;
       </div>
     </div>
   </header>
-
+  <div style="background: var(--composer);
+    backdrop-filter: blur(24px);
+    z-index: 10;
+    border-bottom: solid 0.5px #8282822e;">
+    <button class="issue-option" onclick="togglePanel('issuePanel')" aria-label="Issue">
+      <span></span>
+      I have an issue here
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+          <path d="M12 8v5M12 16h.01"/>
+        </svg>
+      </button>
+  </div>
   <section id="messages">
     <div class="date-label" id="todayLabel">Today</div>
     <div id="messageList"></div>
@@ -1037,13 +1036,13 @@ display: flex;
     </div>
 
     <div class="help-list">
-      <button onclick="ask('Show my loans')">My Loans</button>
-      <button onclick="ask('Show my interest')">Interest</button>
-      <button onclick="ask('What is my total amount?')">Total Amount</button>
-      <button onclick="ask('Show my interest rate')">Interest Rate</button>
-      <button onclick="ask('I want to apply')">Apply</button>
-      <button onclick="ask('Show my account details')">My Account</button>
-      <button onclick="ask('Show Premium+ benefits')">Premium+</button>
+      <button onclick="ask('/loans')">My Loans</button>
+      <button onclick="ask('/interest')">Interest</button>
+      <button onclick="ask('/totalamount')">Total Amount</button>
+      <button onclick="ask('/interest')">Interest Rate</button>
+      <button onclick="ask('/apply')">Apply</button>
+      <button onclick="ask('/mydetails')">My Account</button>
+      <button onclick="ask('/premium+')">Premium+</button>
     </div>
   </div>
 
@@ -1088,7 +1087,7 @@ display: flex;
         </svg>
       </div>
       <h2>Premium+</h2>
-      <p>More borrowing flexibility and a personalised STL experience.</p>
+      <p>More borrowing flexibility and a personalised VSL experience.</p>
     </div>
 
     <div class="benefit-list">
@@ -1226,7 +1225,7 @@ display: flex;
       <input type="color" id="accentPicker" value="#287cff" oninput="changeAppearance('accent',this.value)">
     </div>
 
-    <div class="appearance-section">
+    <div class="appearance-section" style="    display: contents;">
       <label>Chat wallpaper</label>
       <div class="upload-area">
         <div class="upload-info">
@@ -1329,7 +1328,7 @@ display: flex;
     </div>
 
     <p class="issue-description">
-      Personalise your STL account with your own profile picture. Available to active Premium members.
+      Personalise your VSL account with your own profile picture. Available to active Premium members.
     </p>
 
     <div class="profile-upload-card">
@@ -1371,13 +1370,6 @@ display: flex;
       </button>
 
       </div>
-
-      <button class="tool-button" onclick="togglePanel('issuePanel')" aria-label="Issue">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
-          <path d="M12 8v5M12 16h.01"/>
-        </svg>
-      </button>
 
       <button class="tool-button" onclick="openAppearance()" aria-label="Appearance">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1595,17 +1587,17 @@ function login(){
   addBot(`
     Hello ${escapeHTML(user.name)}!
     <br><br>
-    Welcome to STL. I can help you check your loans, interest and applications.
+    Welcome to VSL. I can help you check your loans, interest and applications.
     <div class="quick-options">
-      <button onclick="ask('Show my loans')">
+      <button onclick="ask('/loans')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
         My Loans
       </button>
-      <button onclick="ask('Show my interest')">
+      <button onclick="ask('/interest')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 5 5 19M7 5h.01M17 19h.01"/><circle cx="7" cy="5" r="2"/><circle cx="17" cy="19" r="2"/></svg>
         Interest
       </button>
-      <button onclick="ask('I want to apply')">
+      <button onclick="ask('/apply')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
         Apply
       </button>
@@ -1749,7 +1741,7 @@ function replyInterest(){
     `;
   });
 
-  return html+'<p class="small-note">Interest is calculated using the STL account calculation formula.</p>';
+  return html+'<p class="small-note">Interest is calculated using the VSL account calculation formula.</p>';
 }
 
 function replyTotal(){
@@ -1772,12 +1764,12 @@ function replyApply(){
   const premiumPlus=isPremiumPlus();
 
   const limit=premiumPlus
-    ?"Above ₹50,000 (subject to approval)"
+    ?"Above ₹50,000"
     :"Up to ₹50,000";
 
   const duration=premiumPlus
-    ?"More than 4 months available (subject to approval)"
-    :"Up to 4 months";
+    ?"Borrow More than 5 months"
+    :"Up to 5 months";
 
   return `
     <strong>Apply for a loan</strong>
@@ -1818,7 +1810,7 @@ function replyAccount(){
 function replyPremium(){
   openPremium();
   return `
-    <strong>STL Premium+</strong>
+    <strong>VSL Premium+</strong>
     <p>Explore the Premium+ membership benefits in the membership panel.</p>
   `;
 }
@@ -2085,14 +2077,14 @@ function applyDefaultAppearance(){
 
   root.style.setProperty("--accent","#287cff");
   root.style.setProperty("--background","#090909");
-  root.style.setProperty("--header","transparent");
+  root.style.setProperty("--header","rgba(30,30,30,.94)");
   root.style.setProperty("--panel","rgba(35,35,35,.97)");
-  root.style.setProperty("--incoming","rgb(31 31 31 / 76%)");
-  root.style.setProperty("--outgoing","#81818133");
+  root.style.setProperty("--incoming","#292929");
+  root.style.setProperty("--outgoing","#174f96");
   root.style.setProperty("--text","#f7f7f7");
   root.style.setProperty("--muted","#929292");
   root.style.setProperty("--composer","rgba(31,31,31,.96)");
-  root.style.setProperty("--input-bg","rgb(31 31 31 / 76%)");
+  root.style.setProperty("--input-bg","#090909");
 
   applyPattern("none","");
   showBackgroundPreview("");
@@ -2141,7 +2133,7 @@ function applyThemeStyles(theme,customBackground,accent){
     light?"rgba(255,255,255,.98)":"rgba(35,35,35,.97)");
 
   root.style.setProperty("--incoming",
-    light?"#e8eaf0":"#81818133");
+    light?"#8585852e":"#8585852e");
 
   root.style.setProperty("--outgoing",
     light?"#287cff":"#174f96");
