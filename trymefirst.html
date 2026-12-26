@@ -144,7 +144,7 @@ svg{display:block}
     padding: 15px 10px;
     background: transparent;
     z-index: 40;
-    position: fixed;
+    position: absolute;
     width: 100%;
     justify-content: space-between;
     align-items: center;
@@ -162,7 +162,7 @@ svg{display:block}
     display: flex;
     justify-content: center;
     align-items: center;
-    background: rgba(34, 35, 39, .82);
+    background: var(--incoming);
     border: 1px solid rgba(255, 255, 255, .13);
     box-shadow: 0 12px 36px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .09);
     backdrop-filter: blur(5px);
@@ -175,7 +175,7 @@ svg{display:block}
     min-width: 0;
     padding: 0 20px;
     height: 40px;
-    background: rgba(34, 35, 39, .82);
+    background: var(--incoming);
     border: 1px solid rgba(255, 255, 255, .13);
     box-shadow: 0 12px 36px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .09);
     backdrop-filter: blur(5px);
@@ -207,7 +207,7 @@ color: var(--accent);
     padding: 10px;
     align-items: center;
     height: 40px;
-    background: rgba(34, 35, 39, .82);
+    background: var(--incoming);
     border: 1px solid rgba(255, 255, 255, .13);
     box-shadow: 0 12px 36px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .09);
     backdrop-filter: blur(5px);
@@ -241,7 +241,7 @@ width: 38px;
     place-items: center;
     flex-shrink: 0;
     cursor: pointer;
-    background: rgba(34, 35, 39, .82);
+    background: var(--incoming);
     border: 1px solid rgba(255, 255, 255, .13);
     box-shadow: 0 12px 36px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .09);
 }
@@ -464,11 +464,12 @@ width: max-content;
 /* iOS-STYLE FLOATING NAVIGATION */
 
 .floating-nav-area{
-     width: 100%;
-    position: fixed;
+    width: 100%;
+    position: absolute;
     bottom: 0;
     display: flex;
     justify-content: space-between;
+    padding: 20px 10px;
 }
 
 .floating-nav{
@@ -490,7 +491,7 @@ color: #aeb4c0;
     letter-spacing: .1px;
     transition: background .18s ease, color .18s ease, transform .18s ease;
     height: 40px;
-    background: rgba(34, 35, 39, .82);
+    background: var(--incoming);
     border: 1px solid rgba(255, 255, 255, .13);
     box-shadow: 0 12px 36px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .09);
     backdrop-filter: blur(5px);
