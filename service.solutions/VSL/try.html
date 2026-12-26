@@ -1,1 +1,1228 @@
-no test...
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7fb">
+<title>BS&amp;MFI | Quantam | PF Names</title>
+
+  <link rel="icon" href="quantam.fragment.logo.png">
+  
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+* {
+  margin: 0;
+  padding: 0;-webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: blue;
+  --bg: white;
+  --white: #fff;
+  --text: #17212b;
+  --muted: #8995a3;
+  --border: #e8edf3;
+  --gold: #b58a32;
+  --red: #e45454;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+ max-width: 650px;
+    margin: auto;
+    padding: 20px 15px 0px;
+    background: linear-gradient(180deg, #ffffff, transparent);}
+
+.header-top {
+  min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    justify-content: space-between;
+}
+
+.header-action {
+     width: 45px;
+    height: 45px;
+    display: flex;
+    border: 0;
+    border-radius: 50%;
+    color: var(--text);
+    background: transparent;
+    cursor: pointer;
+    box-shadow: 0 0 20px #0000002e;
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.header-action svg,
+.bottom-action svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo {
+flex: 1;
+    font-size: 20px;
+    font-weight: 850;
+    letter-spacing: -.7px;
+    text-align: center;
+    box-shadow: 0 0 20px #0000002e;
+    backdrop-filter: blur(5px);
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+        max-width: 200px;
+    flex-direction: column;
+}
+
+.logo span {
+  color: var(--blue);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.search-box {
+  display: none;
+  margin: 10px 0 2px;
+}
+
+.search-box.show {
+  display: block;
+}
+
+.search-box input {
+width: 100%;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 15px;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    box-shadow: 0 0 20px #0000002e;
+    backdrop-filter: blur(5px);
+    border: none;
+}
+
+
+.header-label {
+  font-size: 10px;
+  color: var(--blue);
+  background: #eaf6ff;
+  padding: 8px 12px;
+  border-radius: 30px;
+  font-weight: 800;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 35px 18px 0px;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.hero .small {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 6vw, 46px);
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 480px;
+  margin: 15px auto 0;
+}
+
+
+.category-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 15px;
+  scrollbar-width: none;
+}
+
+.category-list::-webkit-scrollbar {
+  display: none;
+}
+
+.category {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: white;
+  color: #667383;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.category.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 2px 14px;
+}
+
+.list-heading h3 {
+  font-size: 17px;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.names-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+}
+
+.name-card {
+  position: relative;
+  padding: 17px 13px;
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: .2s;
+  min-width: 0;
+}
+
+.name-card:hover:not(.sold) {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.name-card.selected {
+  border: 2px solid var(--blue);
+  background: #f0f8ff;
+  padding: 16.5px 12.5px;
+}
+
+.name-card.sold {
+  cursor: not-allowed;
+  background: #f0f1f3;
+  opacity: .72;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  padding-right: 18px;
+}
+
+.name-card .price {
+  margin-top: 10px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.name-card.sold .name {
+  color: #818995;
+  text-decoration: line-through;
+}
+
+.sold-label {
+  display: inline-block;
+  margin-top: 9px;
+  background: #ffeded;
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 900;
+  padding: 5px 8px;
+  border-radius: 5px;
+  letter-spacing: .6px;
+}
+
+.premium-label {
+  display: inline-block;
+  margin-top: 9px;
+  background: #fff5dc;
+  color: #a77a20;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 5px 8px;
+  border-radius: 5px;
+  letter-spacing: .5px;
+}
+
+.check {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+  height: 18px;
+  width: 18px;
+  border: 1.5px solid #d8e0e9;
+  border-radius: 50%;
+}
+
+.selected .check {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.selected .check:after {
+  content: "✓";
+  color: white;
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 10px;
+  color: var(--muted);
+  background: white;
+  border-radius: 15px;
+  font-size: 14px;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 15px 2px 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.dot.gold {
+  background: var(--gold);
+}
+
+.dot.red {
+  background: var(--red);
+}
+
+.custom-section {
+  margin-top: 35px;
+}
+
+.custom-card {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 17px;
+  padding: 21px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.custom-card.selected {
+  background: #f0f8ff;
+  border: 2px solid var(--blue);
+  padding: 20px;
+}
+
+.custom-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.custom-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.custom-price {
+  font-size: 19px;
+  font-weight: 850;
+  color: var(--blue);
+}
+
+.custom-desc {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 9px;
+}
+
+.custom-input {
+  display: none;
+  margin-top: 17px;
+}
+
+.custom-input.show {
+  display: block;
+}
+
+.custom-input input {
+  width: 100%;
+  border: 1px solid #dce5ee;
+  border-radius: 12px;
+  padding: 14px;
+  outline: none;
+  font-size: 15px;
+}
+
+.custom-input input:focus {
+  border-color: var(--blue);
+}
+
+.summary {
+  margin-top: 25px;
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.summary-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 13px 0;
+  font-size: 14px;
+}
+
+.summary-row span {
+  color: var(--muted);
+}
+
+.summary-row strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.total {
+  border-top: 1px solid var(--border);
+  padding-top: 17px;
+  margin-top: 18px;
+}
+
+.total strong {
+  color: var(--blue);
+  font-size: 25px;
+}
+
+.fill-btn {
+ margin-top: 20px;
+    width: 100%;
+    border: 0;
+    padding: 15px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 13px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 25px 0 100px;
+}
+
+@media(max-width: 600px) {
+  .names-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  main {
+    padding-top: 0px;
+  }
+
+  .hero {
+            padding: 25px 5px;
+  }
+}
+
+@media(min-width: 601px) {
+  .names-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.bottom-dock {
+position: fixed;
+    z-index: 120;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-radius: 999px;
+    bottom: 0;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px 15px;
+}
+
+.bottom-action {
+    height: 45px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 999px;
+    color: var(--text);
+    background: transparent;
+    font-size: 15px;
+    font-weight: 750;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 0 20px #0000002e;
+    backdrop-filter: blur(5px);
+}
+
+.bottom-action.primary {
+ width: 45px;
+    height: 45px;
+    padding: 0;
+}
+
+.bottom-action.primary:active {
+  background: red;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <button class="header-action" id="backButton" type="button" aria-label="Go back">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <div class="logo">
+        <span>PF Names</span>
+        <div style="font-size: 10px;
+    font-weight: 500;
+    opacity: 60%;">Privacy first names</div>
+    </div>
+
+      <button class="header-action" id="searchToggle" type="button" aria-label="Search" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 5 5"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="search-box" id="searchBox">
+      <input type="search" id="search" placeholder="Search names..." autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Own Your <span>Identity.</span></h1>
+</section>
+
+<div class="category-list" id="categories"><button class="category active">All</button><button class="category">Two Letters</button><button class="category">Powerful</button><button class="category">Mystery</button><button class="category">Aesthetic</button><button class="category">Unique</button><button class="category">Anonymous</button><button class="category">Phrases</button></div>
+
+<div class="list-heading">
+  <h3 id="categoryTitle">All Names</h3>
+  <span class="count" id="count">190 names</span>
+</div>
+
+<div class="names-grid" id="namesGrid"><div class="name-card sold"><div class="name">MJ</div><div class="price">₹280</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">AK</div><div class="price">₹220</div><div class="check"></div></div><div class="name-card sold"><div class="name">VX</div><div class="price">₹380</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">AJ</div><div class="price">₹180</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">XY</div><div class="price">₹480</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">AM</div><div class="price">₹180</div><div class="check"></div></div><div class="name-card"><div class="name">DM</div><div class="price">₹260</div><div class="check"></div></div><div class="name-card sold"><div class="name">QX</div><div class="price">₹480</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">KA</div><div class="price">₹220</div><div class="check"></div></div><div class="name-card sold"><div class="name">LM</div><div class="price">₹220</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Thunder</div><div class="price">₹720</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">Storm</div><div class="price">₹720</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">King</div><div class="price">₹680</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">Royal</div><div class="price">₹380</div><div class="check"></div></div><div class="name-card"><div class="name">Legend</div><div class="price">₹520</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">Warrior</div><div class="price">₹380</div><div class="check"></div></div><div class="name-card sold"><div class="name">Titan</div><div class="price">₹520</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Empire</div><div class="price">₹420</div><div class="check"></div></div><div class="name-card sold"><div class="name">Rebel</div><div class="price">₹340</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Boss</div><div class="price">₹360</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Savage</div><div class="price">₹420</div><div class="check"></div></div><div class="name-card"><div class="name">Alpha</div><div class="price">₹520</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">Rogue</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card sold"><div class="name">Hunter</div><div class="price">₹700</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Master</div><div class="price">₹420</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Knight</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card sold"><div class="name">Blaze</div><div class="price">₹360</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Phoenix</div><div class="price">₹520</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">Dragon</div><div class="price">₹520</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card sold"><div class="name">Viper</div><div class="price">₹360</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Wolf</div><div class="price">₹320</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Cobra</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card sold"><div class="name">Predator</div><div class="price">₹480</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Dominion</div><div class="price">₹480</div><div class="check"></div></div><div class="name-card sold"><div class="name">Supreme</div><div class="price">₹420</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Destroyer</div><div class="price">₹420</div><div class="check"></div></div><div class="name-card sold"><div class="name">Sultan</div><div class="price">₹420</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Overlord</div><div class="price">₹480</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Monarch</div><div class="price">₹480</div><div class="check"></div></div><div class="name-card"><div class="name">Maverick</div><div class="price">₹420</div><div class="check"></div></div><div class="name-card"><div class="name">Gladiator</div><div class="price">₹420</div><div class="check"></div></div><div class="name-card sold"><div class="name">Warlock</div><div class="price">₹420</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Godlike</div><div class="price">₹480</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Untamed</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">Invincible</div><div class="price">₹480</div><div class="check"></div></div><div class="name-card"><div class="name">Majestic</div><div class="price">₹420</div><div class="check"></div></div><div class="name-card"><div class="name">Commander</div><div class="price">₹480</div><div class="check"></div></div><div class="name-card"><div class="name">Outlaw</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">Havoc</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card sold"><div class="name">Ruthless</div><div class="price">₹420</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Vanguard</div><div class="price">₹480</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Untouchable</div><div class="price">₹480</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Champion</div><div class="price">₹420</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Eternal</div><div class="price">₹420</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Inferno</div><div class="price">₹420</div><div class="check"></div></div><div class="name-card sold"><div class="name">Reign</div><div class="price">₹480</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Apex</div><div class="price">₹520</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card sold"><div class="name">Sovereign</div><div class="price">₹520</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Colossus</div><div class="price">₹420</div><div class="check"></div></div><div class="name-card"><div class="name">Nemesis</div><div class="price">₹520</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">Tempest</div><div class="price">₹420</div><div class="check"></div></div><div class="name-card"><div class="name">Anarchy</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">Mighty</div><div class="price">₹320</div><div class="check"></div></div><div class="name-card"><div class="name">-</div><div class="price">₹1100</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card sold"><div class="name">@</div><div class="price">₹1100</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">#</div><div class="price">₹1100</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">$</div><div class="price">₹1100</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">&amp;</div><div class="price">₹1100</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card sold"><div class="name">*****</div><div class="price">₹1100</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">*</div><div class="price">₹1100</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card sold"><div class="name">Monk</div><div class="price">₹780</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Shadow</div><div class="price">₹340</div><div class="check"></div></div><div class="name-card"><div class="name">Ghost</div><div class="price">₹340</div><div class="check"></div></div><div class="name-card"><div class="name">Phantom</div><div class="price">₹480</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card sold"><div class="name">Unknown</div><div class="price">₹400</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Nobody</div><div class="price">₹320</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Silent</div><div class="price">₹680</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Nameless</div><div class="price">₹400</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Stranger</div><div class="price">₹320</div><div class="check"></div></div><div class="name-card"><div class="name">Invisible</div><div class="price">₹400</div><div class="check"></div></div><div class="name-card"><div class="name">Enigma</div><div class="price">₹480</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">Secret</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card"><div class="name">NoName</div><div class="price">₹320</div><div class="check"></div></div><div class="name-card sold"><div class="name">DarkSoul</div><div class="price">₹360</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">HiddenOne</div><div class="price">₹320</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">WhoAmI</div><div class="price">₹720</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">TheUnknown</div><div class="price">₹680</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card sold"><div class="name">Faceless</div><div class="price">₹820</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">LostIdentity</div><div class="price">₹320</div><div class="check"></div></div><div class="name-card"><div class="name">Oblivion</div><div class="price">₹460</div><div class="check"></div></div><div class="name-card"><div class="name">Cryptic</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">Ethereal</div><div class="price">₹400</div><div class="check"></div></div><div class="name-card"><div class="name">MidnightSoul</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">NoTrace</div><div class="price">₹780</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">DarkMatter</div><div class="price">₹760</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">Moonlight</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">Wonder</div><div class="price">₹300</div><div class="check"></div></div><div class="name-card"><div class="name">Serenity</div><div class="price">₹400</div><div class="check"></div></div><div class="name-card sold"><div class="name">Paradise</div><div class="price">₹400</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Daydream</div><div class="price">₹300</div><div class="check"></div></div><div class="name-card"><div class="name">Starlight</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">Midnight</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">Nostalgia</div><div class="price">₹400</div><div class="check"></div></div><div class="name-card"><div class="name">Infinity</div><div class="price">₹460</div><div class="check"></div></div><div class="name-card"><div class="name">Solitude</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">Afterglow</div><div class="price">₹300</div><div class="check"></div></div><div class="name-card"><div class="name">BlueSoul</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card"><div class="name">Dreamer</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card"><div class="name">Euphoria</div><div class="price">₹400</div><div class="check"></div></div><div class="name-card"><div class="name">Wanderer</div><div class="price">₹300</div><div class="check"></div></div><div class="name-card"><div class="name">Eternity</div><div class="price">₹400</div><div class="check"></div></div><div class="name-card"><div class="name">Moonchild</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">DifferentSpecie</div><div class="price">₹720</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">Sunshine</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card"><div class="name">Stardust</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">Wonderland</div><div class="price">₹460</div><div class="check"></div></div><div class="name-card"><div class="name">BlueMoon</div><div class="price">₹320</div><div class="check"></div></div><div class="name-card sold"><div class="name">Velvet</div><div class="price">₹320</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Heavenly</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">WhisperMyName</div><div class="price">₹680</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">ALot</div><div class="price">₹680</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card sold"><div class="name">GotDam</div><div class="price">₹720</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">GoIngBad</div><div class="price">₹740</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Bloom</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card sold"><div class="name">Aurora</div><div class="price">₹580</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Echo</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card sold"><div class="name">Nova</div><div class="price">₹320</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Zen</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card sold"><div class="name">Aura</div><div class="price">₹560</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Lux</div><div class="price">₹480</div><div class="check"></div></div><div class="name-card sold"><div class="name">Neo</div><div class="price">₹280</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Ace</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card"><div class="name">Zenith</div><div class="price">₹400</div><div class="check"></div></div><div class="name-card"><div class="name">Cosmo</div><div class="price">₹320</div><div class="check"></div></div><div class="name-card sold"><div class="name">Pixel</div><div class="price">₹280</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Onyx</div><div class="price">₹400</div><div class="check"></div></div><div class="name-card sold"><div class="name">Orbit</div><div class="price">₹320</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Zero</div><div class="price">₹320</div><div class="check"></div></div><div class="name-card"><div class="name">Solo</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card"><div class="name">Astra</div><div class="price">₹360</div><div class="check"></div></div><div class="name-card"><div class="name">Vortex</div><div class="price">₹460</div><div class="check"></div></div><div class="name-card"><div class="name">Neon</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card"><div class="name">Frost</div><div class="price">₹320</div><div class="check"></div></div><div class="name-card"><div class="name">Drift</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card"><div class="name">Muse</div><div class="price">₹320</div><div class="check"></div></div><div class="name-card"><div class="name">Aero</div><div class="price">₹280</div><div class="check"></div></div><div class="name-card"><div class="name">Karma</div><div class="price">₹720</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">JustMe</div><div class="price">₹620</div><div class="check"></div></div><div class="name-card"><div class="name">PrivateOne</div><div class="price">₹600</div><div class="check"></div></div><div class="name-card"><div class="name">HiddenSoul</div><div class="price">₹700</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">NoIdentity</div><div class="price">₹560</div><div class="check"></div></div><div class="name-card"><div class="name">SecretSoul</div><div class="price">₹560</div><div class="check"></div></div><div class="name-card"><div class="name">LookListen</div><div class="price">₹780</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card sold"><div class="name">UnknownOne</div><div class="price">₹600</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Nobody</div><div class="price">₹720</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Offline</div><div class="price">₹620</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">NotFound</div><div class="price">₹780</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">404</div><div class="price">₹800</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">GhostMode</div><div class="price">₹820</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">Hidden</div><div class="price">₹640</div><div class="check"></div></div><div class="name-card sold"><div class="name">NoSignal</div><div class="price">₹820</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">Private</div><div class="price">₹760</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">UnknownMe</div><div class="price">₹720</div><div class="check"></div></div><div class="name-card"><div class="name">NobodyElse</div><div class="price">₹700</div><div class="check"></div></div><div class="name-card sold"><div class="name">WhatAWonderfulWorld</div><div class="price">₹720</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">TheWorldIsYours</div><div class="price">₹1200</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">TheLastMonk</div><div class="price">₹680</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card sold"><div class="name">LostInTime</div><div class="price">₹580</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">JustAnotherSoul</div><div class="price">₹700</div><div class="premium-label">PREMIUM</div><div class="check"></div></div><div class="name-card"><div class="name">BeyondReality</div><div class="price">₹460</div><div class="check"></div></div><div class="name-card sold"><div class="name">MrUnknown</div><div class="price">₹740</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">SilentDreams</div><div class="price">₹540</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">TheWanderer</div><div class="price">₹420</div><div class="check"></div></div><div class="name-card sold"><div class="name">ForeverAlone</div><div class="price">₹320</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">NothingPersonal</div><div class="price">₹420</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">JustPassingBy</div><div class="price">₹580</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">LifeIsBeautiful</div><div class="price">₹460</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">OneOfOne</div><div class="price">₹380</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">SomewhereElse</div><div class="price">₹380</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">OutOfReach</div><div class="price">₹380</div><div class="check"></div></div><div class="name-card"><div class="name">LivingLegend</div><div class="price">₹480</div><div class="check"></div></div><div class="name-card sold"><div class="name">SimplyUnknown</div><div class="price">₹380</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">JustThunder</div><div class="price">₹380</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">NoLookingBack</div><div class="price">₹860</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">AWorldApart</div><div class="price">₹420</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">BeautifulChaos</div><div class="price">₹560</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card sold"><div class="name">SilentStorm</div><div class="price">₹500</div><div class="sold-label">SOLD</div><div class="check"></div></div><div class="name-card"><div class="name">BeyondTheSky</div><div class="price">₹600</div><div class="check"></div></div><div class="name-card"><div class="name">TheUnknownWorld</div><div class="price">₹600</div><div class="check"></div></div><div class="name-card"><div class="name">OnceUponATime</div><div class="price">₹780</div><div class="premium-label">PREMIUM</div><div class="check"></div></div></div>
+
+<div class="legend">
+  <span><i class="dot"></i> Available</span>
+  <span><i class="dot gold"></i> Premium</span>
+  <span><i class="dot red"></i> Sold</span>
+</div>
+
+<section class="custom-section">
+
+  <div class="list-heading">
+    <h3>Custom Identity</h3>
+    <span class="count">Special request</span>
+  </div>
+
+  <div class="custom-card" id="customCard">
+
+    <div class="custom-head">
+      <div class="custom-title">Create Your Own Name</div>
+      <div class="custom-price">₹1250</div>
+    </div>
+
+    <p class="custom-desc">
+      Request your own username, initials, powerful word
+      or unique phrase.
+    </p>
+
+    <div class="custom-input" id="customInput">
+      <input type="text" id="customName" placeholder="Enter your preferred name..." maxlength="32">
+    </div>
+
+  </div>
+</section>
+
+<section class="summary">
+
+  <div class="summary-title">Selection Summary</div>
+
+  <div class="summary-row">
+    <span>Selected Name</span>
+    <strong id="selectedName">None</strong>
+  </div>
+
+  <div class="summary-row">
+    <span>Category</span>
+    <strong id="selectionType">Not selected</strong>
+  </div>
+
+  <div class="summary-row">
+    <span>Price</span>
+    <strong id="selectedPrice">₹0</strong>
+  </div>
+
+  <div class="summary-row total">
+    <span>Total Amount</span>
+    <strong id="totalPrice">₹0</strong>
+  </div>
+
+  <button class="fill-btn" id="fillBtn">
+    Fill Form →
+  </button>
+
+  <p class="note">
+    Submit your selection through our Google Form.
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+  © Quantam, All rights reserved.
+</footer>
+
+
+<div class="bottom-dock" aria-label="Page actions">
+    <span></span>
+  <button class="bottom-action" id="goBottomButton" type="button" aria-label="Go to bottom">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 4v15M6 13l6 6 6-6"></path>
+    </svg>
+    <span>Go bottom</span>
+  </button>
+  <button class="bottom-action primary" id="issueButton" type="button" aria-label="Report an issue">
+    <svg xmlns="http://www.w3.org/2000/svg" style="fill: black;
+    stroke: none;" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12.57,16.5q0.23-0.23 0.23-0.57t-0.23-0.57T12,15.12t-0.57,0.23t-0.23,0.57t0.23,0.57T12,16.73t0.57-0.23Zm-0.04-3.63q0.22-0.22 0.22-0.53V7.83q0-0.32-0.22-0.53T12,7.08T11.47,7.29T11.25,7.83v4.5q0,0.32 0.22,0.53T12,13.08t0.53-0.22ZM12,21.5q-1.97,0-3.71-0.75T5.28,18.72T3.25,15.71T2.5,12T3.25,8.3T5.28,5.28T8.29,3.25T12,2.5T15.7,3.25t3.02,2.03t2.03,3.02T21.5,12T20.75,15.7t-2.03,3.02t-3.02,2.03T12,21.5ZM12,20q3.35,0 5.68-2.32T20,12T17.68,6.32T12,4T6.33,6.32T4,12t2.33,5.68T12,20Zm0-8Z"/></svg>
+  </button>
+</div>
+
+<script>
+
+// HEADER + BOTTOM ACTIONS
+const searchBox = document.getElementById("searchBox");
+const searchToggle = document.getElementById("searchToggle");
+
+document.getElementById("backButton").addEventListener("click", () => {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.href = "https://mfi0212.github.io/";
+  }
+});
+
+searchToggle.addEventListener("click", () => {
+  const isOpen = searchBox.classList.toggle("show");
+  searchToggle.setAttribute("aria-expanded", String(isOpen));
+  if (isOpen) {
+    search.focus();
+  } else {
+    search.value = "";
+    renderNames();
+  }
+});
+
+document.getElementById("goBottomButton").addEventListener("click", () => {
+  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+});
+
+// Add your dedicated issue-report Google Form URL here.
+const ISSUE_FORM_URL = "PASTE_ISSUE_GOOGLE_FORM_URL_HERE";
+document.getElementById("issueButton").addEventListener("click", () => {
+  if (!ISSUE_FORM_URL || ISSUE_FORM_URL.includes("PASTE_")) {
+    alert("Add your issue-report Google Form link in ISSUE_FORM_URL.");
+    return;
+  }
+  window.open(ISSUE_FORM_URL, "_blank", "noopener,noreferrer");
+});
+
+document.addEventListener("contextmenu", event => event.preventDefault());
+document.addEventListener("gesturestart", e => e.preventDefault());
+const names = [
+  // Two Letters
+  {name:"MJ",price:280,category:"Two Letters"},
+  {name:"AK",price:220,category:"Two Letters"},
+  {name:"VX",price:380,category:"Two Letters"},
+  {name:"AJ",price:180,category:"Two Letters"},
+  {name:"XY",price:480,category:"Two Letters",premium:true},
+  {name:"AM",price:180,category:"Two Letters"},
+  {name:"DM",price:260,category:"Two Letters"},
+  {name:"QX",price:480,category:"Two Letters",premium:true},
+  {name:"KA",price:220,category:"Two Letters"},
+  {name:"LM",price:220,category:"Two Letters"},
+
+  // Powerful
+  {name:"Thunder",price:720,category:"Powerful",premium:true},
+  {name:"Storm",price:720,category:"Powerful",premium:true},
+  {name:"King",price:680,category:"Powerful",premium:true},
+  {name:"Royal",price:380,category:"Powerful"},
+  {name:"Legend",price:520,category:"Powerful",premium:true},
+  {name:"Warrior",price:380,category:"Powerful"},
+  {name:"Titan",price:520,category:"Powerful",premium:true},
+  {name:"Empire",price:420,category:"Powerful"},
+  {name:"Rebel",price:340,category:"Powerful"},
+  {name:"Boss",price:360,category:"Powerful"},
+  {name:"Savage",price:420,category:"Powerful"},
+  {name:"Alpha",price:520,category:"Powerful",premium:true},
+  {name:"Rogue",price:360,category:"Powerful"},
+  {name:"Hunter",price:700,category:"Powerful",premium:true},
+  {name:"Master",price:420,category:"Powerful"},
+  {name:"Knight",price:360,category:"Powerful"},
+  {name:"Blaze",price:360,category:"Powerful"},
+  {name:"Phoenix",price:520,category:"Powerful",premium:true},
+  {name:"Dragon",price:520,category:"Powerful",premium:true},
+  {name:"Viper",price:360,category:"Powerful"},
+  {name:"Wolf",price:320,category:"Powerful"},
+  {name:"Cobra",price:360,category:"Powerful"},
+  {name:"Predator",price:480,category:"Powerful"},
+  {name:"Dominion",price:480,category:"Powerful"},
+  {name:"Supreme",price:420,category:"Powerful"},
+  {name:"Destroyer",price:420,category:"Powerful"},
+  {name:"Sultan",price:420,category:"Powerful"},
+  {name:"Overlord",price:480,category:"Powerful"},
+  {name:"Monarch",price:480,category:"Powerful"},
+  {name:"Maverick",price:420,category:"Powerful"},
+  {name:"Gladiator",price:420,category:"Powerful"},
+  {name:"Warlock",price:420,category:"Powerful"},
+  {name:"Godlike",price:480,category:"Powerful"},
+  {name:"Untamed",price:360,category:"Powerful"},
+  {name:"Invincible",price:480,category:"Powerful"},
+  {name:"Majestic",price:420,category:"Powerful"},
+  {name:"Commander",price:480,category:"Powerful"},
+  {name:"Outlaw",price:360,category:"Powerful"},
+  {name:"Havoc",price:360,category:"Powerful"},
+  {name:"Ruthless",price:420,category:"Powerful"},
+  {name:"Vanguard",price:480,category:"Powerful"},
+  {name:"Untouchable",price:480,category:"Powerful"},
+  {name:"Champion",price:420,category:"Powerful"},
+  {name:"Eternal",price:420,category:"Powerful"},
+  {name:"Inferno",price:420,category:"Powerful"},
+  {name:"Reign",price:480,category:"Powerful"},
+  {name:"Apex",price:520,category:"Powerful",premium:true},
+  {name:"Sovereign",price:520,category:"Powerful",premium:true},
+  {name:"Colossus",price:420,category:"Powerful"},
+  {name:"Nemesis",price:520,category:"Powerful",premium:true},
+  {name:"Tempest",price:420,category:"Powerful"},
+  {name:"Anarchy",price:360,category:"Powerful"},
+  {name:"Mighty",price:320,category:"Powerful"},
+
+  // Mystery
+  {name:"-",price:1100,category:"Mystery",premium:true},
+  {name:"@",price:1100,category:"Mystery",premium:true},
+  {name:"#",price:1100,category:"Mystery",premium:true},
+  {name:"$",price:1100,category:"Mystery",premium:true},
+  {name:"&",price:1100,category:"Mystery",premium:true},
+  {name:"*****",price:1100,category:"Mystery",premium:true},
+  {name:"*",price:1100,category:"Mystery",premium:true},
+  {name:"Monk",price:780,category:"Mystery",premium:true},
+  {name:"Shadow",price:340,category:"Mystery"},
+  {name:"Ghost",price:340,category:"Mystery"},
+  {name:"Phantom",price:480,category:"Mystery",premium:true},
+  {name:"Unknown",price:400,category:"Mystery"},
+  {name:"Nobody",price:320,category:"Mystery"},
+  {name:"Silent",price:680,category:"Mystery",premium:true},
+  {name:"Nameless",price:400,category:"Mystery"},
+  {name:"Stranger",price:320,category:"Mystery"},
+  {name:"Invisible",price:400,category:"Mystery"},
+  {name:"Enigma",price:480,category:"Mystery",premium:true},
+  {name:"Secret",price:280,category:"Mystery"},
+  {name:"NoName",price:320,category:"Mystery"},
+  {name:"DarkSoul",price:360,category:"Mystery"},
+  {name:"HiddenOne",price:320,category:"Mystery"},
+  {name:"WhoAmI",price:720,category:"Mystery",premium:true},
+  {name:"TheUnknown",price:680,category:"Mystery",premium:true},
+  {name:"Faceless",price:820,category:"Mystery",premium:true},
+  {name:"LostIdentity",price:320,category:"Mystery"},
+  {name:"Oblivion",price:460,category:"Mystery"},
+  {name:"Cryptic",price:360,category:"Mystery"},
+  {name:"Ethereal",price:400,category:"Mystery"},
+  {name:"MidnightSoul",price:360,category:"Mystery"},
+  {name:"NoTrace",price:780,category:"Mystery",premium:true},
+  {name:"DarkMatter",price:760,category:"Mystery",premium:true},
+
+  // Aesthetic
+  {name:"Moonlight",price:360,category:"Aesthetic"},
+  {name:"Wonder",price:300,category:"Aesthetic"},
+  {name:"Serenity",price:400,category:"Aesthetic"},
+  {name:"Paradise",price:400,category:"Aesthetic"},
+  {name:"Daydream",price:300,category:"Aesthetic"},
+  {name:"Starlight",price:360,category:"Aesthetic"},
+  {name:"Midnight",price:360,category:"Aesthetic"},
+  {name:"Nostalgia",price:400,category:"Aesthetic"},
+  {name:"Infinity",price:460,category:"Aesthetic"},
+  {name:"Solitude",price:360,category:"Aesthetic"},
+  {name:"Afterglow",price:300,category:"Aesthetic"},
+  {name:"BlueSoul",price:280,category:"Aesthetic"},
+  {name:"Dreamer",price:280,category:"Aesthetic"},
+  {name:"Euphoria",price:400,category:"Aesthetic"},
+  {name:"Wanderer",price:300,category:"Aesthetic"},
+  {name:"Eternity",price:400,category:"Aesthetic"},
+  {name:"Moonchild",price:360,category:"Aesthetic"},
+  {name:"DifferentSpecie",price:720,category:"Aesthetic",premium:true},
+  {name:"Sunshine",price:280,category:"Aesthetic"},
+  {name:"Stardust",price:360,category:"Aesthetic"},
+  {name:"Wonderland",price:460,category:"Aesthetic"},
+  {name:"BlueMoon",price:320,category:"Aesthetic"},
+  {name:"Velvet",price:320,category:"Aesthetic"},
+  {name:"Heavenly",price:360,category:"Aesthetic"},
+  {name:"WhisperMyName",price:680,category:"Aesthetic",premium:true},
+  {name:"ALot",price:680,category:"Aesthetic",premium:true},
+  {name:"GotDam",price:720,category:"Aesthetic",premium:true},
+  {name:"GoIngBad",price:740,category:"Aesthetic",premium:true},
+  {name:"Bloom",price:280,category:"Aesthetic"},
+  {name:"Aurora",price:580,category:"Aesthetic",premium:true},
+
+  // Unique
+  {name:"Echo",price:280,category:"Unique"},
+  {name:"Nova",price:320,category:"Unique"},
+  {name:"Zen",price:280,category:"Unique"},
+  {name:"Aura",price:560,category:"Unique",premium:true},
+  {name:"Lux",price:480,category:"Unique"},
+  {name:"Neo",price:280,category:"Unique"},
+  {name:"Ace",price:280,category:"Unique"},
+  {name:"Zenith",price:400,category:"Unique"},
+  {name:"Cosmo",price:320,category:"Unique"},
+  {name:"Pixel",price:280,category:"Unique"},
+  {name:"Onyx",price:400,category:"Unique"},
+  {name:"Orbit",price:320,category:"Unique"},
+  {name:"Zero",price:320,category:"Unique"},
+  {name:"Solo",price:280,category:"Unique"},
+  {name:"Astra",price:360,category:"Unique"},
+  {name:"Vortex",price:460,category:"Unique"},
+  {name:"Neon",price:280,category:"Unique"},
+  {name:"Frost",price:320,category:"Unique"},
+  {name:"Drift",price:280,category:"Unique"},
+  {name:"Muse",price:320,category:"Unique"},
+  {name:"Aero",price:280,category:"Unique"},
+  {name:"Karma",price:720,category:"Unique",premium:true},
+
+  // Anonymous
+  {name:"JustMe",price:620,category:"Anonymous"},
+  {name:"PrivateOne",price:600,category:"Anonymous"},
+  {name:"HiddenSoul",price:700,category:"Anonymous",premium:true},
+  {name:"NoIdentity",price:560,category:"Anonymous"},
+  {name:"SecretSoul",price:560,category:"Anonymous"},
+  {name:"LookListen",price:780,category:"Anonymous",premium:true},
+  {name:"UnknownOne",price:600,category:"Anonymous"},
+  {name:"Nobody",price:720,category:"Anonymous",premium:true},
+  {name:"Offline",price:620,category:"Anonymous"},
+  {name:"NotFound",price:780,category:"Anonymous",premium:true},
+  {name:"404",price:800,category:"Anonymous",premium:true},
+  {name:"GhostMode",price:820,category:"Anonymous",premium:true},
+  {name:"Hidden",price:640,category:"Anonymous"},
+  {name:"NoSignal",price:820,category:"Anonymous",premium:true},
+  {name:"Private",price:760,category:"Anonymous",premium:true},
+  {name:"UnknownMe",price:720,category:"Anonymous"},
+  {name:"NobodyElse",price:700,category:"Anonymous"},
+
+  // Phrases
+  {name:"WhatAWonderfulWorld",price:720,category:"Phrases",premium:true},
+  {name:"TheWorldIsYours",price:1200,category:"Phrases",premium:true},
+  {name:"TheLastMonk",price:680,category:"Phrases",premium:true},
+  {name:"LostInTime",price:580,category:"Phrases"},
+  {name:"JustAnotherSoul",price:700,category:"Phrases",premium:true},
+  {name:"BeyondReality",price:460,category:"Phrases"},
+  {name:"MrUnknown",price:740,category:"Phrases",premium:true},
+  {name:"SilentDreams",price:540,category:"Phrases"},
+  {name:"TheWanderer",price:420,category:"Phrases"},
+  {name:"ForeverAlone",price:320,category:"Phrases"},
+  {name:"NothingPersonal",price:420,category:"Phrases"},
+  {name:"JustPassingBy",price:580,category:"Phrases"},
+  {name:"LifeIsBeautiful",price:460,category:"Phrases"},
+  {name:"OneOfOne",price:380,category:"Phrases"},
+  {name:"SomewhereElse",price:380,category:"Phrases"},
+  {name:"OutOfReach",price:380,category:"Phrases"},
+  {name:"LivingLegend",price:480,category:"Phrases"},
+  {name:"SimplyUnknown",price:380,category:"Phrases"},
+  {name:"JustThunder",price:380,category:"Phrases"},
+  {name:"NoLookingBack",price:860,category:"Phrases",premium:true},
+  {name:"AWorldApart",price:420,category:"Phrases"},
+  {name:"BeautifulChaos",price:560,category:"Phrases"},
+  {name:"SilentStorm",price:500,category:"Phrases"},
+  {name:"BeyondTheSky",price:600,category:"Phrases"},
+  {name:"TheUnknownWorld",price:600,category:"Phrases"},
+  {name:"OnceUponATime",price:780,category:"Phrases",premium:true}
+];
+
+
+const soldNames = ["SilentDreams","MrUnknown","TheWorldIsYours",
+  "Monk","OneOfOne","JustPassingBy","NothingPersonal",
+  "WhatAWonderfulWorld","ForeverAlone","404","Champion",
+  "LifeIsBeautiful","UnknownOne","NotFound","Overlord",
+  "BeautifulChaos","Nobody","Offline","GhostMode","Warlock",
+  "SilentStorm","NoSignal","Private","Pixel","Velvet",
+  "AWorldApart","Orbit","Neo","Nova","Aurora","Supreme",
+  "JustThunder","GotDam","GoIngBad","Paradise","Viper",
+  "LostInTime","Faceless","Nameless","Silent","Blaze",
+  "Aura","DarkSoul","HiddenOne","Wolf","Titan","Sultan",
+  "NoLookingBack","Unknown","Hunter","Boss","LM","Vanguard",
+  "SimplyUnknown","@","#","Master","MJ","QX","Ruthless",
+  "SomewhereElse","*****","Rebel","AJ","VX","Untouchable",
+  "Godlike","Predator","Eternal","Reign","Sovereign",
+];
+
+names.forEach(item => {
+  if (soldNames.includes(item.name)) {
+    item.sold = true;
+  }
+});
+
+
+// =====================================
+// MARKETPLACE LOGIC
+// =====================================
+
+let selected = null;
+let customSelected = false;
+let activeCategory = "All";
+
+const grid = document.getElementById("namesGrid");
+const search = document.getElementById("search");
+const customCard = document.getElementById("customCard");
+const customInput = document.getElementById("customInput");
+const customName = document.getElementById("customName");
+
+const categories = [
+  "All",
+  "Two Letters",
+  "Powerful",
+  "Mystery",
+  "Aesthetic",
+  "Unique",
+  "Anonymous",
+  "Phrases"
+];
+
+function createCategories() {
+  const container = document.getElementById("categories");
+
+  categories.forEach(category => {
+    const btn = document.createElement("button");
+
+    btn.className = "category" +
+      (category === activeCategory ? " active" : "");
+
+    btn.textContent = category;
+
+    btn.onclick = () => {
+      activeCategory = category;
+
+      document.querySelectorAll(".category").forEach(el => {
+        el.classList.remove("active");
+      });
+
+      btn.classList.add("active");
+      renderNames();
+    };
+
+    container.appendChild(btn);
+  });
+}
+
+function renderNames() {
+  grid.innerHTML = "";
+
+  const query = search.value.toLowerCase().trim();
+
+  const filtered = names.filter(item => {
+    const categoryMatch =
+      activeCategory === "All" ||
+      item.category === activeCategory;
+
+    const searchMatch =
+      item.name.toLowerCase().includes(query);
+
+    return categoryMatch && searchMatch;
+  });
+
+  document.getElementById("count").textContent =
+    filtered.length + " names";
+
+  document.getElementById("categoryTitle").textContent =
+    activeCategory === "All" ? "All Names" : activeCategory;
+
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No usernames found.";
+    grid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement("div");
+
+    const isSelected =
+      !customSelected && selected?.name === item.name;
+
+    card.className =
+      "name-card" +
+      (isSelected ? " selected" : "") +
+      (item.sold ? " sold" : "");
+
+    const name = document.createElement("div");
+    name.className = "name";
+    name.textContent = item.name;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = "₹" + item.price;
+
+    const check = document.createElement("div");
+    check.className = "check";
+
+    card.append(name, price);
+
+    if (item.sold) {
+      const sold = document.createElement("div");
+      sold.className = "sold-label";
+      sold.textContent = "SOLD";
+      card.appendChild(sold);
+
+    } else if (item.premium) {
+      const premium = document.createElement("div");
+      premium.className = "premium-label";
+      premium.textContent = "PREMIUM";
+      card.appendChild(premium);
+    }
+
+    card.appendChild(check);
+
+    if (!item.sold) {
+      card.onclick = () => selectName(item);
+    }
+
+    grid.appendChild(card);
+  });
+}
+
+
+// SELECT AVAILABLE NAME
+
+function selectName(item) {
+  if (item.sold) return;
+
+  selected = item;
+  customSelected = false;
+
+  customCard.classList.remove("selected");
+  customInput.classList.remove("show");
+  customName.value = "";
+
+  renderNames();
+  updateSummary();
+}
+
+
+// CUSTOM NAME
+
+customCard.addEventListener("click", () => {
+  customSelected = true;
+  selected = null;
+
+  customCard.classList.add("selected");
+  customInput.classList.add("show");
+
+  renderNames();
+  updateSummary();
+
+  customName.focus();
+});
+
+customName.addEventListener("click", event => {
+  event.stopPropagation();
+});
+
+customName.addEventListener("input", updateSummary);
+
+
+// UPDATE SUMMARY
+
+function updateSummary() {
+
+  const selectedName =
+    document.getElementById("selectedName");
+
+  const selectionType =
+    document.getElementById("selectionType");
+
+  const selectedPrice =
+    document.getElementById("selectedPrice");
+
+  const totalPrice =
+    document.getElementById("totalPrice");
+
+  if (customSelected) {
+
+    const value = customName.value.trim();
+
+    selectedName.textContent =
+      value ? value : "Custom Name";
+
+    selectionType.textContent = "Custom Request";
+    selectedPrice.textContent = "₹1250";
+    totalPrice.textContent = "₹1250";
+
+  } else if (selected) {
+
+    selectedName.textContent = selected.name;
+    selectionType.textContent = selected.category;
+    selectedPrice.textContent = "₹" + selected.price;
+    totalPrice.textContent = "₹" + selected.price;
+
+  } else {
+
+    selectedName.textContent = "None";
+    selectionType.textContent = "Not selected";
+    selectedPrice.textContent = "₹0";
+    totalPrice.textContent = "₹0";
+
+  }
+}
+
+
+// SEARCH
+
+search.addEventListener("input", renderNames);
+
+
+// GOOGLE FORM
+
+document.getElementById("fillBtn").addEventListener("click", () => {
+
+  if (!selected && !customSelected) {
+    alert("Please select a username first.");
+    return;
+  }
+
+  if (customSelected && !customName.value.trim()) {
+    alert("Please enter your custom username.");
+    customName.focus();
+    return;
+  }
+
+  window.location.href =
+    "https://forms.gle/WsnhtVDBPzyhPx2g6";
+
+});
+
+
+// INITIALIZE
+
+createCategories();
+renderNames();
+updateSummary();
+
+</script>
+
+
+
+</body></html>
