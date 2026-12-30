@@ -768,7 +768,7 @@ margin-top: 20px;
 <div class="profile-picture-logo" id="brandLogo">
   <img src="https://i.ibb.co/2YfCF9jv/vsl-patron-trans-logo.png" alt="" id="brandAvatar">
 </div>
-
+<!-- 
 <div class="brand-overlay" id="brandOverlay">
   <div class="brand-expanded-stage">
     <img
@@ -780,7 +780,7 @@ margin-top: 20px;
     <div class="brand-expanded-orbit" id="expandedEmojiOrbit"></div>
   </div>
   <div class="brand-close-hint">Click anywhere to close</div>
-</div>
+</div> -->
 
 <style>
 .profile-picture-logo {
@@ -1193,31 +1193,31 @@ function loadAccountEmojis(account) {
 
 /* OPEN EXPANDED PROFILE */
 
-function openBrandProfile() {
-  if (!brandOverlay) return;
+// function openBrandProfile() {
+//   if (!brandOverlay) return;
 
-  const avatar = document.getElementById("brandAvatar");
-  const expandedAvatar =
-    document.getElementById("expandedBrandAvatar");
+//   const avatar = document.getElementById("brandAvatar");
+//   const expandedAvatar =
+//     document.getElementById("expandedBrandAvatar");
 
-  if (avatar && expandedAvatar) {
-    expandedAvatar.src = avatar.src;
-  }
+//   if (avatar && expandedAvatar) {
+//     expandedAvatar.src = avatar.src;
+//   }
 
-  createExpandedEmojis();
+//   createExpandedEmojis();
 
-  brandOverlay.classList.add("open");
-  document.body.style.overflow = "hidden";
-}
+//   brandOverlay.classList.add("open");
+//   document.body.style.overflow = "hidden";
+// }
 
-/* CLOSE EXPANDED PROFILE */
+// /* CLOSE EXPANDED PROFILE */
 
-function closeBrandProfile() {
-  if (!brandOverlay) return;
+// function closeBrandProfile() {
+//   if (!brandOverlay) return;
 
-  brandOverlay.classList.remove("open");
-  document.body.style.overflow = "";
-}
+//   brandOverlay.classList.remove("open");
+//   document.body.style.overflow = "";
+// }
 
 /* LOGO CLICK */
 
