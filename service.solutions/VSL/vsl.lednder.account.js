@@ -9,6 +9,9 @@ const USERS = [
     password: "17891",
     premium: false,
  showCustomContent: "no",
+  emojies: [
+    ''
+  ],
 customContent: {
   type: "image",
   value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
@@ -45,6 +48,9 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
     password: "Kiran@2004",
     premium: false,
  showCustomContent: "no",
+  emojies: [
+    ''
+  ],
 customContent: {
   type: "image",
   value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
@@ -80,6 +86,9 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
     password: "Bhu@124",
     premium: true,
  showCustomContent: "yes",
+  emojies: [
+    ''
+  ],
 customContent: {
   type: "image",
   value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
@@ -125,6 +134,10 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊�
     password: "9919",
     premium: true,
     showCustomContent: "no",
+     emojies: [
+    '👹','🎊','⚡','💎',
+    '🐦‍🔥','☠️'
+  ],
 customContent: {
   type: "image",
   value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
@@ -178,6 +191,10 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
     password: "Tony12",
     premium: true,
      showCustomContent: "yes",
+       emojies: [
+    '👹','🎊','⚡','💎',
+    '🐦‍🔥','☠️'
+  ],
 customContent: {
   type: "image",
   value: "https://mfi0212.github.io/mfi.f/you.receive.spcil.offer.png",
@@ -237,3 +254,5 @@ specialNoticeText: "Mr.Tony Montana, you are eligible for a special offer 🎊�
     ]
   },
 ];
+
+
