@@ -879,8 +879,8 @@ color-mix(in srgb, var(--primary) 50%, #000000b0);
 }
 
 @keyframes brandFloat {
-  0%,100% { transform: translateY(-5px); }
-  50% { transform: translateY(5px); }
+  0%,100% { transform: translateY(-5px); transform: scale(0); }
+  50% { transform: translateY(5px);transform: scale(1); }
 }
 
 @keyframes brandSelfRotate {
