@@ -94,7 +94,8 @@ background: var(--bar);
     padding: 0 0 0 8px;
 }
 .brand strong{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand span{font-size:.7rem;color:var(--muted)}
+.brand span{font-size:.7rem;background: 
+color-mix(in srgb, var(--primary) 100%, #ffffff);}
 button.back{width: 65px;
     height: 43px;
     border-radius: 99px;
@@ -831,10 +832,10 @@ margin-top: 20px;
   transition: transform .4s cubic-bezier(.2,1.5,.4,1);
   animation: brandSelfRotate 7s linear infinite;
 }
-
+/* 
 .brand-emoji.selected {
   transform: scale(1.6);
-}
+} */
 
 .brand-bubbles {
   position: absolute;
