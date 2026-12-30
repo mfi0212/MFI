@@ -1037,7 +1037,7 @@ function showNotes(){
   let h = "<b>Notes</b> (" + notes.length + ")";
   notes.slice(0,6).forEach(n => {
     h += "<div class='card' style='margin-top:6px'><div style='white-space:pre-wrap'>" + esc(n.text) + "</div>" +
-      "<div class='meta' style='margin-top:4px'>" + new Date(n.date).toLocaleString() +
+      "<div class='meta' style='display: contents;'>" + new Date(n.date).toLocaleString() +
       " · <a href='#' onclick=\"delNote('" + n.id + "');return false\">Delete</a></div></div>";
   });
   reply(h);
