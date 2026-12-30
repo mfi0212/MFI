@@ -199,12 +199,13 @@ position: absolute;
     height: 43px;
     flex-shrink: 0;
     border-radius: 50%;
-    align-items: center;
     color: var(--muted);
     padding: 0px;
     background: var(--bar);
     box-shadow: inset -0.8px 0 0 #0000002b, inset 0 0.8px 0 #ffffff1f, inset 0.8px 0 0 #0000002b, inset 0 -0.8px 0 #ffffff1f;
     backdrop-filter: blur(2px);
+    justify-content: center;
+    align-items: center;
     }
     .save-chat-btn.visible{display:flex}
     .save-chat-btn svg{width: 40px;
@@ -788,7 +789,7 @@ margin-top: 20px;
     overflow: visible;
     isolation: isolate;
     cursor: pointer;
-    z-index: 1;
+    z-index: 0;
 }
 
 .brand-emoji-orbit {
