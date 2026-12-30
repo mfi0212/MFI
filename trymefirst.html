@@ -463,17 +463,13 @@ display: flex;
 /* FLOATING NAVIGATION */
 
 .floating-nav-area{
-     width: 100%;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 400px;
-    height: 45px;
-    background: var(--incoming);
-    border: 1px solid var(--stroke);
-    backdrop-filter: blur(12px);
-    border-radius: 999px;
-    padding: 0 1px;
+    justify-content: center;
+    padding: 15px 5px;
+    background: linear-gradient(0deg, var(--background), transparent);
 }
 
 .floating-nav{
