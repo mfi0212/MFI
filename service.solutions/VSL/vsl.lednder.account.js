@@ -130,13 +130,13 @@ specialNoticeText: "Mr.P.Chandrahass, you are eligible for a special offer 🎊�
 
    {
     id: "Phani Yerra",
-    name: "☠️👹 Wild Hunt",
+    name: "🔮⚔️Wild Hunt",
     password: "9919",
     premium: true,
     showCustomContent: "no",
      emojies: [
-    '👹','🎊','⚡','💎',
-    '🐦‍🔥','☠️'
+    '☢️','💣','☠️','😈',
+    '🦅','⚡'
   ],
 customContent: {
   type: "image",
@@ -192,8 +192,8 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
     premium: true,
      showCustomContent: "yes",
        emojies: [
-    '👹','🎊','⚡','💎',
-    '🐦‍🔥','☠️'
+    '⚜️','🪝','⚡','🔥',
+    '🔱','❤️‍🔥'
   ],
 customContent: {
   type: "image",
