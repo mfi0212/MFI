@@ -491,7 +491,7 @@ width: max-content;
 
 .floating-nav{
    width: 100%;
-        display: flex;
+    display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 0;
@@ -512,12 +512,13 @@ display: flex;
     font-weight: 600;
     letter-spacing: .1px;
     transition: background .18s ease, color .18s ease, transform .18s ease;
-    height: 38px;
+    height: 35px;
     width: 45px;
     color: var(--text);
     padding: 0;
     background: transparent;
     border: none;
+    border-radius: 999px;
 }
 
 .floating-nav button:active{
@@ -738,11 +739,11 @@ flex: 1;
   border:0;
   outline:0;
   color:white;
-  font-size:15px;
+  font-size:16px;
   padding:0;
 }
 
-#messageInput::placeholder{color:#858585}
+#messageInput::placeholder{color:#ffffff}
 
 .send-button{
   width: 39px;
@@ -1405,11 +1406,14 @@ display: flex;
       <div class="input-shell">
         <input id="messageInput" type="text" placeholder="Message" autocomplete="off">
         
-      <button style="background: var(--accent);
+      <button style="    background: var(--accent);
     border: none;
     box-shadow: none;
-    height: 30px;width: 43px;" class="send-button" onclick="sendMessage()" aria-label="Send">
-         <svg style="    fill: var(--text);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+    height: 30px;
+    width: 45px;" class="send-button" onclick="sendMessage()" aria-label="Send">
+         <svg style="    height: 33px;
+    width: 33px;
+fill: var(--text);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
   <!-- Circular border (curved) -->
   <circle cx="0" cy="0" r="0" fill="none" stroke="#FFFFFF" stroke-width="12"/>
   <!-- Paper plane -->
