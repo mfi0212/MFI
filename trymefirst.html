@@ -1,7 +1,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="black">
 <title>BS&MFI Serviecs | STL </title>
 <link rel="icon" href="https://mfi0212.github.io/MFI/mfi.aura.logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@ svg{display:block}
   align-items:center;
   justify-content:center;
   padding:24px;
-  background:#090909;
+  background:black;
 }
 
 .login-card{
@@ -1261,7 +1261,7 @@ display: flex;
 
     <div class="appearance-section">
       <label>Chat background colour</label>
-      <input type="color" id="backgroundPicker" value="#090909" oninput="changeAppearance('background',this.value)">
+      <input type="color" id="backgroundPicker" value="black" oninput="changeAppearance('background',this.value)">
     </div>
 
     <div class="appearance-section">
@@ -2094,7 +2094,7 @@ function loadAppearance(){
   applyThemeStyles(theme,s.background||"",s.accent||"");
 
   document.getElementById("backgroundPicker").value=s.background||(
-    theme==="light"?"#f4f5f8":"#090909"
+    theme==="light"?"#f4f5f8":"black"
   );
 
   document.getElementById("accentPicker").value=s.accent||"#287cff";
@@ -2116,8 +2116,8 @@ function loadAppearance(){
 function applyDefaultAppearance(){
   const root=document.documentElement;
 
-  root.style.setProperty("--accent","#287cff");
-  root.style.setProperty("--background","#090909");
+  root.style.setProperty("--accent","blue");
+  root.style.setProperty("--background","black");
   root.style.setProperty("--header","rgba(30,30,30,.94)");
   root.style.setProperty("--panel","rgba(35,35,35,.97)");
   root.style.setProperty("--incoming","#292929");
@@ -2152,7 +2152,7 @@ function changeTheme(theme){
   s.theme=theme;
 
   if(theme==="light"&&!s.background)s.background="#f4f5f8";
-  if(theme==="dark"&&!s.background)s.background="#090909";
+  if(theme==="dark"&&!s.background)s.background="black";
 
   saveAppearance(s);
   loadAppearance();
@@ -2162,7 +2162,7 @@ function applyThemeStyles(theme,customBackground,accent){
   const root=document.documentElement;
   const light=theme==="light";
 
-  const bg=customBackground||(light?"#f4f5f8":"#090909");
+  const bg=customBackground||(light?"#f4f5f8":"black");
 
   root.style.setProperty("--background",bg);
   root.style.setProperty("--accent",accent||"#287cff");
