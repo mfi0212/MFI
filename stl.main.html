@@ -28,12 +28,13 @@
             user-select: none;
         }
 body {
-   background: #000000;
+  background: #000000;
     color: white;
     font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    height: 100vh;
 }
 
 nav {
@@ -75,11 +76,11 @@ nav {
 }
 
 main {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 30px 22px;
+flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 10px 0;
 }
 
 .content {
@@ -93,7 +94,6 @@ main {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-bottom: 25px;
 }
 
 h1 {
@@ -115,7 +115,7 @@ h1 span {
 }
 
 .account-btn {
-display: inline-flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
@@ -126,27 +126,59 @@ display: inline-flex;
     font-size: 15px;
     font-weight: 900;
     text-decoration: none;
-    transition: .2s;margin-bottom: 20px;
+    transition: .2s;
+    margin: 25px 0;
 }
 
 .account-btn:active {
   transform: scale(.96);
 }
 
-footer {
-  padding: 22px;
-  text-align: center;
-  font-size: 11px;
-}
+
 h5 {
   font-size: 11px;
     font-weight: 500;
     opacity: 50%;
     color: white;
 }
-footer a {
-  text-decoration: none;
+
+footer{
+ text-align: center;
+    color: var(--text);
+    width: 100%;
+    max-width: 560px;
+    font-size: 15px;
+    left: 50%;
+    font-weight: 500;
+    position: relative;
+    transform: translate(-50%, 0);
+    border-top: solid 1px #ffffff3b;
 }
+
+.footer-links{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px;
+    gap: 10px;
+    font-weight: 500;
+    border-top: 1px solid var(--border);
+    margin-top: 15px;
+}
+
+.footer-links a,
+.footer-links h5{
+    font-weight: 500;
+  text-decoration:none;
+  color:var(--muted);
+      line-height: 20px;
+}
+
+.footer-links a:hover{
+  text-decoration:underline;
+  color:var(--accent);
+}
+
 </style>
 </head>
 
@@ -180,22 +212,51 @@ footer a {
    
     <a class="account-btn"
        href="https://mfi0212.github.io/MFI/v.account.s">
-      Access My Account <span>↗</span>
+     Go to my account <span>↗</span>
     </a>
-    <h5> If you can't log in, it means you don't have any active borrows or lends.
+    <h5 style="    font-size: 14px;
+    font-weight: 500;
+    line-height: 25px;
+    opacity: 100%;"> If you can't log in, it means you don't have any active borrows or lends.
         If you do have an active borrows or lends and still face issues,
         fill out the
         <a title="Fill this whenever you think you are facing issues from our side"
-        style="color:red;font-weight:800"
+        style="color: white;
+    background: red;
+    padding: 7px 12px;
+    opacity: 100%;
+    text-decoration: none;
+    border-radius: 9999px;
+    white-space: nowrap;"
         href="https://docs.google.com/forms/d/e/1FAIpQLSdmCSWXieZpqTiUqIVVihwn8vdGl-RyHijMNmovi_Bfc2GRbg/viewform?usp=send_form">Issue form</a>.</h5>
-      
+       <a class="account-btn"
+       href="https://mfi0212.github.io/MFI/v.account.s">
+      Interest calculater <span>↗</span>
+    </a>
   </div>
 </main>
-
 <footer>
-  <h5>STL, All rights reserved.<br>
+      <div class="footer-links">
+
+        <div style="display:flex;flex-direction:column;align-items:baseline;gap: 15px;">
+          <h5><a href="https://mfi0212.github.io/MFI/privacyandterms#terms">Terms and Conditions</a></h5>
+          <h5><a href="https://mfi0212.github.io/MFI/privacyandterms#privacy">Privacy</a></h5>
+          <h5><a href="https://mfi0212.github.io/MFI/privacyandterms#services">Lending Services</a></h5>
+          <h5><a href="https://mfi0212.github.io/MFI/patron.info">Patron Information</a></h5>
+        </div>
+
+       <div style="display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;">
+         <div>
+          <h5>VSL, All rights reserved.<br>
           Powered  by BS&MFI</h5>
-</footer>
+        </div>
+</div>
+       </div>
+    </footer>
 <script>document.addEventListener('contextmenu', e => e.preventDefault());</script>
 </body>
 </html>
