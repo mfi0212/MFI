@@ -81,7 +81,7 @@ specialNoticeText: "Mr., you are eligible for a special offer 🎊🎉, Click th
         borrowedBy: "Kiran Tummala",
         amount: 10000,
         interest: 3,
-        takenDate: "2027-02-02",
+        takenDate: "2027-01-02",
         interestPaid: 350
       },
     ]
